@@ -72,7 +72,7 @@ code is heavily commented so it can be understood and explained.
 /sdgs           The 6 SDGs in the game and how each is measured
 /hall           Hall of Islands: past runs (local now, global leaderboard later)
 /about          About the creator, motivation, sources, credits
-/present        The Nov 27 presentation slides (not in the top nav; linked in the footer)
+/present        The Nov 27 presentation slides ("Present" button in the top nav, plus a footer link)
 ```
 
 ---

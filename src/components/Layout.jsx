@@ -50,6 +50,15 @@ export default function Layout({ bare = false }) {
               </NavLink>
             ))}
           </nav>
+          {/* Opens the slides. Hidden while "Back to slides" is showing, so there aren't two slide buttons. */}
+          {!returnSlide && (
+            <Link to="/present" className="nav-present" title="Open the presentation slides">
+              <span className="nav-present-icon" aria-hidden="true">
+                ▶
+              </span>
+              Present
+            </Link>
+          )}
           <Link to={hasGameInProgress ? '/play' : '/play/setup'} className="btn btn-primary btn-sm nav-cta">
             {hasGameInProgress ? 'Continue' : 'Play'}
           </Link>

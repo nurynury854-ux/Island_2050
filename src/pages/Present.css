@@ -106,6 +106,14 @@
   background: rgb(255 255 255 / 0.08);
 }
 
+.present-exit {
+  margin-left: 6px;
+  padding-left: 12px;
+  border-left: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 0 6px 6px 0;
+  text-decoration: none;
+}
+
 .present-key kbd {
   display: inline-block;
   min-width: 18px;

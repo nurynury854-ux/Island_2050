@@ -13,7 +13,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { SLIDES } from '../presentation/slides.jsx';
 import { clearReturnSlide } from '../game/storage.js';
@@ -156,6 +156,14 @@ export default function Present() {
         <button className="present-key" onClick={toggleFullscreen}>
           <kbd>F</kbd> full screen
         </button>
+        {/* Back to the website (also leaves full screen) */}
+        <Link
+          to="/"
+          className="present-key present-exit"
+          onClick={() => document.fullscreenElement && document.exitFullscreen?.()}
+        >
+          Exit ✕
+        </Link>
       </div>
 
       {showList && (
