@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import IslandMap from '../components/IslandMap.jsx';
 import CitizenAvatar from '../components/CitizenAvatar.jsx';
+import ScrollStory from '../components/ScrollStory.jsx';
 import { SDGS } from '../game/sdgs.js';
 import { CITIZENS, CITIZEN_IDS } from '../game/citizens.js';
 import { SCENES } from '../game/scenes.js';
@@ -111,6 +112,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── Scroll through time: 2026 → 2050, twice ── */}
+      <ScrollStory />
 
       {/* ── How it works ── */}
       <section className="section">

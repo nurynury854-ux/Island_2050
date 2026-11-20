@@ -1,0 +1,304 @@
+/* ── Scroll through time ─────────────────────────────────────
+   .story is tall (the scroll distance). .story-sticky is one
+   screen high and stays under the navigation bar while you
+   scroll through it. */
+
+.story {
+  position: relative;
+  height: 480vh;
+  background: var(--ocean-800);
+  color: white;
+}
+
+.story-sticky {
+  position: sticky;
+  top: var(--nav-height);
+  height: calc(100vh - var(--nav-height));
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+}
+
+/* Smog haze and clean-energy glow: their opacity is set from the island's stats */
+.story-haze,
+.story-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.story-haze {
+  background: radial-gradient(ellipse at 65% 50%, rgb(125 116 100 / 0.9), rgb(60 52 42 / 0.6) 70%);
+}
+
+.story-glow {
+  background: radial-gradient(ellipse at 65% 50%, rgb(63 155 90 / 0.35), transparent 65%);
+}
+
+.story-inner {
+  position: relative; /* above the haze */
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.75fr) 1.25fr;
+  gap: 48px;
+  align-items: center;
+}
+
+/* ── Text side ──────────────────────────────────────────────── */
+
+.story-kicker {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 0.3s;
+}
+
+.story-kicker-neutral {
+  background: rgb(255 255 255 / 0.12);
+  color: var(--sea-300);
+}
+
+.story-kicker-bad {
+  background: rgb(224 96 63 / 0.22);
+  color: #ffb39e;
+}
+
+.story-kicker-good {
+  background: rgb(63 155 90 / 0.28);
+  color: #a6e3b6;
+}
+
+.story-year {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 11vh, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  margin: 10px 0 18px;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s;
+}
+
+.story-year-neutral {
+  color: var(--sun-400);
+}
+
+.story-year-bad {
+  color: #f08a6c;
+}
+
+.story-year-good {
+  color: #7fd49a;
+}
+
+.story-rewind-icon {
+  font-size: 0.45em;
+  vertical-align: middle;
+  margin-right: 12px;
+}
+
+/* Fixed height, so the bars below don't jump when the text changes */
+.story-beat {
+  min-height: 11.5em; /* room for the longest text: a 2-line title and 3 lines */
+}
+
+.story-beat h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  margin-bottom: 10px;
+}
+
+.story-beat p {
+  color: rgb(255 255 255 / 0.75);
+  font-size: 1.05rem;
+  max-width: 420px;
+}
+
+.story-stats {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  max-width: 400px;
+  font-size: 0.85rem;
+}
+
+.story-stats li {
+  display: grid;
+  grid-template-columns: 120px 1fr 28px;
+  gap: 10px;
+  align-items: center;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.story-stats b {
+  text-align: right;
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+
+.story-stats .meter {
+  background: rgb(255 255 255 / 0.12) !important;
+}
+
+/* Keeps its space, so nothing moves when the button appears */
+.story-cta {
+  min-height: 64px;
+  margin-top: 22px;
+}
+
+/* ── Island side ────────────────────────────────────────────── */
+
+.story-map {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  /* Never taller than the screen allows (the island is 8:5) */
+  width: min(100%, calc((100vh - var(--nav-height) - 120px) * 1.6));
+  margin: 0 auto;
+  transition: filter 0.3s;
+}
+
+.story-map.is-rewinding {
+  filter: saturate(0.35) contrast(1.1) brightness(0.9);
+}
+
+.story-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px auto 0;
+  width: min(100%, calc((100vh - var(--nav-height) - 120px) * 1.6));
+  font-size: 0.8rem;
+  color: rgb(255 255 255 / 0.55);
+  font-variant-numeric: tabular-nums;
+}
+
+.story-track-line {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.15);
+}
+
+.story-track-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--track, var(--sun-400));
+}
+
+.story-track-dot {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--track, var(--sun-400));
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.15);
+}
+
+.story-track-bad {
+  --track: #f08a6c;
+}
+
+.story-track-good {
+  --track: #7fd49a;
+}
+
+/* "Scroll to 2050 ↓" at the start */
+.story-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.story-hint span {
+  display: inline-block;
+  animation: story-bounce 1.4s ease-in-out infinite;
+}
+
+@keyframes story-bounce {
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* ── Small screens: island on top, text below ───────────────── */
+
+@media (max-width: 900px) {
+  .story-inner {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .story-visual {
+    order: -1;
+  }
+  .story-year {
+    font-size: 3rem;
+    margin: 6px 0 8px;
+  }
+  .story-beat {
+    min-height: 7.5em;
+  }
+  .story-beat p {
+    font-size: 0.95rem;
+  }
+  .story-stats,
+  .story-hint {
+    display: none;
+  }
+  .story-cta {
+    min-height: 0;
+    margin-top: 8px;
+  }
+}
+
+/* ── Still version (computer set to reduce motion) ──────────── */
+
+.story-still {
+  background: var(--ocean-800);
+  color: white;
+}
+
+.story-still .kicker {
+  color: var(--sea-300);
+}
+
+.story-still-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.story-still figure {
+  margin: 0;
+}
+
+.story-still .story-map {
+  width: 100%;
+}
+
+.story-still figcaption {
+  margin-top: 12px;
+  color: rgb(255 255 255 / 0.75);
+}
+
+.story-still figcaption b {
+  display: block;
+  color: white;
+}

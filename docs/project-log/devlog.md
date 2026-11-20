@@ -4,6 +4,23 @@ Newest entry at the top.
 
 ---
 
+## 2026-11-20 · Session 6b: Scroll through time (Home page)
+
+**Done**
+- **Scroll story** (`src/components/ScrollStory.jsx`) right after the hero. While you scroll, the island stays on screen
+  and a big year counter runs 2026 → 2050 **if nobody acts** (smog, floods, dry reservoir, brown fields), then
+  **rewinds**, then 2026 → 2050 **if we act** (projects appear one by one, each taking its real build time from
+  `policies.js`). Short story text and four stat bars change with it, and it ends on "Begin your term →".
+  The end states are the same "2050 · if we act / if we don't" scenes as the hero, so the page tells one story.
+- How: Framer Motion's `useScroll` gives the scroll position (0–1); `storyAt()` turns it into a year, stats and
+  projects, and the normal `IslandMap` draws them. The story text, timing and build order are data at the top of the file.
+- If the computer is set to reduce motion, it shows the two 2050 islands side by side instead.
+
+**Tested:** headless Chrome at 1280×720, 1920×1080 and 820 px wide (island on top, text below), 9 points through
+the story, reduced motion, no page errors.
+
+---
+
 ## 2026-11-20 · Session 6: Present button and the 24-year replay
 
 **Done**
