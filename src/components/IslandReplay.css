@@ -1,0 +1,188 @@
+/* The replay sits on top of everything, including the navigation bar (z-index 50).
+   The dark background is a separate element (.replay-backdrop) so it can fade out
+   while the island flies to its place on the Results page. */
+
+.replay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgb(29 122 140 / 0.35), transparent 65%),
+    var(--ocean-950);
+}
+
+.replay {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  display: grid;
+  place-items: center;
+  padding: 20px 24px;
+  color: white;
+}
+
+/* Everything is as wide as the island. The island is sized so the whole replay
+   fits on the screen, even on a 1280×720 projector. */
+.replay-column {
+  --replay-width: min(1080px, calc(100vw - 48px), calc((100vh - 240px) * 1.6));
+  width: var(--replay-width);
+  display: grid;
+  gap: 14px;
+}
+
+.replay-skip {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  background: rgb(255 255 255 / 0.06);
+  color: rgb(255 255 255 / 0.85);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.replay-skip:hover {
+  background: rgb(255 255 255 / 0.14);
+  color: white;
+}
+
+/* ── Year and score ─────────────────────────────────────────── */
+
+.replay-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.replay .kicker {
+  color: var(--sea-300);
+  margin-bottom: 2px;
+}
+
+.replay-year {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vh, 4.4rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--sun-400);
+  font-variant-numeric: tabular-nums;
+}
+
+.replay-year span {
+  display: inline-block;
+}
+
+.replay-score {
+  width: 170px;
+  text-align: right;
+}
+
+.replay-score-num {
+  font-family: var(--font-display);
+  color: rgb(255 255 255 / 0.6);
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.replay-score-num b {
+  font-size: 2rem;
+  color: white;
+  margin-right: 2px;
+}
+
+.replay-score .meter {
+  background: rgb(255 255 255 / 0.12) !important;
+}
+
+/* ── The island ─────────────────────────────────────────────── */
+
+.replay-map-wrap {
+  position: relative;
+}
+
+.replay-map {
+  will-change: transform; /* it flies to the page at the end: see .results-map.is-landing */
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.replay-ending {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: var(--ending);
+  color: white;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+}
+
+/* ── One dot per term ───────────────────────────────────────── */
+
+.replay-terms {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: rgb(255 255 255 / 0.55);
+  font-variant-numeric: tabular-nums;
+}
+
+.replay-terms ol {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.replay-term {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  border: 2px solid rgb(255 255 255 / 0.18);
+}
+
+.replay-term-passed {
+  background: rgb(255 255 255 / 0.92);
+  border-color: white;
+}
+
+.replay-term-unplayed {
+  border-style: dashed;
+  opacity: 0.4;
+}
+
+.replay-term span {
+  display: inline-block;
+  line-height: 1;
+  color: black; /* Chrome draws emoji with the text color's transparency, so it must be solid */
+}
+
+@media (max-width: 640px) {
+  .replay-term {
+    width: 22px;
+    height: 22px;
+    font-size: 0.7rem;
+  }
+  .replay-ending {
+    font-size: 1.1rem;
+    padding: 8px 18px;
+  }
+}

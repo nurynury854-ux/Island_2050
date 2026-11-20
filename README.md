@@ -42,6 +42,7 @@ src/
 
   components/          ← reusable pieces
     IslandMap.jsx      the SVG island that changes with your choices
+    IslandReplay.jsx   the 2026 → 2050 timelapse before the report card
     CitizenAvatar.jsx  citizen faces (photos or placeholders)
     play/              the pieces of the game screen (HUD, cards, pop-ups)
 

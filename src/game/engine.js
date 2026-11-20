@@ -341,6 +341,19 @@ export function islandFeatures(state) {
   return features;
 }
 
+/**
+ * The same as islandFeatures, but as the island looked in history[turn] (used by the replay).
+ * history[turn] is saved at the end of term turn − 1, so a project shows up if it was enacted
+ * before that, and is finished if its construction ended before that.
+ */
+export function islandFeaturesAt(state, turn) {
+  const features = {};
+  for (const [id, p] of Object.entries(state.policies)) {
+    if (p.enactedTurn < turn) features[id] = p.completeTurn < turn ? 'done' : 'building';
+  }
+  return features;
+}
+
 // ── For the Hall of Islands ──────────────────────────────────
 
 export function summarizeRun(state) {

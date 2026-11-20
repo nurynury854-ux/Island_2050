@@ -4,6 +4,25 @@ Newest entry at the top.
 
 ---
 
+## 2026-11-20 · Session 6: Present button and the 24-year replay
+
+**Done**
+- **"▶ Present" button** in the top bar (the slides used to be linked only in the footer), and an **"Exit ✕"** button
+  in the slide controls to get back to the site.
+- **Replay on the Results page** (`src/components/IslandReplay.jsx`): before the report card, a full-screen timelapse
+  of your own island from 2026 to the last year you played. The year counts up, the SDG score moves, and one dot per
+  term fills with that term's event. At the end your ending pops up, then the island glides into its place on the page.
+  It works because the game already saves the stats every term (`history`) and when each project started and finished
+  (`policies`). The new `islandFeaturesAt()` in `engine.js` rebuilds which projects existed in any year.
+  Skip button or Esc to skip; "↺ Replay" on the island to watch it again. Skipped if the computer is set to reduce motion.
+- Slides unchanged.
+
+**Tested:** headless Chrome at 1280×720, 1440×900 and 1920×1080: full replay, a voted-out game (4 terms), Skip, Esc,
+Replay, reduced motion, no page errors. The first version froze for ~1.6 s when the island landed (the report card and
+chart were drawn at the same moment). Fixed by showing the report card after the landing, and `will-change: transform`.
+
+---
+
 ## 2026-11-13 · Session 5: About page
 
 **Done**

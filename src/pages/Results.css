@@ -46,9 +46,45 @@
 }
 
 .results-map {
+  position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-lg);
+}
+
+/* Keeps the hero the same height while the island is away in the replay */
+.results-map-slot {
+  aspect-ratio: 8 / 5;
+  box-shadow: none;
+}
+
+/* "↺ Replay 24 years" button in the corner of the island */
+.replay-again {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  background: rgb(7 26 39 / 0.7);
+  backdrop-filter: blur(6px);
+  color: white;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.replay-again:hover {
+  background: rgb(7 26 39 / 0.9);
+  border-color: rgb(255 255 255 / 0.5);
+}
+
+/* While the island flies back from the replay, it stays above the fading dark background.
+   will-change: the browser moves it as one ready-made image instead of redrawing the SVG every frame. */
+.results-map.is-landing {
+  position: relative;
+  z-index: 101;
+  will-change: transform;
 }
 
 @media (max-width: 900px) {
