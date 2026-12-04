@@ -11,7 +11,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import * as E from './engine.js';
-import { STAT_INFO } from './constants.js';
+import { STAT_INFO, DEMO_STARTED_AT } from './constants.js';
 
 const DEMO_SEED = 2050;
 export const DEMO_TURN = 4; // stop at the start of 2034–2035 (term 5 of 12)
@@ -87,7 +87,8 @@ export function createDemoGame({ finished = false } = {}) {
   try {
     let s = E.createGame({ islandName: 'Penglai', difficulty: 'standard' });
     // A fixed start time gives the finished demo a fixed id, so it only appears once in the Hall.
-    s = { ...s, startedAt: Date.UTC(2026, 10, 27) };
+    // demo: true keeps it (and anything played on from it) off the global leaderboard.
+    s = { ...s, startedAt: DEMO_STARTED_AT, demo: true };
 
     while (s.phase !== 'ended') {
       if (s.phase === 'chapter') s = E.closeChapter(s);

@@ -35,7 +35,10 @@ export default function Setup() {
               maxLength={24}
               placeholder={DEFAULT_ISLAND_NAME}
             />
-            <span className="field-hint">“Penglai” (蓬萊) is an old poetic name for a mythical island paradise.</span>
+            <span className="field-hint">
+              “Penglai” (蓬萊) is an old poetic name for a mythical island paradise. When you finish, your island
+              appears on the global Hall of Islands under this name.
+            </span>
           </label>
 
           <fieldset className="field">

@@ -20,6 +20,7 @@ import {
   VOTE_OUT_THRESHOLD,
   TURNING_POINT_TURN,
   DEFAULT_ISLAND_NAME,
+  DEMO_STARTED_AT,
   yearOfTurn,
   termLabel,
   isElectionTurn,
@@ -237,7 +238,8 @@ export function resolveEvent(state, choiceIndex) {
         turn: state.turn,
         term: termLabel(state.turn),
         policies: state.enactedThisTurn,
-        event: { id: event.id, icon: event.icon, title: event.title, choice: choice.label },
+        // options: how many answers there were (1 = nothing to decide, e.g. "Celebrate")
+        event: { id: event.id, icon: event.icon, title: event.title, choice: choice.label, options: event.choices.length },
       },
     ],
   };
@@ -356,6 +358,9 @@ export function islandFeaturesAt(state, turn) {
 
 // ── For the Hall of Islands ──────────────────────────────────
 
+/** Did the player really decide something in this term's event? (Not "Celebrate" or "Enjoy the calm".) */
+export const isRealChoice = (timelineEntry) => timelineEntry.event.options !== 1;
+
 export function summarizeRun(state) {
   return {
     id: `${state.startedAt}`,
@@ -366,6 +371,11 @@ export function summarizeRun(state) {
     sdg: computeSdgScores(state.stats),
     yearReached: yearOfTurn(state.history.at(-1).turn),
     policies: Object.keys(state.policies),
+    // For the global stats ("% of players chose X"):
+    policyYears: Object.fromEntries(Object.entries(state.policies).map(([id, p]) => [id, yearOfTurn(p.enactedTurn)])),
+    choices: state.timeline.filter(isRealChoice).map((t) => ({ event: t.event.id, choice: t.event.choice })),
     finishedAt: state.endedAt,
+    // Presentation demo islands are not sent to the global leaderboard.
+    demo: Boolean(state.demo) || state.startedAt === DEMO_STARTED_AT,
   };
 }

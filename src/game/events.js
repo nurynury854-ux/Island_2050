@@ -5,6 +5,7 @@
 //  state (and `sev`, a severity multiplier that grows over time):
 //    weight(state)        how likely it is (bigger = more likely)
 //    condition(state)     optional: only possible when this is true
+//    name                 short name (used on the Hall of Islands stats)
 //    title / description  text shown to the player
 //    base(state, sev)     effects that always happen
 //    choices(state, sev)  1–3 options; each has its own effects
@@ -24,6 +25,7 @@ const TYPHOON_NAMES = ['Kalo', 'Meari', 'Haitang', 'Lanni', 'Sora', 'Tapah', 'Na
 export const EVENTS = [
   {
     id: 'typhoon',
+    name: 'Typhoon',
     icon: '🌀',
     weight: (s) => 2 + s.turn * 0.35,
     title: () => `Typhoon ${TYPHOON_NAMES[Math.floor(Math.random() * TYPHOON_NAMES.length)]} makes landfall`,
@@ -57,6 +59,7 @@ export const EVENTS = [
 
   {
     id: 'drought',
+    name: 'Drought',
     icon: '🏜️',
     weight: (s) => 1 + Math.max(0, 70 - s.stats.water) / 8,
     title: () => 'The rains don’t come',
@@ -89,6 +92,7 @@ export const EVENTS = [
 
   {
     id: 'heatwave',
+    name: 'Heatwave',
     icon: '🔥',
     weight: (s) => 1 + s.stats.emissions / 40 + s.turn * 0.15,
     title: () => 'Record-breaking heatwave',
@@ -120,6 +124,7 @@ export const EVENTS = [
 
   {
     id: 'energyPrice',
+    name: 'Energy price spike',
     icon: '⛽',
     weight: (s) => 1.2 + (100 - s.stats.renewable) / 60,
     title: () => 'Global energy prices spike',
@@ -145,6 +150,7 @@ export const EVENTS = [
 
   {
     id: 'climateMarch',
+    name: 'Youth climate march',
     icon: '📢',
     condition: (s) => s.stats.emissions > 45,
     weight: () => 1.2,
@@ -171,6 +177,7 @@ export const EVENTS = [
 
   {
     id: 'techBoom',
+    name: 'Tech boom',
     icon: '📈',
     weight: (s) => (has(s, 'fab') ? 1.6 : 0.8),
     title: () => 'Global tech boom',
@@ -185,6 +192,7 @@ export const EVENTS = [
 
   {
     id: 'fishCollapse',
+    name: 'Fish stock collapse',
     icon: '🐟',
     condition: (s) => s.stats.ecosystem < 45 && !has(s, 'fishingQuota'), // quotas prevent collapses
     weight: (s) => 1 + (45 - s.stats.ecosystem) / 10,
@@ -212,6 +220,7 @@ export const EVENTS = [
 
   {
     id: 'earthquake',
+    name: 'Earthquake',
     icon: '🫨',
     weight: () => 0.9,
     title: () => 'A strong earthquake hits the east coast',
@@ -240,6 +249,7 @@ export const EVENTS = [
 
   {
     id: 'airCrisis',
+    name: 'Air pollution crisis',
     icon: '😷',
     condition: (s) => s.stats.airQuality < 32,
     weight: (s) => 1.5 + (32 - s.stats.airQuality) / 8,
@@ -265,6 +275,7 @@ export const EVENTS = [
 
   {
     id: 'climateSummit',
+    name: 'World climate summit',
     icon: '🌐',
     condition: (s) => s.turn >= 2,
     weight: () => 1,
@@ -297,6 +308,7 @@ export const EVENTS = [
 
   {
     id: 'factoryOffer',
+    name: 'Giant factory offer',
     icon: '🏗️',
     condition: (s) => s.turn <= 9,
     weight: () => 1,
@@ -336,6 +348,7 @@ export const EVENTS = [
 
   {
     id: 'seaLevelWarning',
+    name: 'Sea level warning',
     icon: '🌊',
     condition: (s) => s.turn >= 6,
     weight: (s) => 0.8 + s.turn * 0.1,
@@ -369,6 +382,7 @@ export const EVENTS = [
 
   {
     id: 'quietYear',
+    name: 'Quiet term',
     icon: '🌤️',
     weight: () => 0.8,
     title: () => 'A quiet term',

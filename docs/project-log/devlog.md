@@ -4,6 +4,39 @@ Newest entry at the top.
 
 ---
 
+## 2026-12-04 · Session 7: Global leaderboard and "what other players chose"
+
+**Done**
+- **Online database (Supabase).** Every finished game is sent to a table called `island2050_runs`: island name,
+  difficulty, ending, score, SDG scores, which policies were passed (and when), and the answer to each event.
+  All the code that talks to it is in `src/game/online.js`. Security rules in the database let anyone *add* a game and
+  *read* the leaderboard, but nobody can change or delete games or send an impossible score (see `decisions.md` D17).
+- **Hall of Islands** is now a real leaderboard: "All players" (top 50, filter by difficulty, 🥇🥈🥉, your own islands
+  are marked "You") and "This browser" (the old local list, works offline).
+- **"What other leaders chose"** under the leaderboard: headline numbers (% who restarted nuclear, phased out coal,
+  introduced a carbon tax, were voted out), how islands ended, the most popular policies, and what leaders did in each event.
+- **"You vs. the world"** on the report card: your world rank, how rare your ending is, your rarest decision,
+  and for every event how many *other* leaders made the same choice.
+- Setup now says that the island name appears on the global leaderboard.
+- The presentation's demo islands are never sent (they'd fill the board with the same game).
+- Events only count when there was a real choice (not "Celebrate" or "Enjoy the calm"). The engine now records how many
+  options each event had.
+- If the internet or the database is down, the game works as before and the Hall shows a "Try again" message.
+
+- **Bot test runs:** 24 games played by the balance-script bots (8 per difficulty: do nothing, random, green first,
+  money first, fix weakest, mixed; some answering events at random) were added as "Bot test run", so the board and
+  stats show real variety (scores 29–82, five different endings). Their `client_id` starts with `bot-`, so they are
+  easy to remove later with one SQL line: `delete from island2050_runs where client_id like 'bot-%';`
+- **Bug found and fixed:** a finished demo island saved before today (without the new `demo` flag) was sent when the site
+  opened. Demo games are now also recognized by their fixed start date (`DEMO_STARTED_AT` in `constants.js`).
+
+**Tested:** headless Chrome at 1280×720 and 1440×900: a finished game is sent once (sending it again is refused by
+the database as a duplicate), shows up ranked with "You", the stats and report card comparison fill in, the difficulty
+filter, the local tab, and offline mode (database blocked). Security tested directly against the database: an
+impossible score, a hidden row, editing and deleting are all refused.
+
+---
+
 ## 2026-11-20 · Session 6b: Scroll through time (Home page)
 
 **Done**

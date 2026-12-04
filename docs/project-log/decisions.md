@@ -71,3 +71,26 @@ Newest at the bottom. Format: **what** was decided, **alternatives** considered,
 - **Alternatives:** Canva / Google Slides; a slides library like reveal.js.
 - **Why:** Slides can use the real components (the animated island, SDG data, live counts of policies and events), the live demo is one click away, and everything shares one design. A small custom deck (`src/pages/Present.jsx`) was preferred over a library: the slides are data (`src/presentation/slides.jsx`), like the rest of the content, and there's nothing extra to explain.
 - **Demo:** a button loads a prepared "demo island" in 2034 (`src/game/demo.js`) so the live demo starts mid-game instead of on an empty 2026 map. It is built the same way every time.
+
+### D17: Global leaderboard on Supabase, inside an existing project (2026-12-04)
+- **Decided:** Finished games are stored in Supabase (a hosted PostgreSQL database with a ready-made web API), in one
+  table, `island2050_runs`. The free plan allows 2 projects and both were in use, so the table lives in one of my
+  existing projects. It is fully separate from that project's other tables and prefixed `island2050_`.
+- **Alternatives:** Firebase; writing my own server; pausing another project to make a new one.
+- **Why:** Supabase needs no server code. The browser talks to the database directly, and **row-level security** rules
+  in the database decide what a visitor may do: add a game and read the board, nothing else. The key in the code is
+  meant to be public. Check constraints reject impossible values (a score of 500, an unknown ending).
+- **Known limit:** someone determined could still send a believable fake score with their own code, because the game
+  runs in the browser. For a class project that is acceptable. Rude names can be hidden from the dashboard
+  (`hidden = true`) without deleting anything.
+- **Looking back, sharing the project was a smart call:**
+  - It cost nothing. A third project would have meant paying for a plan or pausing a project I still use.
+  - It was faster. The database was already running, so the leaderboard took one table, not a new setup.
+  - It stays separate. Everything the game uses is prefixed `island2050_`, and the security rules are written for
+    that one table. I tested that the game's public key can't read or change anything else in the project.
+  - It is easy to move. If the game ever needs its own project, it's one table and two lines in `online.js`.
+  - It shows a real-world skill: several apps sharing one database safely, using rules in the database itself.
+  - **To do:** put this decision (and the security rules) on a slide in the final presentation.
+- **Counting:** the browser downloads the most recent 1,000 games and counts the "% who chose X" in JavaScript
+  ("the database stores, JavaScript counts"). It is simple to explain and fast enough at this size.
+

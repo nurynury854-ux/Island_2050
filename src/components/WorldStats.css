@@ -1,0 +1,267 @@
+/* "What other leaders chose" (Hall) and "You vs. the world" (report card) */
+
+.world-stats {
+  display: grid;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.world-stats h3 {
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+
+.ws-head h2 {
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+}
+
+.ws-head p {
+  margin: 0;
+}
+
+/* ── Headline numbers ── */
+
+.ws-headlines {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.ws-headline {
+  display: grid;
+  gap: 2px;
+  padding: 18px 20px;
+}
+
+.ws-headline-icon {
+  font-size: 1.5rem;
+}
+
+.ws-headline b {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  line-height: 1.1;
+  color: var(--ocean-700);
+}
+
+.ws-headline span:last-child {
+  color: var(--ink-700);
+  font-size: 0.95rem;
+}
+
+/* ── Endings: one stacked bar ── */
+
+.ws-endings-bar {
+  display: flex;
+  height: 26px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 14px 0 12px;
+  background: var(--sand-200);
+}
+
+.ws-endings-bar div {
+  transform-origin: left;
+  flex-basis: 0;
+}
+
+.ws-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.92rem;
+}
+
+.ws-legend b {
+  margin-left: 4px;
+}
+
+.ws-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  margin-right: 6px;
+}
+
+/* ── Bars ── */
+
+.ws-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.share-bar {
+  height: 10px;
+  background: rgb(0 0 0 / 0.07);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.share-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.ws-bars {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.ws-bars li,
+.ws-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) 1fr 44px;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.92rem;
+}
+
+.ws-bar-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ws-bar-pct {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ws-events {
+  display: grid;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.ws-event {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--sand-200);
+}
+
+.ws-event:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.ws-event-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.ws-event-title .muted {
+  margin-left: auto;
+}
+
+.ws-option span {
+  color: var(--ink-700);
+}
+
+@media (max-width: 900px) {
+  .ws-headlines {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ws-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── You vs. the world (report card) ── */
+
+.yvw-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 16px 0 22px;
+}
+
+.yvw-tile {
+  background: var(--sand-100);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: grid;
+  gap: 2px;
+  align-content: start;
+}
+
+.yvw-tile .yvw-big {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ocean-700);
+}
+
+.yvw-tile .yvw-big small {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink-500);
+}
+
+.yvw-tile span:last-child {
+  color: var(--ink-700);
+  font-size: 0.95rem;
+}
+
+.yvw-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.yvw-list li {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1.4fr) 1fr 150px;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.92rem;
+}
+
+.yvw-list .yvw-same {
+  white-space: nowrap;
+  text-align: right;
+  color: var(--ink-500);
+  font-size: 0.85rem;
+}
+
+.yvw-first {
+  grid-column: span 2;
+  color: var(--ink-500);
+  font-style: italic;
+}
+
+.yvw-list .yvw-same b {
+  color: var(--ink-900);
+  font-size: 0.95rem;
+}
+
+.yvw-note {
+  margin: 18px 0 0;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+  .yvw-tiles {
+    grid-template-columns: 1fr;
+  }
+  .yvw-list li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .yvw-list .yvw-same {
+    text-align: left;
+  }
+}

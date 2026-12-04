@@ -12,6 +12,10 @@ export const TURNING_POINT_TURN = 5; // Chapter 2 starts at the beginning of thi
 
 export const DEFAULT_ISLAND_NAME = 'Penglai';
 
+// The presentation's demo island always "starts" at this moment (the Nov 27 demo day), so
+// demo games can be recognized even in saves made before the demo flag existed.
+export const DEMO_STARTED_AT = Date.UTC(2026, 10, 27);
+
 export const DIFFICULTIES = {
   relaxed: {
     label: 'Relaxed',

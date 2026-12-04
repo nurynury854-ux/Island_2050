@@ -12,6 +12,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import * as engine from './engine.js';
 import { loadGame, saveGame, addRun } from './storage.js';
+import { submitRun } from './online.js';
 
 const GameContext = createContext(null);
 
@@ -22,10 +23,15 @@ export function GameProvider({ children }) {
     return engine.isValidSave(saved) ? saved : null;
   });
 
-  // Every time the game changes, save it. Finished games also go to the Hall.
+  // Every time the game changes, save it. Finished games also go to the Hall:
+  // this browser's list, and the global leaderboard online (sent only once).
   useEffect(() => {
     saveGame(game);
-    if (game?.phase === 'ended') addRun(engine.summarizeRun(game));
+    if (game?.phase === 'ended') {
+      const run = engine.summarizeRun(game);
+      addRun(run);
+      submitRun(run);
+    }
   }, [game]);
 
   // The actions pages can call. Each one runs an engine function.

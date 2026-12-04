@@ -10,6 +10,7 @@ import { POLICY_BY_ID } from '../game/policies.js';
 import { DIFFICULTIES } from '../game/constants.js';
 import IslandMap from '../components/IslandMap.jsx';
 import IslandReplay from '../components/IslandReplay.jsx';
+import YouVsWorld from '../components/YouVsWorld.jsx';
 import { Meter } from '../components/Bits.jsx';
 import './Results.css';
 
@@ -212,6 +213,9 @@ export default function Results() {
               ))}
             </div>
           </section>
+
+          {/* ── Compared with every other player (online) ── */}
+          <YouVsWorld game={game} />
 
           {/* ── Chart ── */}
           <section className="card">

@@ -53,7 +53,7 @@ instead of reading about it.
 | Styling | Plain CSS with CSS variables | Easy to read and explain, no framework magic |
 | Animation | Framer Motion | Meters, cards, pop-ups, island features appearing |
 | Charts | Recharts | Stats-over-time chart on the results page |
-| Saving | localStorage (phase 1) → Supabase (phase 2) | Phase 2: global leaderboard + "what % of players chose X" |
+| Saving | localStorage + Supabase | The game saves in the browser; finished games go to a Supabase database for the global leaderboard + "what % of players chose X" |
 | Hosting | Vercel or Netlify (free) | Live URL for the presentation |
 
 The creator had not learned React before this project. React parts were built with AI help; the
@@ -70,7 +70,7 @@ code is heavily commented so it can be understood and explained.
 /play/results   2050 report card: ending, SDG scores, charts, decision timeline
 /learn          Policy encyclopedia: each policy + real-world Taiwan/world context
 /sdgs           The 6 SDGs in the game and how each is measured
-/hall           Hall of Islands: past runs (local now, global leaderboard later)
+/hall           Hall of Islands: global leaderboard + "what other leaders chose" stats (and this browser's runs)
 /about          About the creator, motivation, sources, credits
 /present        The Nov 27 presentation slides ("Present" button in the top nav, plus a footer link)
 ```
@@ -173,7 +173,7 @@ Wireframes for all 8 pages (plus a site map and the turn loop) are in [`wirefram
 | Nov 7–19 | Deploy (GitHub ✅ + Vercel ✅), wireframes for all pages ✅, About page ✅, fact verification | ⏳ |
 | Nov 20–26 | Slides (`/present` ✅, built Nov 8), rehearse the live demo | ⏳ |
 | **Nov 27** | **Submit slides by 23:59 + present** | |
-| Nov 28–Dec 4 | Supabase global leaderboard + "% of players chose X" stats | |
+| Nov 28–Dec 4 | Supabase global leaderboard + "% of players chose X" stats | ✅ |
 | Dec 5–11 | Citizen photos, sound, Chinese (decide), polish | |
 | Dec 12–18 | Creator playtests the finished game → tune length/difficulty, bug fixes, **due Dec 18** | |
 
@@ -187,8 +187,18 @@ The app targets **laptops and desktops** (1280×720 and up); see decision D13.
 
 ---
 
-## 8. Open questions / to decide later
+## 8. For the final presentation
+
+Things to put in the final slides when we update `/present`:
+- [ ] The global leaderboard and "what other leaders chose" (Hall of Islands), plus "You vs. the world" on the report card.
+- [ ] **The Supabase decision (D17):** the leaderboard shares an existing Supabase project, and why that was a smart
+      call (free, quick, kept separate by its own table and security rules, easy to move). Show the security rules: anyone can
+      add a game and read the board, nobody can edit, delete or fake an impossible score.
+- [ ] Update the progress slide: the Hall of Islands is no longer "partial".
+- [ ] Before presenting: decide whether to remove the 24 "Bot test run" islands (`client_id` starts with `bot-`).
+
+## 9. Open questions / to decide later
 - [ ] Chinese language toggle in the final version? (decide in week 5)
-- [ ] Supabase vs Firebase for the global leaderboard
+- [x] Supabase vs Firebase for the global leaderboard → Supabase (D17)
 - [ ] Sound effects / music?
 - [ ] Final policy & event list

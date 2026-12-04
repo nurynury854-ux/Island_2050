@@ -271,6 +271,70 @@
   color: var(--ink-500);
 }
 
+.hall-board-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.hall-board-head h2 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.hall-filters {
+  margin-top: 0;
+}
+
+.hall-filters button {
+  padding: 4px 12px;
+  font-size: 0.88rem;
+}
+
+.hall-table tbody tr {
+  transition: background 0.2s;
+}
+
+.hall-rank {
+  color: var(--ink-500);
+  font-size: 1.05rem;
+  width: 44px;
+}
+
+.hall-mine {
+  background: #fff7e2;
+}
+
+.hall-you {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--sun-400);
+  color: var(--ink-900);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  vertical-align: 2px;
+}
+
+.hall-loading {
+  padding: 24px 0;
+  text-align: center;
+}
+
+.hall-offline {
+  text-align: center;
+  padding: 24px;
+}
+
+.hall-offline p {
+  margin-top: 0;
+}
+
 /* ── About ──────────────────────────────────────────────────── */
 
 .about {

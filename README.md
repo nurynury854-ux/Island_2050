@@ -30,6 +30,8 @@ src/
     sdgs.js            how each SDG score is calculated
     engine.js          the rules: what happens each turn
     storage.js         saving to the browser
+    online.js          the global leaderboard database (Supabase)
+    useRemote.js       a small React hook for loading online data
     demo.js            the ready-made demo island for the presentation
     scenes.js          the three island scenes (today / if we act / if we don't)
     GameContext.jsx    connects the engine to React
@@ -45,6 +47,8 @@ src/
     IslandReplay.jsx   the 2026 → 2050 timelapse before the report card
     ScrollStory.jsx    the Home page "scroll through time" section  ← edit its story text here
     CitizenAvatar.jsx  citizen faces (photos or placeholders)
+    WorldStats.jsx     "What other leaders chose" (Hall of Islands)
+    YouVsWorld.jsx     "You vs. the world" (report card)
     play/              the pieces of the game screen (HUD, cards, pop-ups)
 
   styles/global.css    colors, fonts, buttons (the design system)
