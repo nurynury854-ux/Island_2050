@@ -9,6 +9,8 @@ import Play from './pages/Play.jsx';
 const Results = lazy(() => import('./pages/Results.jsx'));
 // The presentation is only downloaded when someone opens /present.
 const Present = lazy(() => import('./pages/Present.jsx'));
+// The 3D island uses a big 3D library (three.js), so it is also only downloaded when opened.
+const Island3DPage = lazy(() => import('./pages/Island3DPage.jsx'));
 import Learn from './pages/Learn.jsx';
 import Sdgs from './pages/Sdgs.jsx';
 import Hall from './pages/Hall.jsx';
@@ -40,6 +42,14 @@ export default function App() {
       {/* The game screen uses the whole window, without the normal footer. */}
       <Route element={<Layout bare />}>
         <Route path="/play" element={<Play />} />
+        <Route
+          path="/island-3d"
+          element={
+            <Suspense fallback={<div className="container page-header">{t('Loading the 3D island…')}</div>}>
+              <Island3DPage />
+            </Suspense>
+          }
+        />
       </Route>
       {/* The presentation slides fill the whole screen: no navigation bar or footer. */}
       <Route

@@ -112,6 +112,9 @@ export default function Home() {
                 </button>
               ))}
             </div>
+            <Link to={`/island-3d?view=${scene.id}`} className="hero-3d-link">
+              🧊 {t('See it in 3D →')}
+            </Link>
           </div>
         </div>
       </section>

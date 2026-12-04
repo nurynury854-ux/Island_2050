@@ -144,6 +144,9 @@ export default function Results() {
               <button className="btn btn-ghost" onClick={share}>
                 {t(copied ? 'Copied!' : 'Copy result to share')}
               </button>
+              <Link to="/island-3d" className="btn btn-ghost">
+                🧊 {t('View in 3D')}
+              </Link>
             </div>
           </motion.div>
           {/* While the replay is showing, the island lives there and an empty slot keeps its place. */}

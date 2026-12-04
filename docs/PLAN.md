@@ -72,6 +72,7 @@ code is heavily commented so it can be understood and explained.
 /sdgs           The 6 SDGs in the game and how each is measured
 /hall           Hall of Islands: global leaderboard + "what other leaders chose" stats (and this browser's runs)
 /about          About the creator, motivation, sources, credits
+/island-3d      The island in 3D: your island (with a year slider), today, 2050 if we act / if we don't
 /present        The Nov 27 presentation slides ("Present" button in the top nav, plus a footer link)
 ```
 
@@ -195,6 +196,7 @@ Things to put in the final slides when we update `/present`:
       call (free, quick, kept separate by its own table and security rules, easy to move). Show the security rules: anyone can
       add a game and read the board, nobody can edit, delete or fake an impossible score.
 - [ ] Update the progress slide: the Hall of Islands is no longer "partial".
+- [ ] Show the 3D island (full screen, play your island's years) — a good "wow" moment, maybe the opening or closing.
 - [ ] Show the 中文 / EN switch (and mention the translation check: every text is covered).
 - [ ] Before presenting: decide whether to remove the 24 "Bot test run" islands (`client_id` starts with `bot-`).
 

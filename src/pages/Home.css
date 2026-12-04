@@ -78,6 +78,20 @@
   flex-wrap: wrap;
 }
 
+.hero-3d-link {
+  display: block;
+  width: fit-content;
+  margin: 12px auto 0;
+  color: var(--sea-300);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hero-3d-link:hover {
+  color: white;
+}
+
 .scene-tabs button {
   background: rgb(255 255 255 / 0.08);
   color: rgb(255 255 255 / 0.75);

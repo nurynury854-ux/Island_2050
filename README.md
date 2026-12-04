@@ -37,13 +37,15 @@ src/
     GameContext.jsx    connects the engine to React
 
   pages/               ← one file per page (URL)
-    Home, Setup, Play, Results, Learn, Sdgs, Hall, About, Present (the slides)
+    Home, Setup, Play, Results, Learn, Sdgs, Hall, About, Present (the slides), Island3DPage
 
   presentation/
     slides.jsx         the presentation slides and speaker notes  ← edit the talk here
 
   components/          ← reusable pieces
     IslandMap.jsx      the SVG island that changes with your choices
+    Island3D.jsx       the same island in 3D (three.js), for the /island-3d page
+    islandLayout.js    where everything on the island is (shared by the 2D and 3D island)
     IslandReplay.jsx   the 2026 → 2050 timelapse before the report card
     ScrollStory.jsx    the Home page "scroll through time" section  ← edit its story text here
     CitizenAvatar.jsx  citizen faces (photos or placeholders)

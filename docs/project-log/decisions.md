@@ -123,3 +123,17 @@ Newest at the bottom. Format: **what** was decided, **alternatives** considered,
   to download and no copyright to worry about (`src/audio/sound.js`). Browsers only allow sound after a click, so the
   audio starts on the visitor's first click.
 
+### D20: A 3D island page, built from shapes in code (2026-12-04)
+- **Decided:** A "wow" feature for the final presentation: `/island-3d`, the island in 3D that you can turn and zoom.
+  It shows your own island (with a year slider and a ▶ button that plays your 24 years), today, and 2050 if we act or
+  don't. Linked from the top bar, the report card, the game screen and the Home page.
+- **Alternatives considered:** a live Hall where classmates' islands appear in real time during the talk; a "What if?"
+  page that re-simulates your game with one decision changed. The 3D island was chosen (my own idea, refined).
+- **Why:** it uses the same idea as the 2D map (the island is drawn from the game's numbers), so it shows the
+  consequences of choices in a new way, and it is a strong visual for a projector.
+- **How:** three.js through react-three-fiber (3D objects written as React components) and drei (camera controls).
+  No 3D model files: the land is the 2D map's outline extruded upwards, mountains are cones, buildings are boxes,
+  and every position comes from the same layout file as the 2D map (`islandLayout.js`). Numbers glide to their new
+  values and projects grow in, so switching versions is animated.
+- **Cost:** the 3D library is large (~265 KB compressed), so the page is only downloaded when someone opens it.
+

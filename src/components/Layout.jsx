@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { to: '/learn', label: 'Learn' },
   { to: '/sdgs', label: 'The SDGs' },
   { to: '/hall', label: 'Hall of Islands' },
+  { to: '/island-3d', label: '3D Island' },
   { to: '/about', label: 'About' },
 ];
 

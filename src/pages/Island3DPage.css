@@ -1,0 +1,174 @@
+/* The 3D island page: the scene fills the screen, panels float on top of it. */
+
+.i3d {
+  position: relative;
+  height: calc(100vh - var(--nav-height));
+  min-height: 560px;
+  overflow: hidden;
+  background: #bfe6ee;
+}
+
+/* Full screen (for the projector): the scene takes the whole display */
+.i3d:fullscreen {
+  height: 100vh;
+}
+
+.i3d canvas {
+  display: block;
+  touch-action: none;
+}
+
+.i3d-panel {
+  position: absolute;
+  background: rgb(255 255 255 / 0.82);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ── What you're looking at (top left) ── */
+
+.i3d-info {
+  top: 20px;
+  left: 20px;
+  width: 300px;
+  padding: 18px 20px;
+}
+
+.i3d-info .kicker {
+  margin-bottom: 4px;
+}
+
+.i3d-info h1 {
+  font-size: 1.45rem;
+  margin-bottom: 12px;
+}
+
+.i3d-stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.i3d-stats li {
+  display: grid;
+  grid-template-columns: 118px 1fr 38px;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+}
+
+.i3d-stats b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.i3d-caption {
+  margin: 12px 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-700);
+}
+
+/* ── Rotation and full screen (top right) ── */
+
+.i3d-tools {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+}
+
+.i3d-tool {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 0;
+  background: rgb(255 255 255 / 0.82);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-sm);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  cursor: pointer;
+}
+
+.i3d-tool:hover {
+  background: white;
+}
+
+/* ── Name of the project under the mouse ── */
+
+.i3d-hover {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--ocean-900);
+  color: white;
+  font-weight: 600;
+  font-size: 0.92rem;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.i3d-hover span {
+  color: var(--sun-400);
+  font-weight: 500;
+}
+
+/* ── Versions and year slider (bottom) ── */
+
+.i3d-controls {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 18px 10px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: calc(100% - 40px);
+}
+
+.i3d-views {
+  margin: 0;
+  justify-content: center;
+}
+
+.i3d-timeline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(560px, 80vw);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-700);
+  font-variant-numeric: tabular-nums;
+}
+
+.i3d-timeline input {
+  flex: 1;
+  accent-color: var(--ocean-700);
+}
+
+.i3d-play {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 0;
+  background: var(--ocean-700);
+  color: white;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.i3d-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-500);
+}

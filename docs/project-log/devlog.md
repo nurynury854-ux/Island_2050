@@ -4,6 +4,30 @@ Newest entry at the top.
 
 ---
 
+## 2026-12-04 · Session 10: The 3D island
+
+**Done**
+- **`/island-3d`**: the island in 3D (see `decisions.md` D20). Drag to turn, scroll to zoom, it slowly turns by itself.
+  - Versions: **your island** (with a year slider and ▶ to play through your terms), **2026 · today**,
+    **2050 · if we act**, **2050 · if we don't**.
+  - Like the 2D map, everything follows the numbers: buildings appear with the economy, trees with the ecosystem,
+    the reservoir shrinks and the rice paddies turn brown with less water, the land and mountains go from green to brown,
+    the coal plant smokes (and stops when it's closed), and bad air turns the sky brown and the fog thick.
+  - Every project is there: spinning wind turbines (both farms), solar panels and green roofs, the MRT on pillars,
+    the sea wall, wetlands, the chip fab, the nuclear plant, water recycling, batteries, the fishing zone with bobbing
+    buoys, young forest, smart irrigation, and floods. Projects under construction are see-through.
+  - Pointing at a project shows its name. Buttons to stop the turning and go full screen (for the projector).
+- The 2D map's layout moved to `src/components/islandLayout.js`, shared by both islands.
+- Links: "3D Island" in the top bar, "🧊 View in 3D" on the report card, "🧊 3D" on the game screen, and
+  "See it in 3D →" under the Home page island. Translated into Chinese too.
+
+**Tested:** headless Chrome (software 3D rendering) at 1440×900: all four versions, the year slider, hovering a
+project, the Chinese version. No page errors. First screenshots showed the reservoir, rice paddies and wetlands hidden
+under the land (the land's rounded edge made it taller than expected), heavy grey clouds, a hard-edged smog blob and a
+flood patch out at sea; all fixed.
+
+---
+
 ## 2026-12-04 · Session 9: Sound
 
 **Done**
