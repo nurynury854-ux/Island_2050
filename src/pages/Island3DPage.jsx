@@ -5,9 +5,10 @@
 //  The 3D scene itself is in components/Island3D.jsx.
 // ─────────────────────────────────────────────────────────────
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Island3D from '../components/Island3D.jsx';
+import Island3DCard from '../components/Island3DCard.jsx';
 import { Meter } from '../components/Bits.jsx';
 import { useGame } from '../game/GameContext.jsx';
 import { islandFeaturesAt } from '../game/engine.js';
@@ -38,7 +39,17 @@ export default function Island3DPage() {
   const [playing, setPlaying] = useState(false);
   const [hover, setHover] = useState(null);
   const [rotate, setRotate] = useState(true);
+  // What was clicked: { info: { kind, id, title }, point } or null. Shows the info card.
+  const [selected, setSelected] = useState(null);
   const stage = useRef(null);
+  const select = useCallback((info, point) => setSelected(info ? { info, point } : null), []);
+
+  // Esc closes the info card
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && setSelected(null);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   // ▶ plays through the years, one term at a time
   useEffect(() => {
@@ -65,15 +76,18 @@ export default function Island3DPage() {
   let stats;
   let features;
   let heading;
+  let year;
   if (view === 'yours') {
     const frame = game.history[index];
     stats = frame.stats;
     features = islandFeaturesAt(game, index);
+    year = frame.year;
     heading = `${game.islandName} · ${frame.year}`;
   } else {
     const scene = SCENES.find((s) => s.id === view);
     stats = scene.stats;
     features = scene.features;
+    year = view === 'today' ? 2026 : 2050;
     heading = t(scene.label);
   }
 
@@ -81,7 +95,26 @@ export default function Island3DPage() {
 
   return (
     <div className="i3d" ref={stage}>
-      <Island3D stats={stats} features={features} onHover={setHover} autoRotate={rotate && !hover} />
+      <Island3D
+        stats={stats}
+        features={features}
+        onHover={setHover}
+        onSelect={select}
+        selected={selected?.point ?? null}
+        autoRotate={rotate && !hover && !selected}
+      />
+
+      {/* The info card for whatever was clicked */}
+      {selected && (
+        <Island3DCard
+          info={selected.info}
+          stats={stats}
+          features={features}
+          game={view === 'yours' ? game : null}
+          year={year}
+          onClose={() => setSelected(null)}
+        />
+      )}
 
       {/* Top left: what you're looking at */}
       <div className="i3d-panel i3d-info">
@@ -139,6 +172,7 @@ export default function Island3DPage() {
               onClick={() => {
                 setView(v);
                 setPlaying(false);
+                setSelected(null);
                 if (v === 'yours') setIndex(last);
               }}
             >
@@ -166,7 +200,7 @@ export default function Island3DPage() {
             <span>{game.history[last].year}</span>
           </div>
         )}
-        <p className="i3d-hint">{t('Drag to turn the island · scroll to zoom · point at a project to see what it is')}</p>
+        <p className="i3d-hint">{t('Drag to turn the island · scroll to zoom · click anything to learn about it')}</p>
       </div>
     </div>
   );

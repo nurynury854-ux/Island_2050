@@ -4,6 +4,20 @@ Newest entry at the top.
 
 ---
 
+## 2026-12-04 · Session 10b: Click anything on the 3D island
+
+**Done**
+- Everything on the 3D island can be clicked (`src/components/Island3DCard.jsx`):
+  - **A project** (wind farm, MRT, chip fab…) opens a card with its status (built / under construction), on your own
+    island when you started and finished it, what it does to the stats, its SDGs, a real-world fact, and a link to its
+    Learn entry.
+  - **A place** (the city, the reservoir, the rice paddies, the forests and mountains, the coal plant) explains why it
+    looks the way it does, shows the stat behind it, and lists the policies that change it, marked built or not.
+- The camera glides over to what you clicked, a yellow marker bobs above it, and the island stops turning while the
+  card is open. Clicking the sea or empty land, ✕ or Esc closes it. A drag to turn the island doesn't count as a click.
+
+---
+
 ## 2026-12-04 · Session 10: The 3D island
 
 **Done**

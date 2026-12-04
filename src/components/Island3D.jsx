@@ -16,7 +16,7 @@
 //  numbers glide to their new values, projects grow in, turbines spin.
 // ─────────────────────────────────────────────────────────────
 
-import { createContext, useContext, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Line } from '@react-three/drei';
 import * as THREE from 'three';
@@ -33,8 +33,36 @@ const LAND = 0.3; // height of the land above the sea
 const clamp01 = (n) => Math.max(0, Math.min(1, n));
 const mixColor = (a, b, t) => new THREE.Color(a).lerp(new THREE.Color(b), clamp01(t));
 
-// Shows the name of whatever the mouse is over (set by the page).
-const HoverContext = createContext(() => {});
+// What happens when the mouse points at or clicks something (set by the page):
+//   hover(info)         shows its name     select(info, point)   opens its info card
+// info = { kind: 'project' | 'place', id, title, building }
+const InteractContext = createContext({ hover: () => {}, select: () => {} });
+
+/** The mouse handlers that make a group pointable and clickable. */
+function usePick(info) {
+  const { hover, select } = useContext(InteractContext);
+  return {
+    onPointerOver: (e) => {
+      e.stopPropagation(); // only the front-most thing under the mouse counts
+      hover(info);
+      document.body.style.cursor = 'pointer';
+    },
+    onPointerOut: () => {
+      hover(null);
+      document.body.style.cursor = '';
+    },
+    onClick: (e) => {
+      e.stopPropagation();
+      if (e.delta > 6) return; // the mouse moved: that was a drag to turn the island, not a click
+      select(info, e.point.clone());
+    },
+  };
+}
+
+/** A place on the island (the city, the reservoir…) that can be pointed at and clicked. */
+function Place({ id, title, children }) {
+  return <group {...usePick({ kind: 'place', id, title })}>{children}</group>;
+}
 
 // ── Small animation helpers ──────────────────────────────────
 
@@ -73,18 +101,10 @@ function Grow({ show, children, ...props }) {
 }
 
 /** A project: grows in, is see-through while under construction, and names itself on hover. */
-function Feature({ status, title, children, ...props }) {
-  const setHover = useContext(HoverContext);
+function Feature({ status, title, policy, children, ...props }) {
+  const pick = usePick({ kind: 'project', id: policy, title, building: status === 'building' });
   return (
-    <Grow
-      show={status !== 'none'}
-      onPointerOver={(e) => {
-        e.stopPropagation();
-        setHover(status === 'building' ? { title, building: true } : { title });
-      }}
-      onPointerOut={() => setHover(null)}
-      {...props}
-    >
+    <Grow show={status !== 'none'} {...pick} {...props}>
       <BuildingContext.Provider value={status === 'building'}>{children}</BuildingContext.Provider>
     </Grow>
   );
@@ -119,14 +139,23 @@ function islandShape(scale = 1) {
   return shape;
 }
 
+/** Clicking empty land or sea closes the info card. */
+function useDeselect() {
+  const { select } = useContext(InteractContext);
+  return (e) => {
+    if (e.delta <= 6) select(null);
+  };
+}
+
 function Island({ stats }) {
   const shapes = useMemo(() => ({ land: islandShape(1), beach: islandShape(1.06), shallow: islandShape(1.2) }), []);
   const eco = useEased(stats.ecosystem);
   const land = useRef();
   useFrame(() => land.current.color.copy(mixColor('#b5a35f', '#4fa868', eco.current / 100)));
+  const deselect = useDeselect();
 
   return (
-    <group rotation={[-Math.PI / 2, 0, 0]}>
+    <group rotation={[-Math.PI / 2, 0, 0]} onClick={deselect}>
       {/* Light blue shallow water around the coast */}
       <mesh position={[0, 0, 0.01]} receiveShadow>
         <shapeGeometry args={[shapes.shallow, 48]} />
@@ -160,7 +189,7 @@ function Mountains({ stats }) {
   const eco = useEased(stats.ecosystem);
   const rock = useRef([]);
   useFrame(() => rock.current.forEach((m) => m?.color.copy(mixColor('#8e7f45', '#2f7d48', eco.current / 100))));
-  return MOUNTAINS.map(([x, y, hw, h], i) => {
+  const mountains = MOUNTAINS.map(([x, y, hw, h], i) => {
     const r = (hw / PX) * 1.1;
     const height = (h / PX) * 1.5;
     return (
@@ -177,6 +206,11 @@ function Mountains({ stats }) {
       </group>
     );
   });
+  return (
+    <Place id="forest" title="Forests and mountains">
+      {mountains}
+    </Place>
+  );
 }
 
 function Tree({ x, y, size = 1, color = '#2f7d48' }) {
@@ -199,12 +233,14 @@ function Forest({ stats, features }) {
   const young = features.reforestation;
   return (
     <>
-      {TREES.map(([x, y], i) => (
-        <Grow key={i} show={i < shown}>
-          <Tree x={x} y={y} />
-        </Grow>
-      ))}
-      <Feature status={young ?? 'none'} title="Reforestation">
+      <Place id="forest" title="Forests and mountains">
+        {TREES.map(([x, y], i) => (
+          <Grow key={i} show={i < shown}>
+            <Tree x={x} y={y} />
+          </Grow>
+        ))}
+      </Place>
+      <Feature status={young ?? 'none'} title="Reforestation" policy="reforestation">
         {(young === 'done' ? NEW_TREES : NEW_TREES.slice(0, 4)).map(([x, y], i) => (
           <Tree key={i} x={x} y={y} size={young === 'done' ? 0.85 : 0.5} color="#5fb15f" />
         ))}
@@ -227,6 +263,7 @@ function Water({ stats, features }) {
   return (
     <>
       {/* Reservoir: the dry lake bed, and the water on top of it */}
+      <Place id="reservoir" title="The reservoir">
       <mesh position={[X(470), LAND + 0.005, Z(315)]} scale={[36 / PX, 1, 19 / PX]} receiveShadow>
         <cylinderGeometry args={[1, 1, 0.02, 40]} />
         <meshStandardMaterial color="#cdb98c" />
@@ -235,14 +272,17 @@ function Water({ stats, features }) {
         <cylinderGeometry args={[1, 1, 0.02, 40]} />
         <meshStandardMaterial color="#4fb3d9" roughness={0.15} metalness={0.2} />
       </mesh>
+      </Place>
       {/* Rice paddies: green with water, brown in a drought */}
+      <Place id="paddies" title="Rice paddies">
       {PADDIES.map(([x, y], i) => (
         <mesh key={i} position={[X(x + 6.5), LAND + 0.012, Z(y + 4.5)]} receiveShadow>
           <boxGeometry args={[12 / PX, 0.02, 8 / PX]} />
           <meshStandardMaterial ref={(m) => (paddies.current[i] = m)} />
         </mesh>
       ))}
-      <Feature status={features.smartIrrigation ?? 'none'} title="Smart irrigation">
+      </Place>
+      <Feature status={features.smartIrrigation ?? 'none'} title="Smart irrigation" policy="smartIrrigation">
         {[454, 469, 484].map((x) => (
           <mesh key={x} position={[X(x), LAND + 0.03, Z(360)]}>
             <boxGeometry args={[0.03, 0.02, 24 / PX]} />
@@ -260,7 +300,7 @@ function Water({ stats, features }) {
 
 function Wetlands({ status }) {
   return (
-    <Feature status={status} title="Restored wetlands & mangroves">
+    <Feature status={status} title="Restored wetlands & mangroves" policy="wetland">
       {WETLANDS.map(([x, y, rx, ry], i) => (
         <group key={i} position={[X(x), LAND + 0.01, Z(y)]}>
           <mesh scale={[rx / PX, 1, ry / PX]}>
@@ -287,7 +327,7 @@ function City({ stats, features }) {
   const shown = Math.round(4 + (stats.gdp / 100) * (BUILDINGS.length - 4));
   const greenRoofs = features.greenBuilding === 'done';
   const solar = features.solar ?? 'none';
-  return BUILDINGS.map(([x, by, w, h], i) => {
+  const buildings = BUILDINGS.map(([x, by, w, h], i) => {
     const width = w / PX;
     const height = (h / PX) * 1.4;
     const hasSolar = solar === 'done' || (solar === 'building' && i % 3 === 0);
@@ -319,11 +359,16 @@ function City({ stats, features }) {
       </Grow>
     );
   });
+  return (
+    <Place id="city" title="The city">
+      {buildings}
+    </Place>
+  );
 }
 
 function CoalPlant({ stats, status }) {
   const closed = status === 'done';
-  const setHover = useContext(HoverContext);
+  const pick = usePick({ kind: 'place', id: 'coal', title: closed ? 'Coal plant (closed)' : 'Coal power plant' });
   const smoke = useEased(closed ? 0 : clamp01(stats.emissions / 100));
   const puffs = useRef([]);
   useFrame(({ clock }) => {
@@ -337,13 +382,7 @@ function CoalPlant({ stats, status }) {
     });
   });
   return (
-    <group
-      onPointerOver={(e) => {
-        e.stopPropagation();
-        setHover({ title: closed ? 'Coal plant (closed)' : 'Coal power plant' });
-      }}
-      onPointerOut={() => setHover(null)}
-    >
+    <group {...pick}>
       <mesh position={[X(318), LAND + 0.15, Z(361)]} castShadow>
         <boxGeometry args={[44 / PX, 0.3, 22 / PX]} />
         <meshStandardMaterial color={closed ? '#9a938e' : '#6d6560'} flatShading />
@@ -382,7 +421,7 @@ function Projects({ features }) {
 
   return (
     <>
-      <Feature status={f('fab')} title="Chip fab" position={[X(395), LAND, Z(165)]}>
+      <Feature status={f('fab')} title="Chip fab" policy="fab" position={[X(395), LAND, Z(165)]}>
         <mesh position={[0, 0.18, 0]} castShadow receiveShadow>
           <boxGeometry args={[70 / PX, 0.36, 26 / PX]} />
           <Mat color="#f2f5f7" />
@@ -393,7 +432,7 @@ function Projects({ features }) {
         </mesh>
       </Feature>
 
-      <Feature status={f('nuclear')} title="Nuclear power plant" position={[X(598), LAND, Z(185)]}>
+      <Feature status={f('nuclear')} title="Nuclear power plant" policy="nuclear" position={[X(598), LAND, Z(185)]}>
         <mesh position={[-0.15, 0.08, 0]} castShadow>
           <boxGeometry args={[0.7, 0.16, 0.3]} />
           <Mat color="#dfe5e8" />
@@ -408,7 +447,7 @@ function Projects({ features }) {
         </mesh>
       </Feature>
 
-      <Feature status={f('waterRecycling')} title="Water recycling plant">
+      <Feature status={f('waterRecycling')} title="Water recycling plant" policy="waterRecycling">
         {[
           [410, 338],
           [430, 340],
@@ -426,7 +465,7 @@ function Projects({ features }) {
         ))}
       </Feature>
 
-      <Feature status={f('batteryStorage')} title="Grid battery storage">
+      <Feature status={f('batteryStorage')} title="Grid battery storage" policy="batteryStorage">
         {[0, 1, 2].map((i) => (
           <group key={i} position={[X(354 + i * 11), LAND, Z(380)]}>
             <mesh position={[0, 0.1, 0]} castShadow>
@@ -441,7 +480,7 @@ function Projects({ features }) {
         ))}
       </Feature>
 
-      <Feature status={f('mrt')} title="MRT metro line">
+      <Feature status={f('mrt')} title="MRT metro line" policy="mrt">
         <mesh castShadow>
           <tubeGeometry args={[mrtCurve, 64, 0.045, 8]} />
           <Mat color="#e0603f" />
@@ -460,7 +499,7 @@ function Projects({ features }) {
         ))}
       </Feature>
 
-      <Feature status={f('seaWall')} title="Sea wall">
+      <Feature status={f('seaWall')} title="Sea wall" policy="seaWall">
         <mesh castShadow receiveShadow>
           <tubeGeometry args={[wallCurve, 64, 0.11, 6]} />
           <Mat color="#8d969c" />
@@ -469,8 +508,8 @@ function Projects({ features }) {
 
       <Wetlands status={f('wetland')} />
       <FishingZone status={f('fishingQuota')} />
-      <WindFarm status={f('offshoreWind')} spots={TURBINES} title="Offshore wind farm" />
-      <WindFarm status={f('offshoreWind2')} spots={TURBINES_2} title="Offshore wind farm, phase 2" partial={2} />
+      <WindFarm status={f('offshoreWind')} spots={TURBINES} title="Offshore wind farm" policy="offshoreWind" />
+      <WindFarm status={f('offshoreWind2')} spots={TURBINES_2} title="Offshore wind farm, phase 2" policy="offshoreWind2" partial={2} />
     </>
   );
 }
@@ -507,10 +546,10 @@ function Turbine({ x, y, spinning, phase }) {
   );
 }
 
-function WindFarm({ status, spots, title, partial = 3 }) {
+function WindFarm({ status, spots, title, policy, partial = 3 }) {
   const shown = status === 'done' ? spots : spots.slice(0, partial);
   return (
-    <Feature status={status} title={title}>
+    <Feature status={status} title={title} policy={policy}>
       {shown.map(([x, y], i) => (
         <Turbine key={x} x={x} y={y} spinning={status === 'done'} phase={i * 0.7} />
       ))}
@@ -526,7 +565,7 @@ function FishingZone({ status }) {
   const buoys = useRef([]);
   useFrame(({ clock }) => buoys.current.forEach((b, i) => b && (b.position.y = 0.06 + Math.sin(clock.elapsedTime * 2 + i) * 0.03)));
   return (
-    <Feature status={status} title="Protected fishing zone (quotas)">
+    <Feature status={status} title="Protected fishing zone (quotas)" policy="fishingQuota">
       <Line points={ring} color="white" lineWidth={1.5} dashed dashSize={0.2} gapSize={0.15} transparent opacity={0.7} />
       {[
         [695, 160],
@@ -635,26 +674,97 @@ function Atmosphere({ stats }) {
 }
 
 function Ocean() {
+  const deselect = useDeselect();
   return (
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]} receiveShadow>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]} receiveShadow onClick={deselect}>
       <circleGeometry args={[40, 64]} />
       <meshStandardMaterial color="#1f7a8f" roughness={0.35} metalness={0.1} />
     </mesh>
   );
 }
 
+// ── The selected thing: a marker above it, and the camera glides over ──
+
+/** A small yellow arrow bobbing above whatever was clicked. */
+function SelectionMarker({ point }) {
+  const marker = useRef();
+  useFrame(({ clock }, dt) => {
+    marker.current.position.y = point.y + 0.9 + Math.sin(clock.elapsedTime * 3) * 0.08;
+    marker.current.rotation.y += dt * 2;
+  });
+  return (
+    <group ref={marker} position={[point.x, point.y + 0.9, point.z]}>
+      <mesh rotation={[Math.PI, 0, 0]}>
+        <coneGeometry args={[0.13, 0.28, 4]} />
+        <meshStandardMaterial color="#f4b740" emissive="#f4b740" emissiveIntensity={0.5} flatShading />
+      </mesh>
+    </group>
+  );
+}
+
+/**
+ * Moves the camera's center of attention to the clicked point (and back to the middle when
+ * nothing is selected). The camera moves along with it, so the viewing angle stays the same.
+ * It also zooms in a little if you were far away.
+ */
+function CameraRig({ focus }) {
+  const controls = useThree((s) => s.controls);
+  const camera = useThree((s) => s.camera);
+  const goal = useMemo(() => new THREE.Vector3(), []);
+  const zoomTo = useRef(null);
+  useEffect(() => {
+    zoomTo.current = focus ? 9.5 : null;
+  }, [focus]);
+
+  useFrame((_, dt) => {
+    if (!controls) return;
+    if (focus) goal.set(focus.x, Math.min(focus.y, 1), focus.z);
+    else goal.set(0, 0, 0);
+    const k = Math.min(1, dt * 3);
+    const step = goal.clone().sub(controls.target).multiplyScalar(k);
+    controls.target.add(step);
+    camera.position.add(step);
+    if (zoomTo.current) {
+      const offset = camera.position.clone().sub(controls.target);
+      const distance = offset.length();
+      if (distance > zoomTo.current + 0.05) camera.position.copy(controls.target).add(offset.setLength(distance + (zoomTo.current - distance) * k));
+      else zoomTo.current = null;
+    }
+  });
+  return null;
+}
+
 // ── The whole scene ──────────────────────────────────────────
 
 /**
  * stats, features: what to show (like IslandMap)
- * onHover:         called with { title, building } or null when the mouse moves over a project
+ * onHover:         called with { kind, id, title, building } or null when the mouse moves over something
+ * onSelect:        called with (info, point) when something is clicked, or (null) to close
+ * selected:        the clicked point (a 3D position) or null: shows the marker and moves the camera
  * autoRotate:      slowly turn the island
  */
-export default function Island3D({ stats = START_STATS, features = {}, onHover = () => {}, autoRotate = true }) {
+export default function Island3D({
+  stats = START_STATS,
+  features = {},
+  onHover = () => {},
+  onSelect = () => {},
+  selected = null,
+  autoRotate = true,
+}) {
   const flooding = stats.resilience < 25 && features.seaWall !== 'done';
+  const interact = useMemo(() => ({ hover: onHover, select: onSelect }), [onHover, onSelect]);
+  useEffect(() => () => (document.body.style.cursor = ''), []); // never leave a pointer cursor behind
   return (
-    <Canvas shadows dpr={[1, 2]} camera={{ position: [0, 8.5, 12.5], fov: 40 }} onPointerMissed={() => onHover(null)}>
-      <HoverContext.Provider value={onHover}>
+    <Canvas
+      shadows
+      dpr={[1, 2]}
+      camera={{ position: [0, 8.5, 12.5], fov: 40 }}
+      onPointerMissed={() => {
+        onHover(null);
+        onSelect(null);
+      }}
+    >
+      <InteractContext.Provider value={interact}>
         <Atmosphere stats={stats} />
         <Ocean />
         <Island stats={stats} />
@@ -666,8 +776,11 @@ export default function Island3D({ stats = START_STATS, features = {}, onHover =
         <Projects features={features} />
         <Flood show={flooding} />
         <Clouds />
-      </HoverContext.Provider>
+        {selected && <SelectionMarker point={selected} />}
+      </InteractContext.Provider>
+      <CameraRig focus={selected} />
       <OrbitControls
+        makeDefault
         enablePan={false}
         enableDamping
         minDistance={7}
