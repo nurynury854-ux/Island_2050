@@ -1,18 +1,23 @@
 import { Link } from 'react-router-dom';
 import { SDGS } from '../game/sdgs.js';
 import { POLICIES } from '../game/policies.js';
+import { useLang } from '../i18n/LanguageContext.jsx';
 import './Content.css';
 
+// Makes every "SDG 8" in a sentence bold (works in both languages).
+const boldSdgs = (text) => text.split(/(SDG \d+)/).map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part));
+
 export default function Sdgs() {
+  const { t } = useLang();
   return (
     <div className="content-page">
       <header className="container page-header">
-        <span className="kicker">The Sustainable Development Goals</span>
-        <h1>17 goals for the world. 6 for one island.</h1>
+        <span className="kicker">{t('The Sustainable Development Goals')}</span>
+        <h1>{t('17 goals for the world. 6 for one island.')}</h1>
         <p>
-          In 2015, all 193 UN member states agreed on 17 Sustainable Development Goals: a shared plan to end poverty, protect
-          the planet and improve lives by 2030. Island 2050 focuses on the six that an island’s government has to juggle every
-          day.
+          {t(
+            'In 2015, all 193 UN member states agreed on 17 Sustainable Development Goals: a shared plan to end poverty, protect the planet and improve lives by 2030. Island 2050 focuses on the six that an island’s government has to juggle every day.',
+          )}
         </p>
       </header>
 
@@ -26,22 +31,22 @@ export default function Sdgs() {
                 <b>{sdg.number}</b>
               </div>
               <div className="sdg-detail-body">
-                <h2>{sdg.name}</h2>
-                <p>{sdg.why}</p>
+                <h2>{t(sdg.name)}</h2>
+                <p>{t(sdg.why)}</p>
                 <div className="sdg-detail-meta">
                   <div>
-                    <h3>How the game measures it</h3>
-                    <p>{sdg.measuredBy}</p>
+                    <h3>{t('How the game measures it')}</h3>
+                    <p>{t(sdg.measuredBy)}</p>
                   </div>
                   <div>
-                    <h3>Policies that help</h3>
+                    <h3>{t('Policies that help')}</h3>
                     <p>
                       {helpers.map((p, i) => (
                         <span key={p.id}>
                           <Link to={`/learn#${p.id}`}>
-                            {p.icon} {p.name}
+                            {p.icon} {t(p.name)}
                           </Link>
-                          {i < helpers.length - 1 ? ', ' : ''}
+                          {i < helpers.length - 1 ? t(', ') : ''}
                         </span>
                       ))}
                     </p>
@@ -53,15 +58,14 @@ export default function Sdgs() {
         })}
 
         <div className="card sdg-tradeoffs">
-          <h2>Why you can’t max out everything</h2>
+          <h2>{t('Why you can’t max out everything')}</h2>
           <p>
-            The goals depend on each other, and sometimes they conflict. A chip fab helps <b>SDG 8</b> (jobs) but drains water
-            from <b>SDG 6</b>. A sea wall protects cities (<b>SDG 11</b>) but harms coastal life (<b>SDG 14</b>). Closing coal
-            plants helps the climate (<b>SDG 13</b>) but costs workers their jobs. Real governments face exactly these
-            tradeoffs, and that’s what the game is about.
+            {boldSdgs(t(
+              'The goals depend on each other, and sometimes they conflict. A chip fab helps SDG 8 (jobs) but drains water from SDG 6. A sea wall protects cities (SDG 11) but harms coastal life (SDG 14). Closing coal plants helps the climate (SDG 13) but costs workers their jobs. Real governments face exactly these tradeoffs, and that’s what the game is about.',
+            ))}
           </p>
           <a href="https://sdgs.un.org/goals" target="_blank" rel="noreferrer">
-            Read about all 17 goals at the United Nations ↗
+            {t('Read about all 17 goals at the United Nations ↗')}
           </a>
         </div>
       </div>

@@ -12,6 +12,7 @@ import IslandMap from '../components/IslandMap.jsx';
 import IslandReplay from '../components/IslandReplay.jsx';
 import YouVsWorld from '../components/YouVsWorld.jsx';
 import { Meter } from '../components/Bits.jsx';
+import { useLang } from '../i18n/LanguageContext.jsx';
 import './Results.css';
 
 // People who turn off animations in their computer settings skip the replay.
@@ -25,6 +26,7 @@ const heroText = {
 
 const grade = (score) => (score >= 80 ? 'A' : score >= 65 ? 'B' : score >= 50 ? 'C' : score >= 35 ? 'D' : 'F');
 
+// Chart line labels are translated when drawn.
 const CHART_LINES = [
   { key: 'overall', label: 'SDG score', color: '#12415a', width: 3 },
   { key: 'gdp', label: 'Economy', color: '#A21942' },
@@ -35,6 +37,7 @@ const CHART_LINES = [
 
 export default function Results() {
   const { game } = useGame();
+  const { t } = useLang();
   const [copied, setCopied] = useState(false);
 
   // The replay of the 24 years plays first:
@@ -67,11 +70,11 @@ export default function Results() {
   if (!game || game.phase !== 'ended') {
     return (
       <div className="container page-header results-empty">
-        <span className="kicker">2050 report card</span>
-        <h1>No finished game yet</h1>
-        <p>Play through to 2050 (or get voted out trying) and your island’s report card will appear here.</p>
+        <span className="kicker">{t('2050 report card')}</span>
+        <h1>{t('No finished game yet')}</h1>
+        <p>{t('Play through to 2050 (or get voted out trying) and your island’s report card will appear here.')}</p>
         <Link to={game ? '/play' : '/play/setup'} className="btn btn-primary">
-          {game ? 'Continue your game' : 'Start a game'} →
+          {t(game ? 'Continue your game' : 'Start a game')} →
         </Link>
       </div>
     );
@@ -91,7 +94,11 @@ export default function Results() {
   }));
 
   async function share() {
-    const text = `I led ${game.islandName} to the “${ending.title}” ending in Island 2050 with an SDG score of ${overall}/100. Can you do better?`;
+    const text = t('I led {island} to the “{ending}” ending in Island 2050 with an SDG score of {score}/100. Can you do better?', {
+      island: game.islandName,
+      ending: t(ending.title),
+      score: overall,
+    });
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -125,17 +132,17 @@ export default function Results() {
         <div className="container results-hero-inner">
           <motion.div variants={heroText} initial="hidden" animate={replaying ? 'hidden' : 'shown'}>
             <span className="kicker">
-              {game.islandName} · {finalYear} · {DIFFICULTIES[game.difficulty].label}
+              {game.islandName} · {finalYear} · {t(DIFFICULTIES[game.difficulty].label)}
             </span>
             <div className="ending-icon">{ending.icon}</div>
-            <h1>{ending.title}</h1>
-            <p className="ending-text">{fillIsland(ending.text, game.islandName)}</p>
+            <h1>{t(ending.title)}</h1>
+            <p className="ending-text">{fillIsland(t(ending.text), game.islandName)}</p>
             <div className="results-actions">
               <Link to="/play/setup" className="btn btn-primary">
-                Play again
+                {t('Play again')}
               </Link>
               <button className="btn btn-ghost" onClick={share}>
-                {copied ? 'Copied!' : 'Copy result to share'}
+                {t(copied ? 'Copied!' : 'Copy result to share')}
               </button>
             </div>
           </motion.div>
@@ -160,7 +167,7 @@ export default function Results() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                 >
-                  ↺ Replay {finalYear - game.history[0].year} years
+                  ↺ {t('Replay {n} years', { n: finalYear - game.history[0].year })}
                 </motion.button>
               )}
             </motion.div>
@@ -181,8 +188,8 @@ export default function Results() {
           <section className="card report-card">
             <div className="report-card-head">
               <div>
-                <span className="kicker">Report card</span>
-                <h2>How {game.islandName} did on the SDGs</h2>
+                <span className="kicker">{t('Report card')}</span>
+                <h2>{t('How {island} did on the SDGs', { island: game.islandName })}</h2>
               </div>
               <div className="big-score">
                 <span>{overall}</span>
@@ -203,8 +210,8 @@ export default function Results() {
                     {sdg.number}
                   </span>
                   <div className="rc-name">
-                    <b>{sdg.name}</b>
-                    <span className="muted">{sdg.measuredBy}</span>
+                    <b>{t(sdg.name)}</b>
+                    <span className="muted">{t(sdg.measuredBy)}</span>
                   </div>
                   <Meter value={scores[sdg.id]} color={sdg.color} height={12} />
                   <span className="rc-score">{scores[sdg.id]}</span>
@@ -219,8 +226,8 @@ export default function Results() {
 
           {/* ── Chart ── */}
           <section className="card">
-            <span className="kicker">Over time</span>
-            <h2>Your island, year by year</h2>
+            <span className="kicker">{t('Over time')}</span>
+            <h2>{t('Your island, year by year')}</h2>
             <div className="chart-wrap">
               <ResponsiveContainer width="100%" height={320}>
                 <LineChart data={chartData} margin={{ top: 10, right: 16, left: -16, bottom: 0 }}>
@@ -234,7 +241,7 @@ export default function Results() {
                       key={l.key}
                       type="monotone"
                       dataKey={l.key}
-                      name={l.label}
+                      name={t(l.label)}
                       stroke={l.color}
                       strokeWidth={l.width ?? 2}
                       dot={false}
@@ -247,26 +254,26 @@ export default function Results() {
 
           {/* ── Timeline ── */}
           <section className="card">
-            <span className="kicker">Your decisions</span>
-            <h2>Timeline</h2>
+            <span className="kicker">{t('Your decisions')}</span>
+            <h2>{t('Timeline')}</h2>
             <ol className="timeline">
-              {game.timeline.map((t) => (
-                <li key={t.turn}>
-                  <div className="tl-term">{t.term}</div>
+              {game.timeline.map((entry) => (
+                <li key={entry.turn}>
+                  <div className="tl-term">{entry.term}</div>
                   <div className="tl-body">
                     <div>
-                      {t.policies.length ? (
-                        t.policies.map((id) => (
+                      {entry.policies.length ? (
+                        entry.policies.map((id) => (
                           <span key={id} className="tl-policy">
-                            {POLICY_BY_ID[id].icon} {POLICY_BY_ID[id].name}
+                            {POLICY_BY_ID[id].icon} {t(POLICY_BY_ID[id].name)}
                           </span>
                         ))
                       ) : (
-                        <span className="muted">No new policies</span>
+                        <span className="muted">{t('No new policies')}</span>
                       )}
                     </div>
                     <div className="tl-event">
-                      {t.event.icon} {t.event.title} → <i>{t.event.choice}</i>
+                      {entry.event.icon} {t(entry.event.title)} → <i>{t(entry.event.choice)}</i>
                     </div>
                   </div>
                 </li>
@@ -275,14 +282,16 @@ export default function Results() {
           </section>
 
           <section className="results-next">
-            <h2>Want to understand what happened?</h2>
-            <p className="muted">Every policy in the game is based on real choices that Taiwan and other countries are making right now.</p>
+            <h2>{t('Want to understand what happened?')}</h2>
+            <p className="muted">
+              {t('Every policy in the game is based on real choices that Taiwan and other countries are making right now.')}
+            </p>
             <div className="results-actions">
               <Link to="/learn" className="btn btn-dark">
-                Explore the policies
+                {t('Explore the policies')}
               </Link>
               <Link to="/hall" className="btn btn-ghost">
-                Hall of Islands
+                {t('Hall of Islands')}
               </Link>
             </div>
           </section>

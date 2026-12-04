@@ -10,6 +10,7 @@
 import { motion } from 'framer-motion';
 import { START_STATS } from '../game/constants.js';
 import './IslandMap.css';
+import { useLang } from '../i18n/LanguageContext.jsx';
 
 const ISLAND_PATH =
   'M 230 300 C 200 240, 250 170, 330 140 C 400 112, 480 100, 545 130 C 610 158, 640 210, 620 270 C 600 330, 540 380, 460 395 C 380 410, 290 380, 250 345 C 235 330, 232 315, 230 300 Z';
@@ -66,6 +67,7 @@ function mix(a, b, t) {
 
 // A feature fades and grows in when it appears.
 function Feature({ status, children, title }) {
+  const { t } = useLang();
   if (status === 'none') return null;
   return (
     <motion.g
@@ -75,7 +77,7 @@ function Feature({ status, children, title }) {
       animate={{ opacity: status === 'building' ? 0.55 : 1, y: 0 }}
       transition={{ duration: 0.8, ease: 'easeOut' }}
     >
-      <title>{status === 'building' ? `${title} (under construction)` : title}</title>
+      <title>{status === 'building' ? t('{name} (under construction)', { name: t(title) }) : t(title)}</title>
       {children}
     </motion.g>
   );
@@ -103,6 +105,7 @@ function Turbine({ x, y, spinning }) {
 
 // fit="slice" fills a wide frame by cropping a little ocean off the top and bottom.
 export default function IslandMap({ stats = START_STATS, features = {}, className = '', fit = 'meet' }) {
+  const { t } = useLang();
   const f = (id) => features[id] ?? 'none';
 
   const eco = clamp01(stats.ecosystem / 100);
@@ -124,7 +127,7 @@ export default function IslandMap({ stats = START_STATS, features = {}, classNam
       viewBox="0 0 800 500"
       preserveAspectRatio={`xMidYMid ${fit}`}
       role="img"
-      aria-label="Map of the island"
+      aria-label={t('Map of the island')}
     >
       <defs>
         <radialGradient id="ocean" cx="50%" cy="45%" r="75%">
@@ -270,7 +273,7 @@ export default function IslandMap({ stats = START_STATS, features = {}, classNam
 
       {/* Coal plant (south-west) */}
       <g>
-        <title>{coalStatus === 'done' ? 'Coal plant (closed)' : 'Coal power plant'}</title>
+        <title>{t(coalStatus === 'done' ? 'Coal plant (closed)' : 'Coal power plant')}</title>
         <g opacity={coalStatus === 'done' ? 0.45 : 1} style={{ transition: 'opacity 1s' }}>
           <rect x="296" y="350" width="44" height="22" fill="#6d6560" />
           <rect x="302" y="322" width="8" height="30" fill="#857b74" />

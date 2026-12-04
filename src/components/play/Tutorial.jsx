@@ -9,12 +9,13 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { MAX_POLICIES_PER_TURN, VOTE_OUT_THRESHOLD } from '../../game/constants.js';
+import { useLang } from '../../i18n/LanguageContext.jsx';
 
 const STEPS = [
   {
     target: 'hud',
     title: 'Money & trust',
-    text: `Your budget and your approval. Taxes come in every term, and finished projects cost upkeep. Keep approval above ${VOTE_OUT_THRESHOLD}%, because there's an election every 4 years.`,
+    text: 'Your budget and your approval. Taxes come in every term, and finished projects cost upkeep. Keep approval above {vote}%, because there’s an election every 4 years.',
   },
   {
     target: 'map',
@@ -34,7 +35,7 @@ const STEPS = [
   {
     target: 'policy-card',
     title: 'Policies',
-    text: `Pick up to ${MAX_POLICIES_PER_TURN} policies per term. Each card shows the cost, upkeep, build time, and effects. “/term” effects repeat every term once a project is finished.`,
+    text: 'Pick up to {max} policies per term. Each card shows the cost, upkeep, build time, and effects. “/term” effects repeat every term once a project is finished.',
   },
   {
     target: 'endbar',
@@ -45,7 +46,11 @@ const STEPS = [
 
 const PAD = 8; // space around the spotlight
 
+// Numbers that are filled into the step texts above.
+const VARS = { vote: VOTE_OUT_THRESHOLD, max: MAX_POLICIES_PER_TURN };
+
 export default function Tutorial({ onClose }) {
+  const { t } = useLang();
   const [step, setStep] = useState(0);
   const [rect, setRect] = useState(null);
   const current = STEPS[step];
@@ -91,7 +96,7 @@ export default function Tutorial({ onClose }) {
   }
 
   return (
-    <div className="tour" role="dialog" aria-modal="true" aria-label="How to play">
+    <div className="tour" role="dialog" aria-modal="true" aria-label={t('How to play')}>
       <div className="tour-blocker" onClick={(e) => e.stopPropagation()} />
       {rect && (
         <div
@@ -106,22 +111,22 @@ export default function Tutorial({ onClose }) {
       )}
       <motion.div key={step} className="tour-card" style={cardStyle} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
         <div className="tour-progress">
-          How to play · {step + 1}/{STEPS.length}
+          {t('How to play')} · {step + 1}/{STEPS.length}
         </div>
-        <h3>{current.title}</h3>
-        <p>{current.text}</p>
+        <h3>{t(current.title)}</h3>
+        <p>{t(current.text, VARS)}</p>
         <div className="tour-actions">
           <button className="btn btn-ghost btn-sm" onClick={onClose}>
-            Skip tutorial
+            {t('Skip tutorial')}
           </button>
           <div className="tour-nav">
             {step > 0 && (
               <button className="btn btn-ghost btn-sm" onClick={() => setStep((s) => s - 1)}>
-                Back
+                {t('Back')}
               </button>
             )}
             <button className="btn btn-primary btn-sm" onClick={next} autoFocus>
-              {last ? 'Let’s go!' : 'Next →'}
+              {t(last ? 'Let’s go!' : 'Next →')}
             </button>
           </div>
         </div>

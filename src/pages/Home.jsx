@@ -8,6 +8,7 @@ import { SDGS } from '../game/sdgs.js';
 import { CITIZENS, CITIZEN_IDS } from '../game/citizens.js';
 import { SCENES } from '../game/scenes.js';
 import { useGame } from '../game/GameContext.jsx';
+import { useLang } from '../i18n/LanguageContext.jsx';
 import './Home.css';
 
 const STEPS = [
@@ -35,6 +36,7 @@ const STEPS = [
 
 export default function Home() {
   const { game } = useGame();
+  const { t } = useLang();
   const [sceneIndex, setSceneIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const scene = SCENES[sceneIndex];
@@ -53,29 +55,30 @@ export default function Home() {
       <section className="hero">
         <div className="container hero-inner">
           <motion.div className="hero-text" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <span className="kicker">An SDG simulation game</span>
+            <span className="kicker">{t('An SDG simulation game')}</span>
             <h1>
-              One island.
+              {t('One island.')}
               <br />
-              Twenty-four years.
+              {t('Twenty-four years.')}
               <br />
-              <em>Every choice counts.</em>
+              <em>{t('Every choice counts.')}</em>
             </h1>
             <p className="hero-lede">
-              You’ve just been elected leader of Penglai, a small island a lot like Taiwan. Can you reach 2050 with clean
-              energy, safe water and a working economy, without losing the people who elected you?
+              {t(
+                'You’ve just been elected leader of Penglai, a small island a lot like Taiwan. Can you reach 2050 with clean energy, safe water and a working economy, without losing the people who elected you?',
+              )}
             </p>
             <div className="hero-actions">
               <Link to="/play/setup" className="btn btn-primary btn-lg">
-                Begin your term →
+                {t('Begin your term →')}
               </Link>
               {inProgress && (
                 <Link to="/play" className="btn btn-ghost btn-lg">
-                  Continue {game.islandName}
+                  {t('Continue {island}', { island: game.islandName })}
                 </Link>
               )}
             </div>
-            <p className="hero-meta">⏱ About 10 minutes · No sign-up · Progress saves automatically</p>
+            <p className="hero-meta">{t('⏱ About 10 minutes · No sign-up · Progress saves automatically')}</p>
           </motion.div>
 
           <div className="hero-visual">
@@ -89,11 +92,11 @@ export default function Home() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                 >
-                  {scene.caption}
+                  {t(scene.caption)}
                 </motion.p>
               </AnimatePresence>
             </div>
-            <div className="scene-tabs" role="tablist" aria-label="Island scenarios">
+            <div className="scene-tabs" role="tablist" aria-label={t('Island scenarios')}>
               {SCENES.map((s, i) => (
                 <button
                   key={s.id}
@@ -105,7 +108,7 @@ export default function Home() {
                     setPaused(true);
                   }}
                 >
-                  {s.label}
+                  {t(s.label)}
                 </button>
               ))}
             </div>
@@ -119,8 +122,8 @@ export default function Home() {
       {/* ── How it works ── */}
       <section className="section">
         <div className="container">
-          <span className="kicker">How it works</span>
-          <h2 className="section-title">Twelve terms to shape a future</h2>
+          <span className="kicker">{t('How it works')}</span>
+          <h2 className="section-title">{t('Twelve terms to shape a future')}</h2>
           <div className="steps">
             {STEPS.map((s, i) => (
               <motion.div
@@ -133,8 +136,8 @@ export default function Home() {
               >
                 <div className="step-icon">{s.icon}</div>
                 <div className="step-num">0{i + 1}</div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
+                <h3>{t(s.title)}</h3>
+                <p>{t(s.text)}</p>
               </motion.div>
             ))}
           </div>
@@ -144,25 +147,26 @@ export default function Home() {
       {/* ── SDGs ── */}
       <section className="section section-sand">
         <div className="container">
-          <span className="kicker">What’s at stake</span>
-          <h2 className="section-title">Six goals. They don’t always agree.</h2>
+          <span className="kicker">{t('What’s at stake')}</span>
+          <h2 className="section-title">{t('Six goals. They don’t always agree.')}</h2>
           <p className="section-lede">
-            The UN’s 17 Sustainable Development Goals are a shared plan for a better world by 2030. Island 2050 follows six
-            of them. The hard part is that helping one can hurt another.
+            {t(
+              'The UN’s 17 Sustainable Development Goals are a shared plan for a better world by 2030. Island 2050 follows six of them. The hard part is that helping one can hurt another.',
+            )}
           </p>
           <div className="sdg-grid">
             {SDGS.map((sdg) => (
               <div key={sdg.id} className="sdg-tile" style={{ '--sdg': sdg.color }}>
                 <div className="sdg-tile-num">{sdg.number}</div>
                 <div>
-                  <h3>{sdg.name}</h3>
-                  <p>{sdg.why}</p>
+                  <h3>{t(sdg.name)}</h3>
+                  <p>{t(sdg.why)}</p>
                 </div>
               </div>
             ))}
           </div>
           <Link to="/sdgs" className="btn btn-dark">
-            How the game measures each goal →
+            {t('How the game measures each goal →')}
           </Link>
         </div>
       </section>
@@ -170,16 +174,16 @@ export default function Home() {
       {/* ── Citizens ── */}
       <section className="section">
         <div className="container">
-          <span className="kicker">The people</span>
-          <h2 className="section-title">Meet the islanders</h2>
-          <p className="section-lede">Every policy helps someone and costs someone else. They’ll let you know how they feel.</p>
+          <span className="kicker">{t('The people')}</span>
+          <h2 className="section-title">{t('Meet the islanders')}</h2>
+          <p className="section-lede">{t('Every policy helps someone and costs someone else. They’ll let you know how they feel.')}</p>
           <div className="citizens-row">
             {CITIZEN_IDS.map((id) => (
               <div key={id} className="citizen-card">
                 <CitizenAvatar id={id} mood="happy" size={88} showBadge={false} />
-                <h3>{CITIZENS[id].name}</h3>
-                <div className="muted">{CITIZENS[id].role}</div>
-                <div className="citizen-cares">Cares about {CITIZENS[id].cares}</div>
+                <h3>{t(CITIZENS[id].name)}</h3>
+                <div className="muted">{t(CITIZENS[id].role)}</div>
+                <div className="citizen-cares">{t('Cares about {what}', { what: t(CITIZENS[id].cares) })}</div>
               </div>
             ))}
           </div>
@@ -190,18 +194,23 @@ export default function Home() {
       <section className="section section-ocean">
         <div className="container why">
           <div>
-            <span className="kicker">Why an island?</span>
-            <h2>Islands feel the future first.</h2>
+            <span className="kicker">{t('Why an island?')}</span>
+            <h2>{t('Islands feel the future first.')}</h2>
           </div>
           <div>
             <p>
-              On an island there’s nowhere to hide from your choices. Fresh water only comes from the rain, almost all fuel has
-              to be imported, and when the sea rises, the coast is where everyone lives.
+              {t(
+                'On an island there’s nowhere to hide from your choices. Fresh water only comes from the rain, almost all fuel has to be imported, and when the sea rises, the coast is where everyone lives.',
+              )}
             </p>
             <p>
-              Penglai is fictional, but it is inspired by Taiwan: a rich, high-tech island that runs on imported coal and gas,
-              that chip factories and rice farmers depend on for water, and that typhoons hit every year. Every policy in the
-              game links to real-world facts on the <Link to="/learn">Learn</Link> page.
+              {t(
+                'Penglai is fictional, but it is inspired by Taiwan: a rich, high-tech island that runs on imported coal and gas, that chip factories and rice farmers depend on for water, and that typhoons hit every year.',
+              )}{t(' ')}
+              {t('Every policy in the game links to real-world facts on the')}
+              {t(' ')}
+              <Link to="/learn">{t('Learn')}</Link>{t(' ')}
+              {t('page.')}
             </p>
           </div>
         </div>
@@ -210,9 +219,9 @@ export default function Home() {
       {/* ── Final CTA ── */}
       <section className="section final-cta">
         <div className="container">
-          <h2>The people of Penglai are waiting.</h2>
+          <h2>{t('The people of Penglai are waiting.')}</h2>
           <Link to="/play/setup" className="btn btn-primary btn-lg">
-            Take office →
+            {t('Take office →')}
           </Link>
         </div>
       </section>

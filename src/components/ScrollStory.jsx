@@ -21,6 +21,7 @@ import { Meter } from './Bits.jsx';
 import { SCENES } from '../game/scenes.js';
 import { POLICY_BY_ID } from '../game/policies.js';
 import { START_STATS, STAT_INFO, YEARS_PER_TURN } from '../game/constants.js';
+import { useLang } from '../i18n/LanguageContext.jsx';
 import './ScrollStory.css';
 
 const NEGLECT = SCENES.find((s) => s.id === 'neglect');
@@ -189,6 +190,7 @@ export default function ScrollStory() {
 }
 
 function ScrollingStory() {
+  const { t } = useLang();
   const sectionRef = useRef(null);
   // 0 when the top of the section reaches the navigation bar, 1 when its bottom reaches the bottom of the screen.
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start 64px', 'end end'] });
@@ -206,7 +208,7 @@ function ScrollingStory() {
   const glow = Math.max(0, (story.stats.renewable - START_STATS.renewable) / (ACT.stats.renewable - START_STATS.renewable));
 
   return (
-    <section className="story" ref={sectionRef} aria-label="Penglai from 2026 to 2050, two futures">
+    <section className="story" ref={sectionRef} aria-label={t('Penglai from 2026 to 2050, two futures')}>
       <div className="story-sticky">
         {/* Brown haze that thickens with the smog, green glow that grows with clean energy */}
         <div className="story-haze" style={{ opacity: haze * 0.6 }} aria-hidden="true" />
@@ -214,7 +216,7 @@ function ScrollingStory() {
 
         <div className="story-inner">
           <div className="story-text">
-            <span className={`story-kicker story-kicker-${tone}`}>{beat.kicker}</span>
+            <span className={`story-kicker story-kicker-${tone}`}>{t(beat.kicker)}</span>
             <div className={`story-year story-year-${tone}`} aria-live="off">
               {story.part === 'rewind' && <span className="story-rewind-icon">⏪</span>}
               {story.year}
@@ -228,8 +230,8 @@ function ScrollingStory() {
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.25 }}
                 >
-                  <h2>{beat.title}</h2>
-                  <p>{beat.text}</p>
+                  <h2>{t(beat.title)}</h2>
+                  <p>{t(beat.text)}</p>
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -238,7 +240,7 @@ function ScrollingStory() {
               {SHOWN_STATS.map((key) => (
                 <li key={key}>
                   <span>
-                    {STAT_INFO[key].icon} {STAT_INFO[key].label}
+                    {STAT_INFO[key].icon} {t(STAT_INFO[key].label)}
                   </span>
                   <Meter value={story.stats[key]} color={statColor(key, story.stats[key])} height={7} />
                   <b>{Math.round(story.stats[key])}</b>
@@ -278,7 +280,7 @@ function ScrollingStory() {
         <AnimatePresence>
           {story.part === 'today' && (
             <motion.div className="story-hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-              Scroll to 2050 <span aria-hidden="true">↓</span>
+              {t('Scroll to 2050')} <span aria-hidden="true">↓</span>
             </motion.div>
           )}
         </AnimatePresence>
@@ -289,11 +291,12 @@ function ScrollingStory() {
 
 /** The same two futures side by side, without scrolling animation. */
 function StillStory() {
+  const { t } = useLang();
   return (
     <section className="section story-still">
       <div className="container">
-        <span className="kicker">Two futures</span>
-        <h2 className="section-title">Same island. Same 24 years.</h2>
+        <span className="kicker">{t('Two futures')}</span>
+        <h2 className="section-title">{t('Same island. Same 24 years.')}</h2>
         <div className="story-still-grid">
           {[NEGLECT, ACT].map((scene) => (
             <figure key={scene.id}>
@@ -301,7 +304,7 @@ function StillStory() {
                 <IslandMap stats={scene.stats} features={scene.features} />
               </div>
               <figcaption>
-                <b>{scene.label}</b> {scene.caption}
+                <b>{t(scene.label)}</b> {t(scene.caption)}
               </figcaption>
             </figure>
           ))}

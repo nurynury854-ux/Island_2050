@@ -94,3 +94,20 @@ Newest at the bottom. Format: **what** was decided, **alternatives** considered,
 - **Counting:** the browser downloads the most recent 1,000 games and counts the "% who chose X" in JavaScript
   ("the database stores, JavaScript counts"). It is simple to explain and fast enough at this size.
 
+### D18: Traditional Chinese, with English text as the key (2026-12-04)
+- **Decided:** The whole site (except the `/present` slides, which are given live in English) can be switched to
+  Traditional Chinese (繁體中文, Taiwan usage) with a small 中文 / EN button in the top bar. The choice is remembered.
+- **How:** "gettext" style. Components write `t('Take office')`, and two dictionaries map the English to Chinese
+  (`src/i18n/zh-ui.js` for the pages, `src/i18n/zh-game.js` for the game content). Keys may have `{placeholders}`.
+- **Alternatives:** (a) put both languages inside every data file (`name: { en, zh }`); (b) a library like i18next.
+- **Why:** The data files, the engine and saved games stay exactly as they were, because the game stores English
+  text (event titles, choices) in the save and in the online database. With English as the key, all of that
+  translates on screen too, even the "what other leaders chose" stats. If a translation is missing, the English shows,
+  so nothing breaks. No library was needed: the core is about 70 lines (`src/i18n/translate.js`).
+- **Event text built from pieces** (e.g. a typhoon's random name, or a drought description that changes if you built a
+  chip fab) is matched by templates like `"Typhoon {name} makes landfall"`, and the piece itself is translated too.
+- **Safety net:** `npm run i18n-check` collects every English text (from the `t()` calls in the code, the data
+  files, and 400 bot games that record every event text the engine produces) and lists any without Chinese.
+- **Chinese fonts** (Noto Sans/Serif TC) are only downloaded when someone switches to Chinese, so the English site
+  doesn't get slower.
+

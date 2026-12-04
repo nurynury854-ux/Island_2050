@@ -12,11 +12,13 @@ import { POLICY_BY_ID } from '../game/policies.js';
 import { EVENTS } from '../game/events.js';
 import { ENDING_BY_ID } from '../game/story.js';
 import { ShareBar } from './WorldStats.jsx';
+import { useLang } from '../i18n/LanguageContext.jsx';
 import './WorldStats.css';
 
 const EVENT_BY_ID = Object.fromEntries(EVENTS.map((e) => [e.id, e]));
 
 export default function YouVsWorld({ game }) {
+  const { t } = useLang();
   const run = useMemo(() => summarizeRun(game), [game]);
 
   // Wait until this game is in the database, so the numbers include it.
@@ -28,12 +30,12 @@ export default function YouVsWorld({ game }) {
 
   return (
     <section className="card you-vs-world">
-      <span className="kicker">You vs. the world</span>
-      <h2>How your island compares</h2>
+      <span className="kicker">{t('You vs. the world')}</span>
+      <h2>{t('How your island compares')}</h2>
       {world.status === 'error' ? (
-        <p className="muted">📡 Connect to the internet to compare your island with every other player’s.</p>
+        <p className="muted">{t('📡 Connect to the internet to compare your island with every other player’s.')}</p>
       ) : !world.data ? (
-        <p className="muted">Comparing {game.islandName} with islands from around the world…</p>
+        <p className="muted">{t('Comparing {island} with islands from around the world…', { island: game.islandName })}</p>
       ) : (
         <Comparison run={run} timeline={game.timeline} demo={run.demo} {...world.data} />
       )}
@@ -42,6 +44,7 @@ export default function YouVsWorld({ game }) {
 }
 
 function Comparison({ run, timeline, demo, rank, stats }) {
+  const { t, lang } = useLang();
   const ending = ENDING_BY_ID[run.ending];
   const endingShare = (stats.endings[run.ending] ?? 0) / stats.total;
 
@@ -64,11 +67,14 @@ function Comparison({ run, timeline, demo, rank, stats }) {
   const candidates = [
     ...run.policies.map((id) => ({
       share: (stats.policies[id] ?? 0) / stats.total,
-      text: `passed ${POLICY_BY_ID[id].icon} ${POLICY_BY_ID[id].name}`,
+      text: t('of leaders passed {policy}: your rarest call', { policy: `${POLICY_BY_ID[id].icon} ${t(POLICY_BY_ID[id].name)}` }),
     })),
     ...choices.filter((c) => c.share !== null).map((c) => ({
       share: c.share,
-      text: `chose “${c.event.choice}” in the ${EVENT_BY_ID[c.event.id]?.name.toLowerCase() ?? 'event'}`,
+      text: t('of leaders chose “{choice}” in the {event}: your rarest call', {
+        choice: t(c.event.choice),
+        event: lang === 'en' ? (EVENT_BY_ID[c.event.id]?.name.toLowerCase() ?? 'event') : t(EVENT_BY_ID[c.event.id]?.name ?? 'event'),
+      }),
     })),
   ];
   const rarest = candidates.sort((a, b) => a.share - b.share)[0];
@@ -76,8 +82,8 @@ function Comparison({ run, timeline, demo, rank, stats }) {
   if (stats.total <= 1 && !demo) {
     return (
       <p>
-        🏆 <b>{run.islandName} is the very first island on the global leaderboard.</b> Every player after you will be
-        compared with you.
+        🏆 <b>{t('{island} is the very first island on the global leaderboard.', { island: run.islandName })}</b>{t(' ')}
+        {t('Every player after you will be compared with you.')}
       </p>
     );
   }
@@ -89,44 +95,46 @@ function Comparison({ run, timeline, demo, rank, stats }) {
       <div className="yvw-tiles">
         <div className="yvw-tile">
           <span className="yvw-big">
-            #{rank.rank} <small>of {rank.total.toLocaleString()}</small>
+            #{rank.rank} <small>{t('of {total}', { total: rank.total.toLocaleString() })}</small>
           </span>
           <span>
-            {demo ? 'where this demo island would rank' : 'on the global leaderboard'}
-            {rank.total >= 10 && ` · top ${topPercent}%`}
+            {t(demo ? 'where this demo island would rank' : 'on the global leaderboard')}
+            {rank.total >= 10 && ` · ${t('top {n}%', { n: topPercent })}`}
           </span>
         </div>
         <div className="yvw-tile">
           <span className="yvw-big">{pct(stats.endings[run.ending] ?? 0, stats.total)}</span>
           <span>
-            {endingShare < 0.2 ? 'Only ' : ''}of leaders reached {ending.icon} {ending.title}
+            {t(endingShare < 0.2 ? 'of leaders reached {ending}: a rare ending' : 'of leaders reached {ending}', {
+              ending: `${ending.icon} ${t(ending.title)}`,
+            })}
           </span>
         </div>
         {rarest && (
           <div className="yvw-tile">
             <span className="yvw-big">{pct(rarest.share, 1)}</span>
-            <span>of leaders {rarest.text}: your rarest call</span>
+            <span>{rarest.text}</span>
           </div>
         )}
       </div>
 
       {choices.length > 0 && (
         <>
-          <h3>Your answers to each event</h3>
+          <h3>{t('Your answers to each event')}</h3>
           <ul className="yvw-list">
             {choices.map((c) => (
               <li key={c.turn}>
                 <span className="muted">
-                  {c.event.icon} {EVENT_BY_ID[c.event.id]?.name ?? c.event.title}
+                  {c.event.icon} {t(EVENT_BY_ID[c.event.id]?.name ?? c.event.title)}
                 </span>
-                <span>{c.event.choice}</span>
+                <span>{t(c.event.choice)}</span>
                 {c.share === null ? (
-                  <span className="yvw-first">You’re the first leader to face this</span>
+                  <span className="yvw-first">{t('You’re the first leader to face this')}</span>
                 ) : (
                   <>
                     <ShareBar share={c.share} color={c.share >= 0.5 ? 'var(--leaf-500)' : 'var(--sun-400)'} />
                     <span className="yvw-same">
-                      <b>{pct(c.share, 1)}</b> of others agreed
+                      <b>{pct(c.share, 1)}</b> {t('of others agreed')}
                     </span>
                   </>
                 )}
@@ -137,7 +145,8 @@ function Comparison({ run, timeline, demo, rank, stats }) {
       )}
 
       <p className="muted yvw-note">
-        Based on {stats.total.toLocaleString()} finished islands. <Link to="/hall">See the full leaderboard and stats →</Link>
+        {t('Based on {n} finished islands.', { n: stats.total.toLocaleString() })}{t(' ')}
+        <Link to="/hall">{t('See the full leaderboard and stats →')}</Link>
       </p>
     </>
   );

@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useGame } from '../game/GameContext.jsx';
 import { getReturnSlide } from '../game/storage.js';
+import { useLang } from '../i18n/LanguageContext.jsx';
 import './Layout.css';
 
 const NAV_LINKS = [
@@ -16,6 +17,7 @@ const NAV_LINKS = [
 export default function Layout({ bare = false }) {
   const { pathname, hash } = useLocation();
   const { game } = useGame();
+  const { t } = useLang();
   const hasGameInProgress = game && game.phase !== 'ended';
   // Set when the presenter jumps from the slides into the live demo.
   const returnSlide = getReturnSlide();
@@ -31,7 +33,7 @@ export default function Layout({ bare = false }) {
     <div className={`layout ${bare ? 'layout-bare' : ''}`}>
       <header className="nav">
         <div className="nav-inner">
-          <Link to="/" className="nav-logo" aria-label="Island 2050 home">
+          <Link to="/" className="nav-logo" aria-label={t('Island 2050 home')}>
             <LogoMark />
             <span>
               Island <b>2050</b>
@@ -40,27 +42,28 @@ export default function Layout({ bare = false }) {
           {/* Shown after the presenter jumps from the slides into the live demo */}
           {returnSlide && (
             <Link to={`/present/${returnSlide}`} className="back-to-slides">
-              ← Back to slides
+              {t('← Back to slides')}
             </Link>
           )}
           <nav className="nav-links" aria-label="Main">
             {NAV_LINKS.map((l) => (
               <NavLink key={l.to} to={l.to}>
-                {l.label}
+                {t(l.label)}
               </NavLink>
             ))}
           </nav>
           {/* Opens the slides. Hidden while "Back to slides" is showing, so there aren't two slide buttons. */}
           {!returnSlide && (
-            <Link to="/present" className="nav-present" title="Open the presentation slides">
+            <Link to="/present" className="nav-present" title={t('Open the presentation slides')}>
               <span className="nav-present-icon" aria-hidden="true">
                 ▶
               </span>
-              Present
+              {t('Present')}
             </Link>
           )}
+          <LangToggle />
           <Link to={hasGameInProgress ? '/play' : '/play/setup'} className="btn btn-primary btn-sm nav-cta">
-            {hasGameInProgress ? 'Continue' : 'Play'}
+            {t(hasGameInProgress ? 'Continue' : 'Play')}
           </Link>
         </div>
       </header>
@@ -77,18 +80,18 @@ export default function Layout({ bare = false }) {
                 <LogoMark /> Island 2050
               </div>
               <p className="muted">
-                A Web Programming final project about the UN Sustainable Development Goals.
-                Penglai is a fictional island inspired by Taiwan.
+                {t('A Web Programming final project about the UN Sustainable Development Goals.')}{t(' ')}
+                {t('Penglai is a fictional island inspired by Taiwan.')}
               </p>
             </div>
             <div className="footer-links">
-              <Link to="/play/setup">Play</Link>
+              <Link to="/play/setup">{t('Play')}</Link>
               {NAV_LINKS.map((l) => (
                 <Link key={l.to} to={l.to}>
-                  {l.label}
+                  {t(l.label)}
                 </Link>
               ))}
-              <Link to="/present">Presentation</Link>
+              <Link to="/present">{t('Presentation')}</Link>
               <a href="https://sdgs.un.org/goals" target="_blank" rel="noreferrer">
                 UN SDGs ↗
               </a>
@@ -97,6 +100,24 @@ export default function Layout({ bare = false }) {
         </footer>
       )}
     </div>
+  );
+}
+
+/** The language switch: shows the language you'd switch TO. */
+function LangToggle() {
+  const { lang, setLang } = useLang();
+  const toZh = lang === 'en';
+  return (
+    <button
+      type="button"
+      className="lang-toggle"
+      onClick={() => setLang(toZh ? 'zh' : 'en')}
+      aria-label={toZh ? 'Switch to Traditional Chinese' : '切換成英文'}
+      title={toZh ? 'Switch to Traditional Chinese' : '切換成英文'}
+      lang={toZh ? 'zh-Hant' : 'en'}
+    >
+      {toZh ? '中文' : 'EN'}
+    </button>
   );
 }
 

@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "balance": "node scripts/balance.mjs"
+    "balance": "node scripts/balance.mjs",
+    "i18n-check": "node scripts/i18n-check.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

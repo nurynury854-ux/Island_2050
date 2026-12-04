@@ -2,8 +2,10 @@
 import { formatMoney } from '../Bits.jsx';
 import { TOTAL_TURNS, VOTE_OUT_THRESHOLD, termLabel, isElectionTurn, yearOfTurn } from '../../game/constants.js';
 import { projectedIncome } from '../../game/engine.js';
+import { useLang } from '../../i18n/LanguageContext.jsx';
 
 export default function Hud({ game, onQuit, onHelp }) {
+  const { t } = useLang();
   const income = projectedIncome(game);
   const approval = Math.round(game.stats.approval);
   const election = isElectionTurn(game.turn);
@@ -18,7 +20,7 @@ export default function Hud({ game, onQuit, onHelp }) {
       <div className="hud-island">
         <div className="hud-name">{game.islandName}</div>
         <div className="hud-term">
-          {termLabel(game.turn)} · Term {game.turn + 1}/{TOTAL_TURNS}
+          {termLabel(game.turn)} · {t('Term {n}/{total}', { n: game.turn + 1, total: TOTAL_TURNS })}
         </div>
         <div className="hud-progress" aria-hidden="true">
           <div style={{ width: `${((game.turn + 1) / TOTAL_TURNS) * 100}%` }} />
@@ -27,35 +29,36 @@ export default function Hud({ game, onQuit, onHelp }) {
 
       <div className="hud-stats" data-tour="hud">
       <div className="hud-stat">
-        <span className="hud-label">Budget</span>
+        <span className="hud-label">{t('Budget')}</span>
         <span className={`hud-value ${game.budget < 0 ? 'neg' : ''}`}>💰 {formatMoney(game.budget)}</span>
         <span className={`hud-sub ${income < 0 ? 'neg' : ''}`}>
           {income >= 0 ? '+' : ''}
-          {formatMoney(income)} / term
+          {formatMoney(income)} {t('/ term')}
         </span>
       </div>
 
       <div className="hud-stat">
-        <span className="hud-label">Approval</span>
+        <span className="hud-label">{t('Approval')}</span>
         <span className={`hud-value ${approvalDanger ? 'neg' : ''}`}>👍 {approval}%</span>
         <span className="hud-sub">
-          need {VOTE_OUT_THRESHOLD}%{nextElectionYear && !election ? ` · next election ${nextElectionYear}` : ''}
+          {t('need {n}%', { n: VOTE_OUT_THRESHOLD })}
+          {nextElectionYear && !election ? ` · ${t('next election {year}', { year: nextElectionYear })}` : ''}
         </span>
       </div>
       </div>
 
       {election && (
-        <div className="hud-election" title="Your approval at the end of this term decides the election">
-          🗳 Election at the end of this term
+        <div className="hud-election" title={t('Your approval at the end of this term decides the election')}>
+          {t('🗳 Election at the end of this term')}
         </div>
       )}
 
       <div className="hud-buttons">
         <button className="btn btn-ghost btn-sm" onClick={onHelp} disabled={game.phase !== 'planning'}>
-          ? How to play
+          {t('? How to play')}
         </button>
         <button className="btn btn-ghost btn-sm" onClick={onQuit}>
-          Save & exit
+          {t('Save & exit')}
         </button>
       </div>
     </div>

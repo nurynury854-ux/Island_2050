@@ -51,6 +51,12 @@ src/
     YouVsWorld.jsx     "You vs. the world" (report card)
     play/              the pieces of the game screen (HUD, cards, pop-ups)
 
+  i18n/                ← TRANSLATION (English ↔ 繁體中文)
+    translate.js       how t('English') finds the Chinese
+    LanguageContext.jsx  which language is on (the 中文 / EN button)
+    zh-ui.js           Chinese for the pages and buttons
+    zh-game.js         Chinese for policies, events, story, SDGs
+
   styles/global.css    colors, fonts, buttons (the design system)
 
 public/citizens/       ← put the citizen photos here (see the README inside)
@@ -69,3 +75,5 @@ The React pages only *display* that state and call engine functions when you cli
 | Change colors or fonts | `:root` in `src/styles/global.css` |
 | Add my photos | Drop `id-mood.jpg` files into `public/citizens/` |
 | Change the advisor's name | `name` of `advisor` in `src/game/citizens.js` |
+| Fix or change a Chinese translation | `src/i18n/zh-ui.js` (pages) or `src/i18n/zh-game.js` (game content) |
+| Check every text has Chinese | `npm run i18n-check` |

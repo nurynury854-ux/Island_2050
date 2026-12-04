@@ -2,12 +2,14 @@
 // if it exists; otherwise draws an emoji placeholder in their color.
 import { useState } from 'react';
 import { CITIZENS } from '../game/citizens.js';
+import { useLang } from '../i18n/LanguageContext.jsx';
 import './CitizenAvatar.css';
 
 const MOOD_BADGE = { happy: '😊', neutral: '😐', angry: '😠' };
 const missingPhotos = new Set(); // remember which photos don't exist, so we don't keep asking
 
 export default function CitizenAvatar({ id, mood = 'neutral', size = 64, showBadge = true }) {
+  const { t } = useLang();
   const citizen = CITIZENS[id];
   const src = `/citizens/${id}-${mood}.jpg`;
   const [failed, setFailed] = useState(missingPhotos.has(src));
@@ -17,12 +19,12 @@ export default function CitizenAvatar({ id, mood = 'neutral', size = 64, showBad
     <div
       className={`avatar avatar-${mood}`}
       style={{ width: size, height: size, '--avatar-color': citizen.color }}
-      title={`${citizen.name}, ${citizen.role}`}
+      title={`${t(citizen.name)}, ${t(citizen.role)}`}
     >
       {usePhoto ? (
         <img
           src={src}
-          alt={`${citizen.name} looking ${mood}`}
+          alt={`${t(citizen.name)} (${t(mood)})`}
           onError={() => {
             missingPhotos.add(src);
             setFailed(true);

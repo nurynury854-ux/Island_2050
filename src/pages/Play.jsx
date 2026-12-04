@@ -25,6 +25,7 @@ import ChapterOverlay from '../components/play/ChapterOverlay.jsx';
 import EventModal from '../components/play/EventModal.jsx';
 import ReportModal from '../components/play/ReportModal.jsx';
 import { formatMoney } from '../components/Bits.jsx';
+import { useLang } from '../i18n/LanguageContext.jsx';
 import './Play.css';
 
 export default function Play() {
@@ -73,6 +74,7 @@ export default function Play() {
 }
 
 function PolicyTray({ game, onEnact }) {
+  const { t } = useLang();
   const [selected, setSelected] = useState([]);
   const [category, setCategory] = useState('All');
   const available = POLICIES.filter((p) => !game.policies[p.id]);
@@ -94,24 +96,23 @@ function PolicyTray({ game, onEnact }) {
     <section className="tray">
       <div className="tray-head">
         <div>
-          <h2>Policies this term</h2>
+          <h2>{t('Policies this term')}</h2>
           <p className="muted">
-            Choose up to {MAX_POLICIES_PER_TURN}. Effects marked “/term” repeat every term once the project is finished.
+            {t('Choose up to {n}. Effects marked “/term” repeat every term once the project is finished.', { n: MAX_POLICIES_PER_TURN })}
           </p>
         </div>
       </div>
 
       {available.length === 0 ? (
         <div className="card tray-empty">
-          🎉 You’ve enacted every policy available in this version. More are coming in the final version! Keep ending
-          terms to reach 2050.
+          {t('🎉 You’ve enacted every policy in the game! Keep ending terms to reach 2050.')}
         </div>
       ) : (
         <>
-          <div className="filter-row tray-filters" role="tablist" aria-label="Filter policies by category">
+          <div className="filter-row tray-filters" role="tablist" aria-label={t('Filter policies by category')}>
             {categories.map((c) => (
               <button key={c} role="tab" aria-selected={c === category} className={c === category ? 'active' : ''} onClick={() => setCategory(c)}>
-                {c}
+                {t(c)}
                 <span className="filter-count">
                   {c === 'All' ? available.length : available.filter((p) => p.category === c).length}
                 </span>
@@ -136,26 +137,26 @@ function PolicyTray({ game, onEnact }) {
       <div className="end-bar" data-tour="endbar">
         <div className="end-bar-info">
           {!planning ? (
-            <span>The term is ending…</span>
+            <span>{t('The term is ending…')}</span>
           ) : (
             <>
           <span>
+            {t('Selected')}{' '}
             <b>
               {selected.length}/{MAX_POLICIES_PER_TURN}
-            </b>{' '}
-            selected
+            </b>
           </span>
           <span>
-            Cost <b>{formatMoney(totalCost)}</b>
+            {t('Cost')} <b>{formatMoney(totalCost)}</b>
           </span>
           <span>
-            Left after <b className={game.budget - totalCost < 50 ? 'warn' : ''}>{formatMoney(game.budget - totalCost)}</b>
+            {t('Left after')} <b className={game.budget - totalCost < 50 ? 'warn' : ''}>{formatMoney(game.budget - totalCost)}</b>
           </span>
             </>
           )}
         </div>
         <button className="btn btn-primary btn-lg" disabled={!planning} onClick={() => onEnact(selected)}>
-          {selected.length === 0 ? 'Skip & end term →' : 'Pass policies & end term →'}
+          {t(selected.length === 0 ? 'Skip & end term →' : 'Pass policies & end term →')}
         </button>
       </div>
     </section>

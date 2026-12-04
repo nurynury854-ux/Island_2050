@@ -174,7 +174,7 @@ Wireframes for all 8 pages (plus a site map and the turn loop) are in [`wirefram
 | Nov 20–26 | Slides (`/present` ✅, built Nov 8), rehearse the live demo | ⏳ |
 | **Nov 27** | **Submit slides by 23:59 + present** | |
 | Nov 28–Dec 4 | Supabase global leaderboard + "% of players chose X" stats | ✅ |
-| Dec 5–11 | Citizen photos, sound, Chinese (decide), polish | |
+| Dec 5–11 | Citizen photos, sound, Traditional Chinese ✅, polish | ⏳ |
 | Dec 12–18 | Creator playtests the finished game → tune length/difficulty, bug fixes, **due Dec 18** | |
 
 The app targets **laptops and desktops** (1280×720 and up); see decision D13.
@@ -195,10 +195,11 @@ Things to put in the final slides when we update `/present`:
       call (free, quick, kept separate by its own table and security rules, easy to move). Show the security rules: anyone can
       add a game and read the board, nobody can edit, delete or fake an impossible score.
 - [ ] Update the progress slide: the Hall of Islands is no longer "partial".
+- [ ] Show the 中文 / EN switch (and mention the translation check: every text is covered).
 - [ ] Before presenting: decide whether to remove the 24 "Bot test run" islands (`client_id` starts with `bot-`).
 
 ## 9. Open questions / to decide later
-- [ ] Chinese language toggle in the final version? (decide in week 5)
+- [x] Chinese language toggle in the final version? → Yes: Traditional Chinese, 中文/EN button in the nav (D18)
 - [x] Supabase vs Firebase for the global leaderboard → Supabase (D17)
 - [ ] Sound effects / music?
 - [ ] Final policy & event list

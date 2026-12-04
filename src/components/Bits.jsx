@@ -2,17 +2,19 @@
 import { motion } from 'framer-motion';
 import { STAT_INFO } from '../game/constants.js';
 import { SDGS } from '../game/sdgs.js';
+import { useLang } from '../i18n/LanguageContext.jsx';
 
 const SDG_BY_ID = Object.fromEntries(SDGS.map((s) => [s.id, s]));
 
 /** Colored SDG badge, e.g. [7] Energy */
 export function SdgChip({ id, long = false }) {
+  const { t } = useLang();
   const sdg = SDG_BY_ID[id];
   if (!sdg) return null;
   return (
-    <span className="sdg-chip" style={{ background: sdg.color }} title={`SDG ${sdg.number}: ${sdg.name}`}>
+    <span className="sdg-chip" style={{ background: sdg.color }} title={`SDG ${sdg.number}: ${t(sdg.name)}`}>
       <b>{sdg.number}</b>
-      {long ? sdg.name : sdg.short}
+      {t(long ? sdg.name : sdg.short)}
     </span>
   );
 }
@@ -21,6 +23,7 @@ export const formatMoney = (n) => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n
 
 /** Turns { gdp: 5, water: -3 } into "▲ +5 Economy  ▼ −3 Water" with green/red colors. */
 export function EffectList({ effects = {}, suffix = '' }) {
+  const { t } = useLang();
   const items = Object.entries(effects).filter(([, v]) => Math.round(v * 10) !== 0);
   if (!items.length) return null;
   return (
@@ -33,7 +36,7 @@ export function EffectList({ effects = {}, suffix = '' }) {
         return (
           <li key={key} className={good ? 'good' : 'bad'}>
             {value > 0 ? '▲' : '▼'} {info.money && value > 0 ? '+' : ''}
-            {shown} {info.label}
+            {shown} {t(info.label)}
             {suffix}
           </li>
         );

@@ -51,6 +51,13 @@
   --nav-height: 64px;
 }
 
+/* In Chinese, the Latin fonts are kept for letters and numbers, and Noto (or the
+   computer's own Chinese font) draws the characters. Only the fonts change. */
+:root:lang(zh-Hant) {
+  --font-display: 'Fraunces', 'Noto Serif TC', 'Songti TC', serif;
+  --font-body: 'DM Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+}
+
 *,
 *::before,
 *::after {

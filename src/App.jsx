@@ -14,8 +14,10 @@ import Sdgs from './pages/Sdgs.jsx';
 import Hall from './pages/Hall.jsx';
 import About from './pages/About.jsx';
 import NotFound from './pages/NotFound.jsx';
+import { useLang } from './i18n/LanguageContext.jsx';
 
 export default function App() {
+  const { t } = useLang();
   return (
     <Routes>
       <Route element={<Layout />}>
@@ -24,7 +26,7 @@ export default function App() {
         <Route
           path="/play/results"
           element={
-            <Suspense fallback={<div className="container page-header">Loading your report card…</div>}>
+            <Suspense fallback={<div className="container page-header">{t('Loading your report card…')}</div>}>
               <Results />
             </Suspense>
           }

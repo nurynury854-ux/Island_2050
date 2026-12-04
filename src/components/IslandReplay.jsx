@@ -19,6 +19,7 @@ import { Meter } from './Bits.jsx';
 import { islandFeaturesAt } from '../game/engine.js';
 import { ENDING_BY_ID } from '../game/story.js';
 import { TOTAL_TURNS } from '../game/constants.js';
+import { useLang } from '../i18n/LanguageContext.jsx';
 import './IslandReplay.css';
 
 // Timing, in milliseconds
@@ -41,6 +42,7 @@ export default function IslandReplay({ game, fromHero = false, onDone }) {
   const last = frames.length - 1;
   const ending = ENDING_BY_ID[game.ending];
 
+  const { t } = useLang();
   const [step, setStep] = useState(0); // which frame is showing
   const [stage, setStage] = useState('playing'); // 'playing' → 'ending' → 'leaving'
 
@@ -77,9 +79,9 @@ export default function IslandReplay({ game, fromHero = false, onDone }) {
   const fade = { initial: { opacity: 0 }, animate: { opacity: hudVisible ? 1 : 0 }, transition: { duration: 0.3 } };
 
   return (
-    <div className="replay" role="dialog" aria-label={`Replay of ${game.islandName}, ${frames[0].year} to ${frames[last].year}`}>
+    <div className="replay" role="dialog" aria-label={t('Replay of {island}, {from} to {to}', { island: game.islandName, from: frames[0].year, to: frames[last].year })}>
       <motion.button className="replay-skip" onClick={onDone} {...fade}>
-        Skip <span aria-hidden="true">▸▸</span>
+        {t('Skip')} <span aria-hidden="true">▸▸</span>
       </motion.button>
 
       <div className="replay-column">
@@ -97,7 +99,7 @@ export default function IslandReplay({ game, fromHero = false, onDone }) {
             </div>
           </div>
           <div className="replay-score">
-            <span className="kicker">SDG score</span>
+            <span className="kicker">{t('SDG score')}</span>
             <div className="replay-score-num">
               <b>{frame.overall}</b>/100
             </div>
@@ -125,7 +127,7 @@ export default function IslandReplay({ game, fromHero = false, onDone }) {
               animate={{ opacity: hudVisible ? 1 : 0, scale: 1, x: '-50%' }}
               transition={{ type: 'spring', stiffness: 260, damping: 18 }}
             >
-              <span aria-hidden="true">{ending.icon}</span> {ending.title}
+              <span aria-hidden="true">{ending.icon}</span> {t(ending.title)}
             </motion.div>
           )}
         </div>
@@ -135,13 +137,13 @@ export default function IslandReplay({ game, fromHero = false, onDone }) {
           <span>{frames[0].year}</span>
           <ol>
             {Array.from({ length: TOTAL_TURNS }, (_, turn) => {
-              const t = game.timeline[turn];
-              const status = !t ? 'unplayed' : turn < step ? 'passed' : 'ahead';
+              const entry = game.timeline[turn];
+              const status = !entry ? 'unplayed' : turn < step ? 'passed' : 'ahead';
               return (
-                <li key={turn} className={`replay-term replay-term-${status}`} title={t ? `${t.term}: ${t.event.title}` : 'Not played'}>
+                <li key={turn} className={`replay-term replay-term-${status}`} title={entry ? `${entry.term}: ${t(entry.event.title)}` : t('Not played')}>
                   {status === 'passed' && (
                     <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 400, damping: 15 }}>
-                      {t.event.icon}
+                      {entry.event.icon}
                     </motion.span>
                   )}
                 </li>

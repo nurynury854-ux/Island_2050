@@ -4,6 +4,32 @@ Newest entry at the top.
 
 ---
 
+## 2026-12-04 · Session 8: Traditional Chinese (繁體中文)
+
+**Done**
+- **中文 / EN button** in the top bar, between Present and Play. It switches the whole site, remembers the choice, and
+  tells the browser the page is `zh-Hant` (so it picks Chinese fonts and line breaking).
+- **Everything is translated** (647 texts): every page, the game screen, the tutorial, all 17 policies with their Learn
+  facts, all 13 events with every choice and citizen quote, the story chapters, the 6 endings, the SDGs, the Hall of
+  Islands and the online stats. Taiwan usage (捷運, 碳費, 再生能源, 晶圓廠…), citizens as 阿海, 小美, 阿偉, 林阿嬤, 阿凱.
+  The `/present` slides stay in English.
+- **How it works:** see `decisions.md` D18. New folder `src/i18n/`.
+- **Details:** Chinese quote marks 「」 for what citizens say, no spaces between Chinese sentences, typhoons get Chinese
+  names (海棠颱風), the default island name becomes 蓬萊 in Chinese, dates use the Taiwanese format, and the bot runs
+  show as 機器人測試局.
+- **Small English fixes along the way:** the "You vs. the world" rare-ending tile read "Only of leaders reached…"; the
+  "you've enacted every policy" message still said more were coming; About now lists Supabase.
+- `npm run i18n-check` lists any English text without Chinese.
+- **Bug found and fixed:** adding the Chinese fonts accidentally moved the page width, corner radius, shadow and
+  nav height settings into the Chinese-only CSS block, so the English site lost its proportions. Moved them back;
+  the Chinese block now only changes fonts.
+
+**Tested:** `npm run i18n-check` (all 647 texts covered) and headless Chrome at 1440×900 in Chinese: every page, a
+term played from the demo island (event and report pop-ups), a finished report card, the Hall, switching back to
+English. No missing translations reported and no page errors.
+
+---
+
 ## 2026-12-04 · Session 7: Global leaderboard and "what other players chose"
 
 **Done**
