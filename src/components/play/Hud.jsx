@@ -3,6 +3,7 @@ import { formatMoney } from '../Bits.jsx';
 import { TOTAL_TURNS, VOTE_OUT_THRESHOLD, termLabel, isElectionTurn, yearOfTurn } from '../../game/constants.js';
 import { projectedIncome } from '../../game/engine.js';
 import { useLang } from '../../i18n/LanguageContext.jsx';
+import SoundToggle from '../SoundToggle.jsx';
 
 export default function Hud({ game, onQuit, onHelp }) {
   const { t } = useLang();
@@ -54,6 +55,7 @@ export default function Hud({ game, onQuit, onHelp }) {
       )}
 
       <div className="hud-buttons">
+        <SoundToggle className="btn btn-ghost btn-sm hud-sound" />
         <button className="btn btn-ghost btn-sm" onClick={onHelp} disabled={game.phase !== 'planning'}>
           {t('? How to play')}
         </button>

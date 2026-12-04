@@ -4,6 +4,23 @@ Newest entry at the top.
 
 ---
 
+## 2026-12-04 · Session 9: Sound
+
+**Done**
+- **Replay sounds** (before the report card): soft ocean waves underneath, a note for every term that climbs a
+  pentatonic scale (clear bell if the SDG score went up that term, dull and sagging if it went down), and a chord when
+  the ending appears: bright for Green Haven / Balanced Future, bittersweet for Rich but Burning / Struggling Island,
+  dark for Sinking Island / Voted Out.
+- **Election sounds** in the term report: a short rising fanfare when re-elected, a falling sigh when voted out.
+- **Mute button** (speaker icon) in the replay next to Skip and in the game's top bar. Remembered in the browser.
+- All sounds are generated with the Web Audio API in `src/audio/sound.js` (see `decisions.md` D19). About lists it.
+
+**Tested:** headless Chrome (sound can't be heard there, so the test counts the sound generators instead): a full
+replay creates the waves and 24 tones, muted creates none, an election creates the fanfare, and both mute buttons save
+the setting. No page errors.
+
+---
+
 ## 2026-12-04 · Session 8: Traditional Chinese (繁體中文)
 
 **Done**

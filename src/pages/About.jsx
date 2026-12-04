@@ -11,6 +11,7 @@ const TECH = [
   ['Framer Motion', 'animations: pop-ups, meters, the island'],
   ['Recharts', 'the charts on the results page'],
   ['SVG', 'the island map is drawn entirely in code'],
+  ['Web Audio API', 'the sounds are generated in code, with no audio files'],
   ['localStorage', 'saves your game and past results in the browser'],
   ['Supabase', 'the online database behind the global leaderboard'],
 ];

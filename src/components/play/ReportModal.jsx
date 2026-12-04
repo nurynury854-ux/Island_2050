@@ -6,7 +6,9 @@ import { formatMoney } from '../Bits.jsx';
 import { CITIZENS } from '../../game/citizens.js';
 import { POLICY_BY_ID } from '../../game/policies.js';
 import { STAT_INFO, TOTAL_TURNS, yearOfTurn } from '../../game/constants.js';
+import { useEffect } from 'react';
 import { useLang } from '../../i18n/LanguageContext.jsx';
+import { electionSound } from '../../audio/sound.js';
 
 const ROWS = ['approval', 'gdp', 'emissions', 'renewable', 'water', 'airQuality', 'ecosystem', 'resilience'];
 
@@ -16,6 +18,13 @@ export default function ReportModal({ game, onContinue }) {
   const isLast = game.turn + 1 >= TOTAL_TURNS;
   const lostElection = r.election && !r.election.won;
   const budgetChange = r.after.budget - r.before.budget;
+
+  // The election result has a sound, timed with its pop-in animation (0.6 s).
+  useEffect(() => {
+    if (!r.election) return;
+    const timer = setTimeout(() => electionSound(r.election.won), 600);
+    return () => clearTimeout(timer);
+  }, [r.election]);
 
   let buttonText = t('Continue to {year} →', { year: yearOfTurn(game.turn + 1) });
   if (lostElection) buttonText = t('Accept the result');

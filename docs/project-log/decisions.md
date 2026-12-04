@@ -111,3 +111,15 @@ Newest at the bottom. Format: **what** was decided, **alternatives** considered,
 - **Chinese fonts** (Noto Sans/Serif TC) are only downloaded when someone switches to Chinese, so the English site
   doesn't get slower.
 
+### D19: Only a few sounds, made in code (2026-12-04)
+- **Decided:** Sound only in two places: the 2026 → 2050 replay before the report card (soft ocean waves, one note per
+  term that climbs as the years pass, and a chord when the ending appears) and the election result in the term report.
+  A speaker button in the replay and in the game's top bar mutes it, and the choice is remembered.
+- **Alternatives:** background music on every page; click sounds on every button; audio files from a sound library.
+- **Why:** Sound everywhere gets annoying quickly, especially in a classroom. In just the "moment of truth" places it
+  makes them feel bigger. The notes carry meaning: a term where the SDG score went up rings clearly, a term where it
+  went down sounds dull, and the ending chord is bright, bittersweet or dark depending on the ending.
+- **How:** the Web Audio API (built into browsers) makes every sound from oscillators and noise, so there are no files
+  to download and no copyright to worry about (`src/audio/sound.js`). Browsers only allow sound after a click, so the
+  audio starts on the visitor's first click.
+

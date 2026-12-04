@@ -20,6 +20,8 @@ import { islandFeaturesAt } from '../game/engine.js';
 import { ENDING_BY_ID } from '../game/story.js';
 import { TOTAL_TURNS } from '../game/constants.js';
 import { useLang } from '../i18n/LanguageContext.jsx';
+import { oceanBed, termNote, endingChord } from '../audio/sound.js';
+import SoundToggle from './SoundToggle.jsx';
 import './IslandReplay.css';
 
 // Timing, in milliseconds
@@ -67,6 +69,17 @@ export default function IslandReplay({ game, fromHero = false, onDone }) {
     return () => clearTimeout(timer);
   }, [step, stage, last, onDone]);
 
+  // Sound: soft waves for as long as the replay is open (they fade out when it closes)…
+  useEffect(() => oceanBed(), []);
+  // …one note each time a term passes (bright if the SDG score went up, dull if it went down)…
+  useEffect(() => {
+    if (step > 0) termNote(step, frames[step].overall - frames[step - 1].overall);
+  }, [step, frames]);
+  // …and a chord that matches the ending when it appears.
+  useEffect(() => {
+    if (stage === 'ending') endingChord(game.ending);
+  }, [stage, game.ending]);
+
   // Esc skips
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onDone();
@@ -80,9 +93,12 @@ export default function IslandReplay({ game, fromHero = false, onDone }) {
 
   return (
     <div className="replay" role="dialog" aria-label={t('Replay of {island}, {from} to {to}', { island: game.islandName, from: frames[0].year, to: frames[last].year })}>
-      <motion.button className="replay-skip" onClick={onDone} {...fade}>
-        {t('Skip')} <span aria-hidden="true">▸▸</span>
-      </motion.button>
+      <motion.div className="replay-controls" {...fade}>
+        <SoundToggle className="replay-sound" />
+        <button className="replay-skip" onClick={onDone}>
+          {t('Skip')} <span aria-hidden="true">▸▸</span>
+        </button>
+      </motion.div>
 
       <div className="replay-column">
         {/* Year and SDG score */}

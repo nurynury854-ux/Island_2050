@@ -142,6 +142,8 @@ export default {
   '🗳 Election at the end of this term': '🗳 本期結束時舉行選舉',
   '? How to play': '? 怎麼玩',
   'Save & exit': '儲存並離開',
+  'Turn sound off': '關閉音效',
+  'Turn sound on': '開啟音效',
   'Policies this term': '本期政策',
   'Choose up to {n}. Effects marked “/term” repeat every term once the project is finished.': '最多選 {n} 項。標示「/期」的效果，會在建設完成後每期重複發生。',
   '🎉 You’ve enacted every policy in the game! Keep ending terms to reach 2050.': '🎉 你已經通過遊戲裡所有的政策！繼續結束任期，走到 2050 吧。',
@@ -371,6 +373,7 @@ export default {
   'animations: pop-ups, meters, the island': '動畫：彈出視窗、量表、島嶼',
   'the charts on the results page': '結果頁上的圖表',
   'the island map is drawn entirely in code': '島嶼地圖完全用程式碼畫出來',
+  'the sounds are generated in code, with no audio files': '音效全部用程式碼產生，沒有任何音訊檔',
   'saves your game and past results in the browser': '把你的遊戲和過去的紀錄存在瀏覽器裡',
   'the online database behind the global leaderboard': '全球排行榜背後的線上資料庫',
   'The game’s rules live in plain JavaScript files (the “engine”), separate from the interface. Policies, events and citizens are data, so new content can be added without changing the code. Parts of the React code were written with the help of an AI coding assistant.':

@@ -830,3 +830,10 @@
   display: flex;
   gap: 6px;
 }
+
+/* The speaker (sound on/off) button in the top bar: square, icon only */
+.hud-sound {
+  display: inline-grid;
+  place-items: center;
+  padding: 7px 10px;
+}

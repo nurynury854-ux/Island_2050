@@ -51,6 +51,8 @@ src/
     YouVsWorld.jsx     "You vs. the world" (report card)
     play/              the pieces of the game screen (HUD, cards, pop-ups)
 
+  audio/sound.js       the few sounds (replay, elections), made in code  ← tune them here
+
   i18n/                ← TRANSLATION (English ↔ 繁體中文)
     translate.js       how t('English') finds the Chinese
     LanguageContext.jsx  which language is on (the 中文 / EN button)
@@ -77,3 +79,4 @@ The React pages only *display* that state and call engine functions when you cli
 | Change the advisor's name | `name` of `advisor` in `src/game/citizens.js` |
 | Fix or change a Chinese translation | `src/i18n/zh-ui.js` (pages) or `src/i18n/zh-game.js` (game content) |
 | Check every text has Chinese | `npm run i18n-check` |
+| Change a sound | `src/audio/sound.js` |
