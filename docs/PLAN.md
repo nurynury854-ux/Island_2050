@@ -197,10 +197,13 @@ The app targets **laptops and desktops** (1280×720 and up); see decision D13.
 4. [x] **Two new citizens:** An-An (animal rescuer) and Auntie Fen (night market vendor).
 5. [ ] **Update the `/present` slides** (checklist below) once the website is finished.
 
-On hold: a second "wow" feature (live classroom Hall or "What if?"). Dropped: photos of the creator as the citizens
+The second "wow" feature was replaced by the road trip on the About page (session 13). Dropped: photos of the creator as the citizens
 (too much work; the illustrated faces stay) and an AI chatbot.
 
 ## 9. For the final presentation
+
+**Format:** not in front of the class. A judge comes to me and I present the project personally. More details to come on the
+day; the slides get finished then.
 
 Things to put in the final slides when we update `/present`:
 - [ ] What we improved from classmates' feedback: one overall before/after (before any feedback = commit `e3933be`, after = the
@@ -210,10 +213,10 @@ Things to put in the final slides when we update `/present`:
       call (free, quick, kept separate by its own table and security rules, easy to move). Show the security rules: anyone can
       add a game and read the board, nobody can edit, delete or fake an impossible score.
 - [ ] Update the progress slide: the Hall of Islands is no longer "partial".
+- [ ] Show the About road trip ("Next stop" drives by itself while I talk).
 - [ ] Show the 3D island (full screen, play your island's years) — a good "wow" moment, maybe the opening or closing.
 - [ ] Show the 中文 / EN switch (and mention the translation check: every text is covered).
-- [ ] Before presenting: remove most of the 24 "Bot test run" islands (`client_id` starts with `bot-`). Decided: keep one per
-      difficulty (ids 8, 18 and 26) plus the real games.
+- [x] Removed 21 of the 24 "Bot test run" islands (2026-12-11). One per difficulty stays (ids 8, 18 and 26), plus the real games.
 
 ## 10. Open questions / to decide later
 - [x] Chinese language toggle in the final version? → Yes: Traditional Chinese, 中文/EN button in the nav (D18)

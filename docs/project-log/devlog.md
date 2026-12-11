@@ -4,6 +4,25 @@ Newest entry at the top.
 
 ---
 
+## 2026-12-11 · Session 13: The About page becomes a road trip
+
+The About page was the plainest page of the site. Now you drive a little blue truck across Penglai by scrolling, from a smoggy
+2026 to a clean 2050. This replaces the second "wow" feature.
+
+- **Route:** city with the coal plant → rice fields → coast → sunset → night street → 2050. My texts are on billboards and road
+  signs (an election billboard, highway signs, a postcard), and every tool I used is a neon shop on the night street.
+- The truck picks up the seven citizens on the way. Clicking it honks the horn.
+- Dashboard with speed, year, passengers and nine stops. "Next stop" or the ← → keys drive there by themselves, which is handy
+  when showing the project to someone.
+- New on the page: "The road so far", five dates from this log.
+- Small screens, and people who turned animations off, get the same texts on a simple page without the drive.
+- **Speed:** the first version ran at 4–30 frames per second on my laptop. Small animations inside the big drawings made the
+  browser redraw whole landscapes all the time. Now the big drawings never change, and everything that moves is a small separate
+  element: about 40–59 frames per second.
+- Code: `src/components/road/` (start with `RoadTrip.jsx`; texts and positions are in `route.js`).
+
+---
+
 ## 2026-12-11 · Session 12: Tidying up before the slides
 
 - **SDGs page** rebuilt: six clickable tiles and one panel that opens and closes, instead of six long cards (about 480 words
@@ -18,8 +37,7 @@ Newest entry at the top.
 - **Fact check:** every real-world fact now has a source in `sources.md`. Nine texts changed. The biggest one: the nuclear
   text was out of date after the November 2026 referendum.
 - About page: removed the line about me playing the citizens, because the photos were dropped.
-
-**Still open:** the bot games in the Hall of Islands. Plan: keep one per difficulty plus the real games.
+- **Hall of Islands:** deleted 21 of the 24 bot games. One per difficulty is left, plus the two real games.
 
 ---
 

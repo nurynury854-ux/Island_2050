@@ -15,6 +15,7 @@
 //        termNote()  one note per term, climbing as time passes
 //        endingChord() when your ending appears
 //    • the election result in the term report: electionSound()
+//    • the road trip on the About page: honkSound(), pickupSound()
 //
 //  How a sound is made: an oscillator makes a tone (sine = soft,
 //  triangle = a bit brighter), a gain node shapes its volume
@@ -361,4 +362,27 @@ export function oceanBed(volume = 1) {
     noise.stop(now + 0.7);
     lfo.stop(now + 0.7);
   };
+}
+
+// ── The road trip on the About page ──────────────────────────
+
+/** The truck's horn: two short beeps of two notes at once. */
+export function honkSound() {
+  if (!audio()) return;
+  const t = ctx.currentTime;
+  for (const start of [0, 0.2]) {
+    tone(392, t + start, 0.15, { type: 'square', volume: 0.07 });
+    tone(494, t + start, 0.15, { type: 'square', volume: 0.07 });
+  }
+}
+
+/**
+ * A citizen hops onto the truck. Scrolling doesn't count as a click for the browser, so this only
+ * plays if the sound system was already started by an earlier click.
+ */
+export function pickupSound() {
+  if (!on || ctx?.state !== 'running') return;
+  const t = ctx.currentTime;
+  bell(note('G4'), t, 0.4, 0.12);
+  bell(note('C5'), t + 0.08, 0.5, 0.12);
 }

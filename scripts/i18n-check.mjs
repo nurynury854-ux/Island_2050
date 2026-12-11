@@ -20,6 +20,7 @@ import { SDGS } from '../src/game/sdgs.js';
 import { CITIZENS, SHORT_NAMES } from '../src/game/citizens.js';
 import { SCENES } from '../src/game/scenes.js';
 import { EVENTS } from '../src/game/events.js';
+import { CREATOR, WHY, ENGINE } from '../src/components/road/route.js';
 import { DIFFICULTIES, STAT_INFO } from '../src/game/constants.js';
 import { hasTranslation } from '../src/i18n/translate.js';
 
@@ -86,6 +87,7 @@ for (const c of Object.values(CHAPTERS)) {
   [c.kicker, c.title, ...(c.lines ?? []), ...(c.good ?? []), ...(c.mixed ?? []), ...(c.bad ?? [])].forEach((x) => add(x, 'story'));
 }
 for (const e of ENDINGS) [e.title, e.text].forEach((x) => add(x, 'ending'));
+[CREATOR, ...WHY, ENGINE].forEach((x) => add(x, 'road trip'));
 for (const s of SDGS) [s.short, s.name, s.measuredBy, s.why, ...s.parts.map((p) => p.label)].forEach((x) => add(x, 'sdgs'));
 for (const c of Object.values(CITIZENS)) [c.name, c.role, c.cares].forEach((x) => add(x, 'citizens'));
 for (const s of SCENES) [s.label, s.caption].forEach((x) => add(x, 'scenes'));
