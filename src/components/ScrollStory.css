@@ -270,7 +270,7 @@
 /* ── Still version (computer set to reduce motion) ──────────── */
 
 .story-still {
-  background: var(--ocean-800);
+  background: #124a60;
   color: white;
 }
 

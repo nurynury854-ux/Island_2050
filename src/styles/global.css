@@ -217,6 +217,31 @@ button {
   font-size: 1.1rem;
 }
 
+/* The one button a new visitor should click: "Start playing" */
+.btn-start {
+  padding: 20px 42px;
+  font-size: 1.4rem;
+  box-shadow:
+    0 5px 0 #c98f1f,
+    0 0 0 0 rgb(244 183 64 / 0.55);
+  animation: start-glow 2.2s ease-out infinite;
+}
+
+@keyframes start-glow {
+  70%,
+  100% {
+    box-shadow:
+      0 5px 0 #c98f1f,
+      0 0 0 18px rgb(244 183 64 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-start {
+    animation: none;
+  }
+}
+
 .btn-sm {
   padding: 7px 14px;
   font-size: 0.98rem;

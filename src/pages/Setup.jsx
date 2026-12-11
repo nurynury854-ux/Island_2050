@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import CitizenAvatar from '../components/CitizenAvatar.jsx';
-import { DIFFICULTIES, DEFAULT_ISLAND_NAME, TOTAL_TURNS, MAX_POLICIES_PER_TURN } from '../game/constants.js';
+import { DIFFICULTIES, DEFAULT_ISLAND_NAME, MAX_POLICIES_PER_TURN } from '../game/constants.js';
 import { CITIZENS } from '../game/citizens.js';
 import { useGame } from '../game/GameContext.jsx';
 import { formatMoney } from '../components/Bits.jsx';
@@ -43,8 +43,7 @@ export default function Setup() {
               placeholder={lang === 'zh' ? '蓬萊' : DEFAULT_ISLAND_NAME}
             />
             <span className="field-hint">
-              {t('“Penglai” (蓬萊) is an old poetic name for a mythical island paradise.')}{t(' ')}
-              {t('When you finish, your island appears on the global Hall of Islands under this name.')}
+              {t('This name will appear in the Hall of Islands.')}
             </span>
           </label>
 
@@ -77,8 +76,8 @@ export default function Setup() {
             </p>
           )}
 
-          <button className="btn btn-primary btn-lg" type="submit">
-            {t('Begin in 2026 →')}
+          <button className="btn btn-primary btn-start setup-start" type="submit">
+            <span aria-hidden="true">▶</span> {t('Start playing')}
           </button>
         </form>
 
@@ -88,26 +87,20 @@ export default function Setup() {
             <div>
               <div className="advisor-name">{t(CITIZENS.advisor.name)}</div>
               <p>
-                {t('“Welcome, Leader. I’ll be at your side for the next 24 years. Here’s what you need to know before we begin.”')}
+                {t('“Welcome, Leader. Three things to know:”')}
               </p>
             </div>
           </div>
           <ul className="rules">
             <li>
-              <b>{t('🗓 {n} terms', { n: TOTAL_TURNS })}</b> {t('of 2 years each, from 2026 to 2050.')}
-            </li>
-            <li>
               <b>{t('📜 Up to {n} policies', { n: MAX_POLICIES_PER_TURN })}</b>{t(' ')}
-              {t('per term, if you can afford them. Some take years to build.')}
+              {t('per term. Each term is 2 years.')}
             </li>
             <li>
-              <b>{t('🌀 One event')}</b> {t('every term. Your earlier choices decide how much it hurts.')}
+              <b>{t('🌀 One event')}</b> {t('per term, like a typhoon or a drought.')}
             </li>
             <li>
-              <b>{t('🗳 Elections')}</b> {t('every 4 years. Below 35% approval and you’re out.')}
-            </li>
-            <li>
-              <b>{t('📊 Six SDGs')}</b> {t('are scored at the end. Aim for balance, not perfection.')}
+              <b>{t('🗳 Elections')}</b> {t('every 4 years. Stay above 35% approval.')}
             </li>
           </ul>
         </aside>

@@ -20,9 +20,7 @@ export default {
   Relaxed: "輕鬆",
   "More money, gentler storms. Good for a first try.": "錢比較多，風暴比較溫和。適合第一次玩。",
   Standard: "標準",
-  "The intended experience. Tough but fair.": "原汁原味的體驗。有挑戰，但公平。",
   Hard: "困難",
-  "Tight budget, brutal climate. For experienced leaders.": "預算吃緊，氣候嚴酷。給有經驗的領導人。",
   "Already enacted": "已經通過",
   "Not enough budget": "預算不足",
   "Max {n} policies per term": "每期最多 {n} 項政策",
@@ -85,12 +83,6 @@ export default {
   "Chapter 1": "第一章",
   "The Inauguration": "就職典禮",
   "Congratulations, Leader. The people of {island} have chosen you.": "恭喜你，領導人。{island}的人民選擇了你。",
-  "The island is doing well for now. Factories hum and the cities are growing. But most of our power still comes from burning coal, the reservoirs drop a little lower every summer, and the typhoons keep getting stronger.":
-    "這座島目前過得還不錯。工廠轟轟運轉，城市不斷成長。但我們大部分的電力仍然來自燒煤，水庫每年夏天都再低一點，颱風也越來越強。",
-  "The world has agreed on goals for a sustainable future. You have until 2050 to show that {island} can meet them without leaving its people behind.":
-    "全世界已經為永續的未來訂下目標。你有時間到 2050 年，證明{island}能達成這些目標，而且不拋下任何一個人。",
-  "Every two years you can pass up to two major policies. Choose carefully: every choice has a cost, and the people will judge you at each election.":
-    "每兩年你最多可以通過兩項重大政策。請謹慎選擇：每個選擇都有代價，而人民會在每次選舉時評斷你。",
   "Chapter 2": "第二章",
   "The Turning Point": "轉捩點",
   "It’s 2036. Ten years in, {island} is becoming a model for the region. Delegations from other islands come to study your policies.":
@@ -128,7 +120,6 @@ export default {
 
   // ── Policies ──
   "Offshore Wind Farm": "離岸風場",
-  "Build turbines in the strait. Slow and expensive, but a huge source of clean power.": "在海峽蓋風力發電機。又慢又貴，但能帶來大量的潔淨電力。",
   "Wind turbines built at sea, where winds are stronger and steadier than on land.": "蓋在海上的風力發電機，那裡的風比陸地上更強、更穩定。",
   "The Taiwan Strait has some of the best offshore wind conditions in the world. Formosa 1, Taiwan’s first commercial offshore wind farm, began full operation in 2019, and offshore wind is a core part of Taiwan’s net-zero plan.":
     "台灣海峽擁有全世界數一數二的離岸風況。台灣第一座商業離岸風場「海洋風電」在 2019 年全面運轉，離岸風電也是台灣淨零計畫的核心之一。",
@@ -145,7 +136,6 @@ export default {
   "My farmhouse roof makes money now! Who knew?": "我家農舍的屋頂現在會賺錢了！誰想得到？",
 
   "Phase Out Coal": "淘汰燃煤",
-  "Shut down the old coal power plant. Big climate win, but jobs will be lost.": "關閉老舊的燃煤電廠。對氣候是一大勝利，但會有人失業。",
   "Needs at least 30% renewables (or nuclear power), or the lights go out.": "需要至少 30% 的再生能源（或核電），否則會停電。",
   "Closing coal power plants, the single biggest source of carbon emissions and air pollution in many countries.": "關閉燃煤電廠。在許多國家，燃煤是碳排放和空氣污染最大的單一來源。",
   "Taichung Power Plant is one of the largest coal-fired power plants in the world, and air pollution in central Taiwan has long been a public concern. Phasing out coal is part of Taiwan’s 2050 net-zero pathway.":
@@ -156,7 +146,6 @@ export default {
   "Finally! I can see the mountains from campus again.": "終於！我在校園裡又看得到山了。",
 
   "Carbon Tax": "碳稅",
-  "Make polluters pay for every ton of CO₂. Earns money every term, but nobody likes new taxes.": "讓污染者為每一噸二氧化碳付費。每期都有收入，但沒有人喜歡新稅。",
   "A fee on each ton of greenhouse gas a company emits, so polluting costs money and clean options become cheaper by comparison.":
     "對企業排放的每一噸溫室氣體收費，讓污染要付出代價，乾淨的選擇相對變得更便宜。",
   "Taiwan introduced a carbon fee for its largest emitters, starting with 2025 emissions. Many countries, including Sweden, Canada and the EU members, put a price on carbon.":
@@ -174,7 +163,6 @@ export default {
   "No more 40-minute scooter rides in the rain to get to class!": "再也不用冒雨騎 40 分鐘的機車去上課了！",
 
   "Chip Fab Expansion": "晶圓廠擴建",
-  "Give incentives for a new semiconductor factory. Huge for the economy, but it drinks a lot of water.": "提供誘因吸引新的半導體工廠。對經濟幫助很大，但非常耗水。",
   "Semiconductor fabs make the chips inside phones, cars and computers, and they bring high-paying jobs.": "晶圓廠生產手機、汽車和電腦裡的晶片，也帶來高薪的工作。",
   "Taiwan makes most of the world’s most advanced chips. Chip fabs use huge amounts of ultra-pure water and electricity. During the 2021 drought, water for the fabs became a national issue.":
     "全世界最先進的晶片大多是台灣製造的。晶圓廠需要大量的超純水和電力。2021 年大旱時，晶圓廠的用水成了全國關注的議題。",
@@ -183,7 +171,6 @@ export default {
   "Where is the water for my rice going to come from now?": "那我種稻的水以後要從哪裡來？",
 
   "Wetland & Mangrove Restoration": "濕地與紅樹林復育",
-  "Bring back coastal wetlands. Nature’s own storm barrier and a nursery for fish.": "讓海岸濕地回來。它是大自然的防風屏障，也是小魚的育幼場。",
   "Restoring wetlands and mangrove forests along the coast, which absorb storm waves and shelter young fish.": "復育沿海的濕地和紅樹林，它們能吸收風暴巨浪，也能庇護幼魚。",
   "Taiwan passed a Wetland Conservation Act, and places like the Tamsui River mangrove reserve protect coastal habitats. Scientists call this kind of protection a “nature-based solution”.":
     "台灣通過了《濕地保育法》，淡水河紅樹林自然保留區等地保護著海岸棲地。科學家把這種保護方式稱為「基於自然的解方」。",
@@ -191,7 +178,6 @@ export default {
   "The crabs are back near the river mouth. That’s a good sign.": "河口附近的螃蟹回來了。這是好兆頭。",
 
   "Water Recycling Plants": "再生水廠",
-  "Clean used water so factories can reuse it instead of using fresh water from reservoirs.": "把用過的水處理乾淨，讓工廠重複使用，而不是用水庫的淡水。",
   "Treating wastewater until it is clean enough to reuse, especially for industry.": "把污水處理到乾淨得可以再利用，特別是給工業使用。",
   "Taiwan has built reclaimed-water plants, such as Fengshan in Kaohsiung, that supply treated water to industrial parks, which reduces pressure on reservoirs.":
     "台灣已經蓋了再生水廠，例如高雄的鳳山再生水廠，把處理過的水供應給工業區，減輕水庫的壓力。",
@@ -199,7 +185,6 @@ export default {
   "If the factories use recycled water, maybe there’s enough left for us farmers.": "如果工廠用再生水，也許就能留夠多的水給我們農民了。",
 
   "Sea Wall": "海堤",
-  "A concrete barrier protecting the capital from storm surges and rising seas.": "一道混凝土屏障，保護首都不受暴潮和海平面上升侵襲。",
   "Hard engineering that blocks waves and flooding from reaching the coast.": "用硬體工程擋住海浪和淹水，不讓它們衝上海岸。",
   "Much of Taiwan’s coastline is already lined with concrete sea walls and tetrapods. They protect towns but can destroy beaches and habitats, so planners increasingly combine them with wetlands.":
     "台灣有很長的海岸線已經布滿混凝土海堤和消波塊。它們保護了城鎮，卻可能摧毀沙灘和棲地，所以規劃者越來越常把它們和濕地結合。",
@@ -207,7 +192,6 @@ export default {
   "Safer, sure. But I can’t see the sea from my house anymore.": "是比較安全啦。但我在家裡再也看不到海了。",
 
   "Grid Battery Storage": "電網儲能電池",
-  "Giant batteries that store solar and wind power for the evening and for windless days.": "巨大的電池，把太陽能和風電存起來，留給晚上和沒有風的日子。",
   "Needs working solar or wind power to store first.": "需要先有運作中的太陽能或風電可以儲存。",
   "Large battery systems connected to the power grid that charge when there is extra clean power and release it later.": "連接電網的大型電池系統，在潔淨電力有剩時充電，之後再放電。",
   "Taiwan has been adding grid-scale battery systems to keep its grid stable as solar grows. Solar output drops every evening, right when electricity demand is still high.":
@@ -216,7 +200,6 @@ export default {
   "No more flicker in the fab’s power supply. Batteries are underrated.": "晶圓廠的電力再也不會閃了。電池真的被低估了。",
 
   "Offshore Wind Phase 2": "離岸風電第二期",
-  "A second, bigger wind farm farther out at sea. Even more clean power, even more cost.": "第二座更大的風場，蓋在更遠的海上。更多潔淨電力，也更多花費。",
   "Finish the first offshore wind farm first.": "要先完成第一座離岸風場。",
   "Expanding offshore wind in a later “round”, usually bigger and farther from the coast in deeper water.": "在之後的「階段」擴大離岸風電，通常規模更大，離岸更遠，水也更深。",
   "Taiwan plans its offshore wind in several rounds. Later rounds move farther offshore, where the wind is stronger but construction is harder and more expensive.":
@@ -225,7 +208,6 @@ export default {
   "Another wind farm? My fishing grounds get smaller every year.": "又一座風場？我的漁場一年比一年小。",
 
   "Electric Scooter & EV Subsidy": "電動機車與電動車補助",
-  "Help people trade their petrol scooters and cars for electric ones.": "幫助大家把燃油機車和汽車換成電動的。",
   "Subsidies that make electric scooters and cars cheaper than petrol ones, plus charging and battery-swap stations.": "用補助讓電動機車和電動車比燃油車便宜，再加上充電站和換電站。",
   "Taiwan has one of the highest rates of scooter ownership in the world. Electric scooters with battery-swapping stations have become a common sight in its cities.":
     "台灣是全世界機車持有率最高的地方之一。搭配換電站的電動機車，已經是城市裡常見的風景。",
@@ -233,7 +215,6 @@ export default {
   "Traded my old two-stroke scooter for an electric one. My lungs say thanks.": "我把老舊的二行程機車換成電動的了。我的肺說謝謝。",
 
   "Nuclear Restart Referendum": "核電重啟公投",
-  "Let the people vote on restarting the old nuclear plant. Steady low-carbon power, but the island is divided.": "讓人民投票決定是否重啟舊核電廠。穩定的低碳電力，但全島意見分歧。",
   "Restarting a retired nuclear power plant after a public vote. Nuclear power produces almost no carbon emissions, but it is not renewable.":
     "經過公投後重新啟用已除役的核電廠。核電幾乎不排碳，但它不是再生能源。",
   "Taiwan decided to phase out nuclear power, and its last reactor was shut down in 2025. Whether to restart has been put to public referendums, and voters remain divided.":
@@ -244,7 +225,6 @@ export default {
   "A reactor on an island full of earthquakes? And where does the waste go?": "在一座地震這麼多的島上放核反應爐？而且核廢料要放哪裡？",
 
   Reforestation: "植樹造林",
-  "Replant native forest on bare hillsides. Slow to grow, but it protects water, soil and wildlife.": "在光禿的山坡種回原生林。長得很慢，但能保護水源、土壤和野生動物。",
   "Planting native trees on deforested land so forests can recover.": "在被砍伐的土地上種植原生樹種，讓森林恢復。",
   "Forests cover roughly 60% of Taiwan, one of the highest shares in Asia. Mountain forests soak up rainwater, feed rivers and reservoirs, and help prevent landslides during typhoons.":
     "森林覆蓋了台灣約 60% 的土地，是亞洲比例最高的地方之一。山上的森林吸收雨水、補充河川和水庫，也能在颱風時減少山崩。",
@@ -260,7 +240,6 @@ export default {
   "New rules for insulation and green roofs. More work for builders, at least.": "隔熱和綠屋頂的新規定。至少營造業有更多工作了。",
 
   "Fishing Quotas": "漁獲配額",
-  "Limit how many fish can be caught each year so stocks can recover. Prevents fish stock collapses.": "限制每年可以捕撈的魚量，讓魚群恢復。可以防止魚群崩潰。",
   "Scientific catch limits and protected zones that stop fish from being caught faster than they can reproduce.": "用科學訂定的捕撈上限和保護區，避免魚被捕的速度比繁殖還快。",
   "Taiwan has one of the world’s largest distant-water fishing fleets. Worldwide, the UN Food and Agriculture Organization estimates that more than a third of fish stocks are overfished.":
     "台灣擁有全世界規模最大的遠洋漁船隊之一。聯合國糧農組織估計，全世界超過三分之一的魚群遭到過度捕撈。",
@@ -268,7 +247,6 @@ export default {
   "Quotas? Fine. But if the fish come back, I want my boat to still be here.": "配額？好吧。但如果魚回來了，我希望我的船還在。",
 
   "Smart Irrigation": "智慧灌溉",
-  "Sensors and modern canals so farms use only the water their crops actually need.": "用感測器和現代化的水圳，讓農田只用作物真正需要的水。",
   "Upgrading irrigation with sensors, lined canals and better scheduling to cut water waste on farms.": "用感測器、內襯水圳和更好的排程升級灌溉，減少農田的水資源浪費。",
   "Agriculture uses most of Taiwan’s water, more than homes and industry combined, so even small efficiency gains on farms free up a lot of water.":
     "農業用掉台灣大部分的水，比家庭和工業加起來還多，所以農田上就算只提升一點效率，也能省下很多水。",
@@ -457,4 +435,90 @@ export default {
   "Enjoy the calm": "享受平靜",
   "It won’t last.": "不會持續太久的。",
   "A good harvest this year. Come over for some rice.": "今年收成很好。來我家吃飯吧。",
+
+  // ── Shorter texts (session 12) ──
+  "Turbines in the strait. Slow and expensive, but lots of clean power.":
+    "在海峽蓋風機。又慢又貴，但能帶來大量的乾淨電力。",
+  "Close the old coal plant. Big climate win, but jobs are lost.":
+    "關閉老舊的燃煤電廠。對氣候是大勝利，但有人會失業。",
+  "Polluters pay for their CO₂. Earns money, but nobody likes new taxes.":
+    "讓汙染者為碳排放付錢。能賺錢，但沒有人喜歡新的稅。",
+  "Attract a new chip factory. Great for the economy, but very thirsty.":
+    "吸引新的晶圓廠進駐。對經濟很好，但非常耗水。",
+  "Bring back coastal wetlands: a storm barrier and a nursery for fish.":
+    "恢復海岸濕地：既能擋風暴，也是小魚的家。",
+  "Clean used water so factories can use it again.":
+    "把用過的水處理乾淨，讓工廠再次使用。",
+  "A concrete barrier against storm surges and rising seas.":
+    "用水泥堤防擋住暴潮和上升的海水。",
+  "Giant batteries that save solar and wind power for later.":
+    "用巨型電池把太陽能和風電存起來，之後再用。",
+  "A bigger wind farm farther out at sea. More power, more cost.":
+    "在更遠的海上蓋更大的風場。電更多，花費也更多。",
+  "Help people switch to electric scooters and cars.":
+    "幫助民眾換成電動機車和電動車。",
+  "Vote on restarting the old plant. Steady low-carbon power, but a divided island.":
+    "公投決定是否重啟舊核電廠。穩定的低碳電力，但全島意見分歧。",
+  "Replant native forest. Slow to grow, but good for water and wildlife.":
+    "重新種植原生林。長得慢，但對水源和野生動物都好。",
+  "Limit the yearly catch so fish stocks don’t collapse.":
+    "限制每年的捕撈量，避免魚群崩潰。",
+  "Sensors and modern canals so farms waste less water.":
+    "用感測器和現代化渠道，讓農田少浪費水。",
+  "Our power comes from burning coal, the reservoirs are shrinking, and the typhoons keep getting stronger.":
+    "我們的電靠燒煤，水庫越來越小，颱風越來越強。",
+  "You have until 2050 to turn that around. Every choice has a cost, and the people will judge you at each election.":
+    "你有時間到 2050 年扭轉這一切。每個選擇都有代價，而人民會在每次選舉時評斷你。",
+  "Tough but fair.":
+    "有挑戰，但很公平。",
+  "Tight budget, brutal climate.":
+    "預算吃緊，氣候嚴酷。",
+
+  // ── An-An and Auntie Fen (session 12) ──
+  "Please keep the turbines out of the dolphins’ way.":
+    "拜託，風機別擋到海豚的路。",
+  "I released three rescued herons there this morning.":
+    "今天早上我在那裡放走了三隻救回來的鷺鷥。",
+  "Pangolins need forest. Give it a few years and they’ll come back.":
+    "穿山甲需要森林。給牠們幾年時間，牠們就會回來。",
+  "Fewer nets means fewer turtles for me to cut loose.":
+    "漁網少了，要我剪網去救的海龜也會變少。",
+  "Turtles nest on that beach. They can’t climb concrete.":
+    "海龜會在那片沙灘產卵，牠們爬不上水泥牆。",
+  "I rent my place. Nobody asks tenants about solar panels.":
+    "我是租房子的。裝太陽能這種事，沒有人會問房客。",
+  "Gas for my stove costs more now, so my noodles will too.":
+    "爐子的瓦斯變貴了，我的麵也只好跟著漲價。",
+  "A station right by the night market! I’ll need a second wok.":
+    "捷運站就在夜市旁邊！我得多買一個炒鍋了。",
+  "Fewer fumes around my stall. My noodles smell like noodles again.":
+    "攤子旁邊的廢氣少了，我的麵終於又有麵的香味了。",
+  "A cooler building sounds nice. Will my rent go up?":
+    "房子涼一點是很好，但我的房租會漲嗎？",
+  "The relief money got my stall open again in a week.":
+    "有了救助金，我的攤子一個星期就重新開張了。",
+  "We cleaned up the whole street ourselves. Nobody came.":
+    "整條街都是我們自己清的，沒有人來幫忙。",
+  "I can keep the lights on at my stall. Thank you.":
+    "我攤子的燈可以繼續亮著了，謝謝。",
+  "I turned off my fridge to pay the bill. I sell food!":
+    "為了付電費，我把冰箱關了。我可是賣吃的！",
+  "There’s still a crack above my kitchen. They just painted over it.":
+    "我廚房上面還有一道裂縫，他們只是漆過去而已。",
+  "I found two starving seabirds today. There’s nothing left for them to catch.":
+    "我今天發現兩隻餓壞的海鳥。海裡已經沒有東西讓牠們抓了。",
+  "Nobody makes masks for birds.":
+    "可沒有人幫小鳥做口罩。",
+  "An-An":
+    "安安",
+  "Animal rescuer":
+    "動物救援員",
+  "wildlife & habitats":
+    "野生動物與棲息地",
+  "Auntie Fen":
+    "阿芬姨",
+  "Night market vendor":
+    "夜市攤販",
+  "a safe, affordable city":
+    "安全又住得起的城市",
 };

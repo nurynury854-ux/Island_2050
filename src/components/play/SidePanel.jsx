@@ -1,8 +1,8 @@
-// Right-hand panel: SDG scores, the island's stats, citizens' moods, and your projects.
+// Right-hand panel: SDG scores, citizens' moods, your projects, and (folded away) the island's exact stats.
 import CitizenAvatar from '../CitizenAvatar.jsx';
 import { Meter } from '../Bits.jsx';
 import { SDGS, computeSdgScores, overallScore } from '../../game/sdgs.js';
-import { CITIZENS, CITIZEN_IDS, citizenMood } from '../../game/citizens.js';
+import { CITIZENS, CITIZEN_IDS, SHORT_NAMES, citizenMood } from '../../game/citizens.js';
 import { STAT_INFO, yearOfTurn } from '../../game/constants.js';
 import { POLICY_BY_ID } from '../../game/policies.js';
 import { useLang } from '../../i18n/LanguageContext.jsx';
@@ -39,25 +39,6 @@ export default function SidePanel({ game }) {
         </div>
       </section>
 
-      <section className="panel-block">
-        <h3>{t('Island stats')}</h3>
-        <div className="stat-grid">
-          {STAT_ORDER.map((key) => {
-            const info = STAT_INFO[key];
-            return (
-              <div key={key} className="stat-tile">
-                <span className="stat-icon">{info.icon}</span>
-                <span className="stat-label">{t(info.label)}</span>
-                <span className="stat-val">
-                  {Math.round(game.stats[key])}
-                  {info.unit ?? ''}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
       <section className="panel-block" data-tour="citizens">
         <h3>{t('Citizens')}</h3>
         <div className="citizen-moods">
@@ -68,7 +49,7 @@ export default function SidePanel({ game }) {
               title={t('{name} cares about {what}', { name: t(CITIZENS[id].name), what: t(CITIZENS[id].cares) })}
             >
               <CitizenAvatar id={id} mood={citizenMood(id, game.stats)} size={44} />
-              <span>{t(CITIZENS[id].name.replace('Grandma ', ''))}</span>
+              <span>{t(SHORT_NAMES[id] ?? CITIZENS[id].name)}</span>
             </div>
           ))}
         </div>
@@ -95,6 +76,26 @@ export default function SidePanel({ game }) {
           </ul>
         )}
       </section>
+
+      {/* The exact numbers, for players who want them */}
+      <details className="panel-block">
+        <summary>{t('Island stats')}</summary>
+        <div className="stat-grid">
+          {STAT_ORDER.map((key) => {
+            const info = STAT_INFO[key];
+            return (
+              <div key={key} className="stat-tile">
+                <span className="stat-icon">{info.icon}</span>
+                <span className="stat-label">{t(info.label)}</span>
+                <span className="stat-val">
+                  {Math.round(game.stats[key])}
+                  {info.unit ?? ''}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </details>
     </aside>
   );
 }

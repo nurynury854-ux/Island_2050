@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useGame } from '../game/GameContext.jsx';
+import SoundToggle from './SoundToggle.jsx';
 import { getReturnSlide } from '../game/storage.js';
 import { useLang } from '../i18n/LanguageContext.jsx';
 import './Layout.css';
@@ -62,10 +63,14 @@ export default function Layout({ bare = false }) {
               {t('Present')}
             </Link>
           )}
+          <SoundToggle className="nav-sound" />
           <LangToggle />
-          <Link to={hasGameInProgress ? '/play' : '/play/setup'} className="btn btn-primary btn-sm nav-cta">
-            {t(hasGameInProgress ? 'Continue' : 'Play')}
-          </Link>
+          {/* Not needed on the game screen: you're already playing */}
+          {pathname !== '/play' && (
+            <Link to={hasGameInProgress ? '/play' : '/play/setup'} className="btn btn-primary btn-sm nav-cta">
+              {t(hasGameInProgress ? 'Continue' : 'Play')}
+            </Link>
+          )}
         </div>
       </header>
 

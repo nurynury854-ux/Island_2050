@@ -99,6 +99,27 @@
   border-color: rgb(255 255 255 / 0.6);
 }
 
+/* Sound on/off: a small round button next to the language switch */
+.nav-sound {
+  display: grid;
+  place-items: center;
+  margin-right: -12px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.nav-sound:hover {
+  background: rgb(255 255 255 / 0.1);
+  border-color: rgb(255 255 255 / 0.6);
+}
+
 /* Language switch (中文 / EN): a small round button between Present and Play */
 .lang-toggle {
   margin-right: -12px;
@@ -117,6 +138,11 @@
     border-color 0.15s;
 }
 
+/* On the game screen it is the last button, so it needs no pull to the right */
+.lang-toggle:last-child {
+  margin-right: 0;
+}
+
 .lang-toggle:hover {
   background: rgb(255 255 255 / 0.1);
   border-color: rgb(255 255 255 / 0.6);
@@ -133,6 +159,9 @@
     display: none; /* TODO (week 6): mobile menu */
   }
   .nav-cta {
+    margin-left: 12px;
+  }
+  .nav-sound {
     margin-left: auto;
   }
   .nav-inner {

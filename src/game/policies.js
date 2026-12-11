@@ -17,6 +17,10 @@
 //   drawing for it in src/components/IslandMap.jsx.)
 // ─────────────────────────────────────────────────────────────
 
+// The very first term only shows these six, so a new player isn't facing 17 cards at once
+// ("Show all" is one click away). One or more from most categories, all affordable in 2026.
+export const FIRST_TERM_POLICIES = ['solar', 'carbonTax', 'wetland', 'offshoreWind', 'fab', 'mrt'];
+
 export const POLICIES = [
   {
     id: 'offshoreWind',
@@ -27,13 +31,14 @@ export const POLICIES = [
     cost: 120,
     upkeep: 8,
     buildTime: 2,
-    description: 'Build turbines in the strait. Slow and expensive, but a huge source of clean power.',
+    description: 'Turbines in the strait. Slow and expensive, but lots of clean power.',
     instant: { approval: 2 },
     onComplete: { renewable: 20, emissions: -15, ecosystem: -3 },
     perTurn: { renewable: 1.5 },
     reactions: [
       { citizen: 'kai', mood: 'happy', text: 'Stable green power? Chip customers abroad are going to love this.' },
       { citizen: 'ahhai', mood: 'neutral', text: 'Those turbines better not scare away my fish…' },
+      { citizen: 'anan', mood: 'neutral', text: 'Please keep the turbines out of the dolphins’ way.' },
     ],
     learn: {
       summary: 'Wind turbines built at sea, where winds are stronger and steadier than on land.',
@@ -55,7 +60,10 @@ export const POLICIES = [
     instant: { approval: 3 },
     onComplete: { renewable: 8, emissions: -5 },
     perTurn: { renewable: 1.5 },
-    reactions: [{ citizen: 'lin', mood: 'happy', text: 'My farmhouse roof makes money now! Who knew?' }],
+    reactions: [
+      { citizen: 'lin', mood: 'happy', text: 'My farmhouse roof makes money now! Who knew?' },
+      { citizen: 'fen', mood: 'neutral', text: 'I rent my place. Nobody asks tenants about solar panels.' },
+    ],
     learn: {
       summary: 'Subsidies make it cheaper for ordinary people to install solar panels on their own buildings.',
       realWorld:
@@ -72,7 +80,7 @@ export const POLICIES = [
     cost: 40,
     upkeep: 0,
     buildTime: 1,
-    description: 'Shut down the old coal power plant. Big climate win, but jobs will be lost.',
+    description: 'Close the old coal plant. Big climate win, but jobs are lost.',
     instant: { approval: -5 },
     onComplete: { emissions: -22, airQuality: 15, gdp: -4 },
     perTurn: {},
@@ -100,13 +108,14 @@ export const POLICIES = [
     cost: 0,
     upkeep: -12,
     buildTime: 0,
-    description: 'Make polluters pay for every ton of CO₂. Earns money every term, but nobody likes new taxes.',
+    description: 'Polluters pay for their CO₂. Earns money, but nobody likes new taxes.',
     instant: { approval: -8 },
     onComplete: { emissions: -8, gdp: -2 },
     perTurn: { emissions: -1 },
     reactions: [
       { citizen: 'wei', mood: 'angry', text: 'The factory says the tax means no raises this year. Thanks a lot.' },
       { citizen: 'mei', mood: 'happy', text: 'Polluters paying for pollution. That’s only fair.' },
+      { citizen: 'fen', mood: 'angry', text: 'Gas for my stove costs more now, so my noodles will too.' },
     ],
     learn: {
       summary: 'A fee on each ton of greenhouse gas a company emits, so polluting costs money and clean options become cheaper by comparison.',
@@ -128,7 +137,10 @@ export const POLICIES = [
     instant: { approval: 2 },
     onComplete: { emissions: -6, airQuality: 8, approval: 4, gdp: 2 },
     perTurn: { airQuality: 0.5 },
-    reactions: [{ citizen: 'mei', mood: 'happy', text: 'No more 40-minute scooter rides in the rain to get to class!' }],
+    reactions: [
+      { citizen: 'mei', mood: 'happy', text: 'No more 40-minute scooter rides in the rain to get to class!' },
+      { citizen: 'fen', mood: 'happy', text: 'A station right by the night market! I’ll need a second wok.' },
+    ],
     learn: {
       summary: 'Public transport moves many more people per unit of energy than private cars and scooters.',
       realWorld:
@@ -145,7 +157,7 @@ export const POLICIES = [
     cost: 60,
     upkeep: -12,
     buildTime: 1,
-    description: 'Give incentives for a new semiconductor factory. Huge for the economy, but it drinks a lot of water.',
+    description: 'Attract a new chip factory. Great for the economy, but very thirsty.',
     instant: { approval: 3 },
     onComplete: { gdp: 12, approval: 3 },
     perTurn: { water: -3, emissions: 1 },
@@ -169,11 +181,14 @@ export const POLICIES = [
     cost: 30,
     upkeep: 3,
     buildTime: 1,
-    description: 'Bring back coastal wetlands. Nature’s own storm barrier and a nursery for fish.',
+    description: 'Bring back coastal wetlands: a storm barrier and a nursery for fish.',
     instant: {},
     onComplete: { ecosystem: 12, resilience: 8 },
     perTurn: { ecosystem: 1 },
-    reactions: [{ citizen: 'ahhai', mood: 'happy', text: 'The crabs are back near the river mouth. That’s a good sign.' }],
+    reactions: [
+      { citizen: 'ahhai', mood: 'happy', text: 'The crabs are back near the river mouth. That’s a good sign.' },
+      { citizen: 'anan', mood: 'happy', text: 'I released three rescued herons there this morning.' },
+    ],
     learn: {
       summary: 'Restoring wetlands and mangrove forests along the coast, which absorb storm waves and shelter young fish.',
       realWorld:
@@ -190,7 +205,7 @@ export const POLICIES = [
     cost: 70,
     upkeep: 8,
     buildTime: 1,
-    description: 'Clean used water so factories can reuse it instead of using fresh water from reservoirs.',
+    description: 'Clean used water so factories can use it again.',
     instant: {},
     onComplete: { water: 15 },
     perTurn: { water: 2 },
@@ -211,11 +226,14 @@ export const POLICIES = [
     cost: 90,
     upkeep: 5,
     buildTime: 1,
-    description: 'A concrete barrier protecting the capital from storm surges and rising seas.',
+    description: 'A concrete barrier against storm surges and rising seas.',
     instant: { approval: 1 },
     onComplete: { resilience: 18, ecosystem: -5 },
     perTurn: {},
-    reactions: [{ citizen: 'ahhai', mood: 'neutral', text: 'Safer, sure. But I can’t see the sea from my house anymore.' }],
+    reactions: [
+      { citizen: 'ahhai', mood: 'neutral', text: 'Safer, sure. But I can’t see the sea from my house anymore.' },
+      { citizen: 'anan', mood: 'angry', text: 'Turtles nest on that beach. They can’t climb concrete.' },
+    ],
     learn: {
       summary: 'Hard engineering that blocks waves and flooding from reaching the coast.',
       realWorld:
@@ -235,7 +253,7 @@ export const POLICIES = [
     cost: 80,
     upkeep: 6,
     buildTime: 1,
-    description: 'Giant batteries that store solar and wind power for the evening and for windless days.',
+    description: 'Giant batteries that save solar and wind power for later.',
     instant: { approval: 1 },
     onComplete: { renewable: 10, emissions: -6 },
     perTurn: { renewable: 0.5 },
@@ -260,7 +278,7 @@ export const POLICIES = [
     cost: 140,
     upkeep: 10,
     buildTime: 2,
-    description: 'A second, bigger wind farm farther out at sea. Even more clean power, even more cost.',
+    description: 'A bigger wind farm farther out at sea. More power, more cost.',
     instant: { approval: 1 },
     onComplete: { renewable: 18, emissions: -12, ecosystem: -4 },
     perTurn: { renewable: 1 },
@@ -285,11 +303,14 @@ export const POLICIES = [
     cost: 60,
     upkeep: 8,
     buildTime: 0,
-    description: 'Help people trade their petrol scooters and cars for electric ones.',
+    description: 'Help people switch to electric scooters and cars.',
     instant: { approval: 2 },
     onComplete: { emissions: -5, airQuality: 6 },
     perTurn: { emissions: -1, airQuality: 0.5 },
-    reactions: [{ citizen: 'mei', mood: 'happy', text: 'Traded my old two-stroke scooter for an electric one. My lungs say thanks.' }],
+    reactions: [
+      { citizen: 'mei', mood: 'happy', text: 'Traded my old two-stroke scooter for an electric one. My lungs say thanks.' },
+      { citizen: 'fen', mood: 'happy', text: 'Fewer fumes around my stall. My noodles smell like noodles again.' },
+    ],
     learn: {
       summary: 'Subsidies that make electric scooters and cars cheaper than petrol ones, plus charging and battery-swap stations.',
       realWorld:
@@ -306,7 +327,7 @@ export const POLICIES = [
     cost: 150,
     upkeep: 12,
     buildTime: 2,
-    description: 'Let the people vote on restarting the old nuclear plant. Steady low-carbon power, but the island is divided.',
+    description: 'Vote on restarting the old plant. Steady low-carbon power, but a divided island.',
     instant: { approval: -3 },
     onComplete: { emissions: -20, airQuality: 6, gdp: 2 },
     perTurn: {},
@@ -331,11 +352,14 @@ export const POLICIES = [
     cost: 40,
     upkeep: 3,
     buildTime: 2,
-    description: 'Replant native forest on bare hillsides. Slow to grow, but it protects water, soil and wildlife.',
+    description: 'Replant native forest. Slow to grow, but good for water and wildlife.',
     instant: { approval: 1 },
     onComplete: { ecosystem: 10, emissions: -4 },
     perTurn: { ecosystem: 1, water: 1 },
-    reactions: [{ citizen: 'lin', mood: 'happy', text: 'My grandson planted trees on the hill behind the farm. The stream runs clear again.' }],
+    reactions: [
+      { citizen: 'lin', mood: 'happy', text: 'My grandson planted trees on the hill behind the farm. The stream runs clear again.' },
+      { citizen: 'anan', mood: 'happy', text: 'Pangolins need forest. Give it a few years and they’ll come back.' },
+    ],
     learn: {
       summary: 'Planting native trees on deforested land so forests can recover.',
       realWorld:
@@ -356,7 +380,10 @@ export const POLICIES = [
     instant: { approval: -2 },
     onComplete: { emissions: -3, gdp: -2 },
     perTurn: { emissions: -1.5, airQuality: 0.5 },
-    reactions: [{ citizen: 'wei', mood: 'neutral', text: 'New rules for insulation and green roofs. More work for builders, at least.' }],
+    reactions: [
+      { citizen: 'wei', mood: 'neutral', text: 'New rules for insulation and green roofs. More work for builders, at least.' },
+      { citizen: 'fen', mood: 'neutral', text: 'A cooler building sounds nice. Will my rent go up?' },
+    ],
     learn: {
       summary: 'Building rules that cut the energy buildings need for cooling, lighting and water.',
       realWorld:
@@ -373,11 +400,14 @@ export const POLICIES = [
     cost: 20,
     upkeep: 2,
     buildTime: 0,
-    description: 'Limit how many fish can be caught each year so stocks can recover. Prevents fish stock collapses.',
+    description: 'Limit the yearly catch so fish stocks don’t collapse.',
     instant: { approval: -4 },
     onComplete: { ecosystem: 4 },
     perTurn: { ecosystem: 2 },
-    reactions: [{ citizen: 'ahhai', mood: 'angry', text: 'Quotas? Fine. But if the fish come back, I want my boat to still be here.' }],
+    reactions: [
+      { citizen: 'ahhai', mood: 'angry', text: 'Quotas? Fine. But if the fish come back, I want my boat to still be here.' },
+      { citizen: 'anan', mood: 'happy', text: 'Fewer nets means fewer turtles for me to cut loose.' },
+    ],
     learn: {
       summary: 'Scientific catch limits and protected zones that stop fish from being caught faster than they can reproduce.',
       realWorld:
@@ -394,7 +424,7 @@ export const POLICIES = [
     cost: 45,
     upkeep: 4,
     buildTime: 1,
-    description: 'Sensors and modern canals so farms use only the water their crops actually need.',
+    description: 'Sensors and modern canals so farms waste less water.',
     instant: { approval: 1 },
     onComplete: { water: 6 },
     perTurn: { water: 1.5, ecosystem: 0.5 },

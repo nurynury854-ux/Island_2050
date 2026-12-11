@@ -193,10 +193,11 @@
 
 .sdg-tile {
   display: flex;
+  align-items: center;
   gap: 16px;
   background: white;
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 16px 20px;
   border-left: 6px solid var(--sdg);
   box-shadow: var(--shadow-sm);
 }
@@ -216,22 +217,21 @@
 }
 
 .sdg-tile h3 {
-  font-size: 1.08rem;
-  margin-bottom: 6px;
-}
-
-.sdg-tile p {
-  font-size: 1rem;
-  color: var(--ink-700);
+  font-size: 1.15rem;
   margin: 0;
 }
 
 /* ── Citizens ───────────────────────────────────────────────── */
 
 .citizens-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 16px;
+}
+
+.citizens-row .citizen-card {
+  width: 250px;
 }
 
 .citizen-card {

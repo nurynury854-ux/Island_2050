@@ -9,9 +9,8 @@ export const CHAPTERS = {
     title: 'The Inauguration',
     lines: [
       'Congratulations, Leader. The people of {island} have chosen you.',
-      'The island is doing well for now. Factories hum and the cities are growing. But most of our power still comes from burning coal, the reservoirs drop a little lower every summer, and the typhoons keep getting stronger.',
-      'The world has agreed on goals for a sustainable future. You have until 2050 to show that {island} can meet them without leaving its people behind.',
-      'Every two years you can pass up to two major policies. Choose carefully: every choice has a cost, and the people will judge you at each election.',
+      'Our power comes from burning coal, the reservoirs are shrinking, and the typhoons keep getting stronger.',
+      'You have until 2050 to turn that around. Every choice has a cost, and the people will judge you at each election.',
     ],
   },
   // Chapter 2 depends on how well the player is doing.

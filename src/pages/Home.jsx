@@ -15,22 +15,22 @@ const STEPS = [
   {
     icon: '📜',
     title: 'Pass policies',
-    text: 'Every two years, choose up to two policies: wind farms, carbon taxes, metro lines, chip fabs. Each one has a price and a tradeoff.',
+    text: 'Choose up to two every term. Each one has a price and a tradeoff.',
   },
   {
     icon: '🌀',
     title: 'Face the world',
-    text: 'Typhoons, droughts, heatwaves and price shocks. Your earlier choices decide how hard they hit.',
+    text: 'Typhoons, droughts and heatwaves. Your choices decide how hard they hit.',
   },
   {
     icon: '🗳️',
     title: 'Answer to your people',
-    text: 'Fishermen, farmers, students and workers all react. Lose their trust and you’ll be voted out.',
+    text: 'They react to everything you do. Lose their trust and you’re voted out.',
   },
   {
     icon: '📊',
     title: 'See your 2050',
-    text: 'Get a report card on six Sustainable Development Goals and find out which future you built.',
+    text: 'Get a report card on six global goals and see the future you built.',
   },
 ];
 
@@ -65,20 +65,21 @@ export default function Home() {
             </h1>
             <p className="hero-lede">
               {t(
-                'You’ve just been elected leader of Penglai, a small island a lot like Taiwan. Can you reach 2050 with clean energy, safe water and a working economy, without losing the people who elected you?',
+                'You lead a small island a lot like Taiwan. Keep it clean, safe and growing until 2050, without getting voted out.',
               )}
             </p>
             <div className="hero-actions">
-              <Link to="/play/setup" className="btn btn-primary btn-lg">
-                {t('Begin your term →')}
+              {/* One big button. With a saved game it continues that game, and "New game" becomes the small one. */}
+              <Link to={inProgress ? '/play' : '/play/setup'} className="btn btn-primary btn-start">
+                <span aria-hidden="true">▶</span> {inProgress ? t('Continue {island}', { island: game.islandName }) : t('Start playing')}
               </Link>
               {inProgress && (
-                <Link to="/play" className="btn btn-ghost btn-lg">
-                  {t('Continue {island}', { island: game.islandName })}
+                <Link to="/play/setup" className="btn btn-ghost btn-lg">
+                  {t('New game')}
                 </Link>
               )}
             </div>
-            <p className="hero-meta">{t('⏱ About 10 minutes · No sign-up · Progress saves automatically')}</p>
+            <p className="hero-meta">{t('⏱ About 10 minutes · No sign-up')}</p>
           </motion.div>
 
           <div className="hero-visual">
@@ -154,17 +155,14 @@ export default function Home() {
           <h2 className="section-title">{t('Six goals. They don’t always agree.')}</h2>
           <p className="section-lede">
             {t(
-              'The UN’s 17 Sustainable Development Goals are a shared plan for a better world by 2030. Island 2050 follows six of them. The hard part is that helping one can hurt another.',
+              'Your island is judged on six of the UN’s Sustainable Development Goals. Helping one can hurt another.',
             )}
           </p>
           <div className="sdg-grid">
             {SDGS.map((sdg) => (
               <div key={sdg.id} className="sdg-tile" style={{ '--sdg': sdg.color }}>
                 <div className="sdg-tile-num">{sdg.number}</div>
-                <div>
-                  <h3>{t(sdg.name)}</h3>
-                  <p>{t(sdg.why)}</p>
-                </div>
+                <h3>{t(sdg.name)}</h3>
               </div>
             ))}
           </div>
@@ -179,7 +177,7 @@ export default function Home() {
         <div className="container">
           <span className="kicker">{t('The people')}</span>
           <h2 className="section-title">{t('Meet the islanders')}</h2>
-          <p className="section-lede">{t('Every policy helps someone and costs someone else. They’ll let you know how they feel.')}</p>
+          <p className="section-lede">{t('Every policy helps someone and costs someone else.')}</p>
           <div className="citizens-row">
             {CITIZEN_IDS.map((id) => (
               <div key={id} className="citizen-card">
@@ -203,13 +201,12 @@ export default function Home() {
           <div>
             <p>
               {t(
-                'On an island there’s nowhere to hide from your choices. Fresh water only comes from the rain, almost all fuel has to be imported, and when the sea rises, the coast is where everyone lives.',
+                'Fresh water only comes from the rain, almost all fuel is imported, and when the sea rises, the coast is where everyone lives.',
               )}
             </p>
             <p>
-              {t(
-                'Penglai is fictional, but it is inspired by Taiwan: a rich, high-tech island that runs on imported coal and gas, that chip factories and rice farmers depend on for water, and that typhoons hit every year.',
-              )}{t(' ')}
+              {t('Penglai is fictional, but inspired by Taiwan.')}
+              {t(' ')}
               {t('Every policy in the game links to real-world facts on the')}
               {t(' ')}
               <Link to="/learn">{t('Learn')}</Link>{t(' ')}
@@ -223,8 +220,8 @@ export default function Home() {
       <section className="section final-cta">
         <div className="container">
           <h2>{t('The people of Penglai are waiting.')}</h2>
-          <Link to="/play/setup" className="btn btn-primary btn-lg">
-            {t('Take office →')}
+          <Link to={inProgress ? '/play' : '/play/setup'} className="btn btn-primary btn-start">
+            <span aria-hidden="true">▶</span> {inProgress ? t('Continue {island}', { island: game.islandName }) : t('Start playing')}
           </Link>
         </div>
       </section>

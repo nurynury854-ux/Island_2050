@@ -3,7 +3,6 @@ import { formatMoney } from '../Bits.jsx';
 import { TOTAL_TURNS, VOTE_OUT_THRESHOLD, termLabel, isElectionTurn, yearOfTurn } from '../../game/constants.js';
 import { projectedIncome } from '../../game/engine.js';
 import { useLang } from '../../i18n/LanguageContext.jsx';
-import SoundToggle from '../SoundToggle.jsx';
 import { Link } from 'react-router-dom';
 
 export default function Hud({ game, onQuit, onHelp }) {
@@ -56,7 +55,6 @@ export default function Hud({ game, onQuit, onHelp }) {
       )}
 
       <div className="hud-buttons">
-        <SoundToggle className="btn btn-ghost btn-sm hud-sound" />
         <Link to="/island-3d" className="btn btn-ghost btn-sm" title={t('View in 3D')}>
           🧊 3D
         </Link>

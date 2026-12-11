@@ -4,10 +4,39 @@ Newest entry at the top.
 
 ---
 
+## 2026-12-11 · Session 11b: Simpler start, sound while playing, two new citizens
+
+**Simpler start** (feedback: "wasn't sure what to do first", "a lot of buttons and text boxes")
+- Home: one big, glowing **Start playing** button. With a saved game it becomes "Continue" and "New game" is the small one.
+  Shorter texts everywhere on the page.
+- Setup: three rules instead of five. The start button is visible without scrolling on a 1280×720 laptop.
+- Story intro 4 → 3 screens, tutorial 6 → 4 steps.
+- First term: only six policies to choose from, with "Show all 17" one click away. From the second term on, all are shown.
+- Policy cards: shorter descriptions, the price at the top, no SDG chips (they are still on the Learn page).
+- "Skip this term" is now a plain button. The bright one only appears after picking a policy. Before, a new player's
+  brightest button was "Skip & end term".
+- The exact island stats are folded away in the side panel.
+- Words on screen, counted in the browser: Home 654 → 452, setup 213 → 140, first term 876 → 326.
+
+**Sound while playing** (`src/audio/sound.js`)
+- Background music made up in code as it plays: a soft chord every 8 seconds with random notes of one scale on top, and
+  quiet waves. The chords turn darker when the island's score is low.
+- Effects for picking a card, ending a term, good and bad events, answering, and finished projects.
+- The on/off button moved to the top bar, so it's on every page. The music pauses when the tab is hidden.
+
+**Citizens**
+- **An-An** (animal rescuer) and **Auntie Fen** (night market vendor who rents a home), with 17 new lines in both languages.
+- Bug fixed: a policy with several reactions always showed only the first one, so some lines had never appeared.
+
+**Tested:** 8 terms clicked through in headless Chrome without errors, in English; the first turn also in Chinese. The sound
+was measured (it plays, doesn't distort, and is silent when off) but still needs a human ear. Balance is unchanged.
+
+---
+
 ## 2026-12-11 · Session 11: Readability, from classmates' feedback
 
 **Why:** classmates at the progress demo said the text was small (especially in the report), the site was a bit dark,
-and the game was confusing at first. This session covers readability; a simpler start, sound and new citizens come next.
+and the game was confusing at first. This part covers readability.
 
 **Done**
 - **Term report:** "How people reacted" now has its own panel on the left, with bigger faces and speech bubbles that say

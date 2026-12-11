@@ -66,46 +66,26 @@ export default {
   'One island.': '一座島。',
   'Twenty-four years.': '二十四年。',
   'Every choice counts.': '每個選擇都算數。',
-  'You’ve just been elected leader of Penglai, a small island a lot like Taiwan. Can you reach 2050 with clean energy, safe water and a working economy, without losing the people who elected you?':
-    '你剛當選蓬萊的領導人，這是一座很像台灣的小島。你能帶著乾淨的能源、安全的水和運作良好的經濟走到 2050 年，同時不失去選你上台的人民嗎？',
   'Begin your term →': '開始你的任期 →',
   'Continue {island}': '繼續治理{island}',
-  '⏱ About 10 minutes · No sign-up · Progress saves automatically': '⏱ 約 10 分鐘 · 不用註冊 · 進度自動儲存',
   'Island scenarios': '島嶼情境',
   'How it works': '怎麼玩',
   'Twelve terms to shape a future': '十二個任期，塑造一個未來',
   'Pass policies': '通過政策',
-  'Every two years, choose up to two policies: wind farms, carbon taxes, metro lines, chip fabs. Each one has a price and a tradeoff.':
-    '每兩年最多選兩項政策：風場、碳稅、捷運、晶圓廠。每一項都有代價，也都有取捨。',
   'Face the world': '面對世界',
-  'Typhoons, droughts, heatwaves and price shocks. Your earlier choices decide how hard they hit.':
-    '颱風、乾旱、熱浪和物價衝擊。你先前的選擇，決定了它們打擊有多重。',
   'Answer to your people': '對人民負責',
-  'Fishermen, farmers, students and workers all react. Lose their trust and you’ll be voted out.':
-    '漁民、農民、學生和工人都會有反應。失去他們的信任，你就會被選下台。',
   'See your 2050': '看見你的 2050',
-  'Get a report card on six Sustainable Development Goals and find out which future you built.':
-    '拿到六項永續發展目標的成績單，看看你打造了什麼樣的未來。',
   'What’s at stake': '關鍵是什麼',
   'Six goals. They don’t always agree.': '六個目標，彼此不一定合得來。',
-  'The UN’s 17 Sustainable Development Goals are a shared plan for a better world by 2030. Island 2050 follows six of them. The hard part is that helping one can hurt another.':
-    '聯合國的 17 項永續發展目標，是讓世界在 2030 年前變得更好的共同計畫。Island 2050 追蹤其中六項。難的地方在於：幫了這個，可能就傷了那個。',
   'How the game measures each goal →': '遊戲如何計算每個目標 →',
   'The people': '島上的人',
   'Meet the islanders': '認識島民',
-  'Every policy helps someone and costs someone else. They’ll let you know how they feel.':
-    '每項政策都會幫到一些人，也會讓另一些人付出代價。他們會讓你知道他們的感受。',
   'Cares about {what}': '在乎：{what}',
   'Why an island?': '為什麼是島嶼？',
   'Islands feel the future first.': '島嶼最先感受到未來。',
-  'On an island there’s nowhere to hide from your choices. Fresh water only comes from the rain, almost all fuel has to be imported, and when the sea rises, the coast is where everyone lives.':
-    '在島上，你的選擇無處可躲。淡水只能靠下雨，燃料幾乎全靠進口，而海平面上升時，大家都住在海岸邊。',
-  'Penglai is fictional, but it is inspired by Taiwan: a rich, high-tech island that runs on imported coal and gas, that chip factories and rice farmers depend on for water, and that typhoons hit every year.':
-    '蓬萊是虛構的，但靈感來自台灣：一座富裕的高科技島嶼，靠進口的煤和天然氣發電，晶片工廠和稻農都依賴它的水，而且每年都有颱風來襲。',
   'Every policy in the game links to real-world facts on the': '遊戲裡每一項政策的真實世界資料，都可以在',
   'page.': '頁面找到。',
   'The people of Penglai are waiting.': '蓬萊的人民正在等你。',
-  'Take office →': '上任 →',
 
   // ── Scroll story (Home) ──
   'Penglai from 2026 to 2050, two futures': '蓬萊從 2026 到 2050 的兩種未來',
@@ -148,26 +128,14 @@ export default {
   'New game': '新遊戲',
   'Take office': '上任',
   'Name your island': '為你的島命名',
-  '“Penglai” (蓬萊) is an old poetic name for a mythical island paradise.': '「蓬萊」是古代詩文中傳說的仙島之名。',
-  'When you finish, your island appears on the global Hall of Islands under this name.': '遊戲結束後，你的島會用這個名字出現在全球的島嶼名人堂。',
   Difficulty: '難度',
   'Starting budget {money}': '起始預算 {money}',
   'You have a game in progress on': '你有一場進行中的遊戲：',
   'Starting a new one will replace it.': '開始新遊戲會取代它。',
   'Continue it instead': '改成繼續那一場',
-  'Begin in 2026 →': '從 2026 年開始 →',
-  '“Welcome, Leader. I’ll be at your side for the next 24 years. Here’s what you need to know before we begin.”':
-    '「歡迎，領導人。接下來的 24 年我都會在你身邊。開始之前，這些是你需要知道的事。」',
-  '🗓 {n} terms': '🗓 {n} 個任期',
-  'of 2 years each, from 2026 to 2050.': '每期 2 年，從 2026 到 2050。',
   '📜 Up to {n} policies': '📜 最多 {n} 項政策',
-  'per term, if you can afford them. Some take years to build.': '每期，前提是你負擔得起。有些要花好幾年才能完工。',
   '🌀 One event': '🌀 一個事件',
-  'every term. Your earlier choices decide how much it hurts.': '每期都會發生。你先前的選擇決定它有多痛。',
   '🗳 Elections': '🗳 選舉',
-  'every 4 years. Below 35% approval and you’re out.': '每 4 年一次。支持度低於 35% 你就下台。',
-  '📊 Six SDGs': '📊 六項永續目標',
-  'are scored at the end. Aim for balance, not perfection.': '會在最後評分。追求平衡，不要追求完美。',
 
   // ── Game screen ──
   'Term {n}/{total}': '第 {n}/{total} 期',
@@ -180,10 +148,8 @@ export default {
   '🗳 Election at the end of this term': '🗳 本期結束時舉行選舉',
   '? How to play': '? 怎麼玩',
   'Save & exit': '儲存並離開',
-  'Turn sound off': '關閉音效',
-  'Turn sound on': '開啟音效',
-  'Policies this term': '本期政策',
-  'Choose up to {n}. Effects marked “/term” repeat every term once the project is finished.': '最多選 {n} 項。標示「/期」的效果，會在建設完成後每期重複發生。',
+  'Turn music & sound off': '關閉音樂和音效',
+  'Turn music & sound on': '開啟音樂和音效',
   '🎉 You’ve enacted every policy in the game! Keep ending terms to reach 2050.': '🎉 你已經通過遊戲裡所有的政策！繼續結束任期，走到 2050 吧。',
   'Filter policies by category': '依類別篩選政策',
   All: '全部',
@@ -191,13 +157,10 @@ export default {
   Selected: '已選',
   Cost: '花費',
   'Left after': '剩餘',
-  'Skip & end term →': '跳過並結束本期 →',
-  'Pass policies & end term →': '通過政策並結束本期 →',
   '/term': '/期',
   Free: '免費',
   'earns {money}/term': '收入 {money}/期',
   'upkeep {money}/term': '維護費 {money}/期',
-  'builds {n} yrs': '興建 {n} 年',
   'SDG scores': '永續目標分數',
   'Average of all six goals': '六個目標的平均',
   'Island stats': '島嶼數據',
@@ -211,6 +174,7 @@ export default {
   neutral: '普通',
   angry: '生氣',
   Lin: '林阿嬤',
+  Fen: '阿芬姨',
   Event: '事件',
   '“{text}”': '「{text}」', // quote marks around what a citizen says
   Impact: '影響',
@@ -239,22 +203,10 @@ export default {
   'Let’s go!': '出發！',
   'Next →': '下一步 →',
   'Money & trust': '金錢與信任',
-  'Your budget and your approval. Taxes come in every term, and finished projects cost upkeep. Keep approval above {vote}%, because there’s an election every 4 years.':
-    '這是你的預算和支持度。每期都有稅收進帳，完工的建設要付維護費。支持度要保持在 {vote}% 以上，因為每 4 年就有一次選舉。',
   'Your island': '你的島',
-  'The map changes as you play. Watch the smog over the city, the reservoir and rice paddies, the forests, and every project you build.':
-    '地圖會隨著你的選擇改變。留意城市上空的霧霾、水庫和稻田、森林，還有你蓋的每一項建設。',
   'The six SDGs': '六項永續目標',
-  'This is how your island will be judged in 2050. Hover over a goal to see how it is measured. Aim for balance: pushing one goal often hurts another.':
-    '2050 年時，你的島會用這些來評分。把滑鼠移到目標上，可以看到它怎麼計算。追求平衡：衝高一個目標，常常會拖累另一個。',
-  'Your people': '你的人民',
-  'Each citizen cares about something different. Their faces show how they feel about the island right now.': '每位島民在乎的事情都不同。他們的表情顯示他們現在對這座島的感受。',
   Policies: '政策',
-  'Pick up to {max} policies per term. Each card shows the cost, upkeep, build time, and effects. “/term” effects repeat every term once a project is finished.':
-    '每期最多選 {max} 項政策。每張卡片會顯示花費、維護費、興建時間和效果。「/期」的效果會在建設完成後每期重複發生。',
   'End the term': '結束任期',
-  'When you’re ready, end the term. Something will happen in the world, and you’ll see a report of what changed. Good luck, Leader!':
-    '準備好了就結束這一期。世界上會發生一些事，然後你會看到一份改變報告。祝你好運，領導人！',
   '{name} (under construction)': '{name}（興建中）',
   'Map of the island': '島嶼地圖',
   'Coal plant (closed)': '燃煤電廠（已關閉）',
@@ -428,4 +380,62 @@ export default {
   'Lost at sea 🌊': '迷失在海上 🌊',
   'This page doesn’t exist, or the tide took it.': '這個頁面不存在，或是被海浪捲走了。',
   'Back to shore': '回到岸上',
+
+  // ── Simpler start (session 12) ──
+  "Start playing":
+    "開始玩",
+  "{n} years":
+    "{n} 年",
+  "Policies cost money. Keep your approval above {vote}%, or you’ll lose the next election.":
+    "政策要花錢。支持度要保持在 {vote}% 以上，不然下次選舉你就會落選。",
+  "Your score":
+    "你的分數",
+  "These six goals decide how your island is judged in 2050.":
+    "2050 年時，這六個目標會決定你的島得幾分。",
+  "Pick a policy":
+    "選一項政策",
+  "Click a card to choose it. Green effects help, red ones hurt. You can pick up to {max} per term.":
+    "點卡片就能選擇。綠色的效果是好的，紅色的是壞的。每期最多選 {max} 項。",
+  "Then something happens in the world, and you’ll see how people react. Good luck, Leader!":
+    "接著世界上會發生一件事，你會看到大家的反應。祝你好運，領導人！",
+  "You lead a small island a lot like Taiwan. Keep it clean, safe and growing until 2050, without getting voted out.":
+    "你領導一座很像台灣的小島。讓它乾淨、安全又持續成長，一路走到 2050 年，而且別被選下台。",
+  "⏱ About 10 minutes · No sign-up":
+    "⏱ 約 10 分鐘 · 不用註冊",
+  "Your island is judged on six of the UN’s Sustainable Development Goals. Helping one can hurt another.":
+    "你的島會用聯合國的六項永續發展目標來評分。幫了這個，可能就傷了那個。",
+  "Every policy helps someone and costs someone else.":
+    "每項政策都會幫到一些人，也會讓另一些人付出代價。",
+  "Fresh water only comes from the rain, almost all fuel is imported, and when the sea rises, the coast is where everyone lives.":
+    "淡水只能靠下雨，燃料幾乎全靠進口，而海平面上升時，大家都住在海岸邊。",
+  "Penglai is fictional, but inspired by Taiwan.":
+    "蓬萊是虛構的，但靈感來自台灣。",
+  "Choose up to two every term. Each one has a price and a tradeoff.":
+    "每期最多選兩項。每一項都有代價，也都有取捨。",
+  "Typhoons, droughts and heatwaves. Your choices decide how hard they hit.":
+    "颱風、乾旱和熱浪。你的選擇決定它們打擊有多重。",
+  "They react to everything you do. Lose their trust and you’re voted out.":
+    "你做的每件事他們都會有反應。失去他們的信任，你就會被選下台。",
+  "Get a report card on six global goals and see the future you built.":
+    "拿到六項全球目標的成績單，看看你打造的未來。",
+  "Pick up to {n} policies":
+    "最多選 {n} 項政策",
+  "Show all {n}":
+    "顯示全部 {n} 項",
+  "👆 Click a policy card to choose it":
+    "👆 點一張政策卡片來選擇",
+  "Skip this term":
+    "跳過這一期",
+  "Pass & end term →":
+    "通過並結束本期 →",
+  "This name will appear in the Hall of Islands.":
+    "這個名字會出現在島嶼名人堂。",
+  "“Welcome, Leader. Three things to know:”":
+    "「歡迎，領導人。有三件事要知道：」",
+  "per term. Each term is 2 years.":
+    "，每期都可以選。一期是 2 年。",
+  "per term, like a typhoon or a drought.":
+    "，每期都會發生，例如颱風或乾旱。",
+  "every 4 years. Stay above 35% approval.":
+    "每 4 年一次。支持度要保持在 35% 以上。",
 };

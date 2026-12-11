@@ -1,6 +1,6 @@
 // One policy card in the game. Click to select/unselect it.
 import { motion } from 'framer-motion';
-import { SdgChip, EffectList, formatMoney } from '../Bits.jsx';
+import { EffectList, formatMoney } from '../Bits.jsx';
 import { YEARS_PER_TURN } from '../../game/constants.js';
 import { useLang } from '../../i18n/LanguageContext.jsx';
 
@@ -25,10 +25,9 @@ export default function PolicyCard({ policy, selected, disabledReason, onToggle,
         <span className="policy-icon" aria-hidden="true">
           {policy.icon}
         </span>
-        <span className="policy-category">{t(policy.category)}</span>
-        {selected && <span className="policy-check">✓</span>}
+        <h4>{t(policy.name)}</h4>
+        <span className="policy-cost">{policy.cost === 0 ? t('Free') : formatMoney(policy.cost)}</span>
       </div>
-      <h4>{t(policy.name)}</h4>
       <p className="policy-desc">{t(policy.description)}</p>
 
       <div className="policy-effects">
@@ -37,22 +36,18 @@ export default function PolicyCard({ policy, selected, disabledReason, onToggle,
       </div>
 
       <div className="policy-footer">
-        <div className="policy-sdgs">
-          {policy.sdgs.map((id) => (
-            <SdgChip key={id} id={id} />
-          ))}
-        </div>
-        <div className="policy-costs">
-          <span className="policy-cost">{policy.cost === 0 ? t('Free') : formatMoney(policy.cost)}</span>
-          <span className="muted">
+        {policy.buildTime > 0 && <span>🚧 {t('{n} years', { n: policy.buildTime * YEARS_PER_TURN })}</span>}
+        {policy.upkeep !== 0 && (
+          <span>
+            💰{' '}
             {policy.upkeep < 0
               ? t('earns {money}/term', { money: formatMoney(-policy.upkeep) })
               : t('upkeep {money}/term', { money: formatMoney(policy.upkeep) })}
-            {policy.buildTime > 0 && ` · ${t('builds {n} yrs', { n: policy.buildTime * YEARS_PER_TURN })}`}
           </span>
-        </div>
+        )}
       </div>
 
+      {selected && <span className="policy-check">✓</span>}
       {locked && <div className="policy-lock">🔒 {t(disabledReason)}</div>}
     </motion.button>
   );

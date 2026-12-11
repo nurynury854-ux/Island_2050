@@ -1,6 +1,6 @@
 .setup {
   background: linear-gradient(180deg, var(--ocean-800) 0 260px, var(--sand-100) 260px);
-  padding: 56px 0 80px;
+  padding: 36px 0 64px;
 }
 
 .setup-inner {
@@ -11,7 +11,11 @@
 }
 
 .setup-form {
-  padding: 36px;
+  padding: 28px 36px 34px;
+}
+
+.setup-start {
+  width: 100%;
 }
 
 .setup-form h1 {
@@ -22,7 +26,7 @@
   display: block;
   border: 0;
   padding: 0;
-  margin: 0 0 26px;
+  margin: 0 0 20px;
 }
 
 .field-label {
@@ -117,7 +121,7 @@
 .advisor-card {
   display: flex;
   gap: 16px;
-  align-items: flex-start;
+  align-items: center;
   background: var(--ocean-700);
   color: white;
   border-radius: var(--radius);

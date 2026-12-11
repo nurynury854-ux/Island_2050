@@ -26,14 +26,14 @@ export const DIFFICULTIES = {
   },
   standard: {
     label: 'Standard',
-    blurb: 'The intended experience. Tough but fair.',
+    blurb: 'Tough but fair.',
     startBudget: 320,
     incomeMult: 1,
     eventSeverity: 1,
   },
   hard: {
     label: 'Hard',
-    blurb: 'Tight budget, brutal climate. For experienced leaders.',
+    blurb: 'Tight budget, brutal climate.',
     startBudget: 240,
     incomeMult: 0.85,
     eventSeverity: 1.35,

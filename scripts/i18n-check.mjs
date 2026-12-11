@@ -17,7 +17,7 @@ import * as E from '../src/game/engine.js';
 import { POLICIES } from '../src/game/policies.js';
 import { CHAPTERS, ENDINGS } from '../src/game/story.js';
 import { SDGS } from '../src/game/sdgs.js';
-import { CITIZENS } from '../src/game/citizens.js';
+import { CITIZENS, SHORT_NAMES } from '../src/game/citizens.js';
 import { SCENES } from '../src/game/scenes.js';
 import { EVENTS } from '../src/game/events.js';
 import { DIFFICULTIES, STAT_INFO } from '../src/game/constants.js';
@@ -94,7 +94,7 @@ for (const d of Object.values(DIFFICULTIES)) [d.label, d.blurb].forEach((x) => a
 for (const s of Object.values(STAT_INFO)) add(s.label, 'stats');
 for (const r of ['Already enacted', 'Not enough budget', 'Max 2 policies per term']) add(r, 'engine');
 // Text passed to t() through a variable (filter tabs, citizen moods, short names).
-for (const w of ['All', 'happy', 'neutral', 'angry', 'Lin']) add(w, 'components');
+for (const w of ['All', 'happy', 'neutral', 'angry', ...Object.values(SHORT_NAMES)]) add(w, 'components');
 
 // ── 3. Event text, as the engine really produces it ───────────
 function botTurn(s) {

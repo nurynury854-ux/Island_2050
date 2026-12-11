@@ -1,8 +1,15 @@
 // ─────────────────────────────────────────────────────────────
-//  SOUND: a few short sounds, all made in code with the Web Audio
-//  API (no audio files to download, no copyright questions).
+//  SOUND: all made in code with the Web Audio API
+//  (no audio files to download, no copyright questions).
 //
-//  Used in only two places, so they stay special:
+//  Where the sounds are used:
+//    • while playing (Play.jsx):
+//        startMusic()   calm background music + quiet waves
+//        cardSound()    picking / un-picking a policy card
+//        passSound()    ending the term
+//        eventSound()   something happens: a low warning, or a bright chime
+//        choiceSound()  answering the event
+//        builtSound()   a project is finished
 //    • the 2026 → 2050 replay before the report card:
 //        oceanBed()  soft waves underneath
 //        termNote()  one note per term, climbing as time passes
@@ -83,8 +90,8 @@ if (typeof window !== 'undefined') {
 
 // ── Building blocks ──────────────────────────────────────────
 
-/** One note: rises quickly to `volume`, then fades out over `length` seconds. */
-function tone(freq, when, length, { type = 'sine', volume = 0.2, attack = 0.008, bend = 0 } = {}) {
+/** One note: rises quickly to `volume`, then fades out over `length` seconds. `out` = where it goes. */
+function tone(freq, when, length, { type = 'sine', volume = 0.2, attack = 0.008, bend = 0, out = master } = {}) {
   const osc = ctx.createOscillator();
   const env = ctx.createGain();
   osc.type = type;
@@ -93,15 +100,15 @@ function tone(freq, when, length, { type = 'sine', volume = 0.2, attack = 0.008,
   env.gain.setValueAtTime(0, when);
   env.gain.linearRampToValueAtTime(volume, when + attack);
   env.gain.exponentialRampToValueAtTime(0.0001, when + length);
-  osc.connect(env).connect(master);
+  osc.connect(env).connect(out);
   osc.start(when);
   osc.stop(when + length + 0.05);
 }
 
 /** A soft bell / marimba: the note plus a quiet, quickly fading overtone. */
-function bell(freq, when, length = 0.9, volume = 0.16) {
-  tone(freq, when, length, { volume });
-  tone(freq * 4, when, length * 0.25, { volume: volume * 0.25 });
+function bell(freq, when, length = 0.9, volume = 0.16, out = master) {
+  tone(freq, when, length, { volume, out });
+  tone(freq * 4, when, length * 0.25, { volume: volume * 0.25, out });
 }
 
 // Notes of the C major pentatonic scale (no notes can clash), from C4 upwards.
@@ -160,11 +167,158 @@ export function electionSound(won) {
   else ['E4', 'C4', 'A3'].forEach((n, i) => tone(note(n), t + i * 0.22, 0.9, { type: 'triangle', volume: 0.1, bend: 0.96 }));
 }
 
+// ── While playing: short effects ─────────────────────────────
+
+/** Picking a policy card: two quick notes going up. Un-picking it: the same notes going down. */
+export function cardSound(picked) {
+  if (!audio()) return;
+  const t = ctx.currentTime;
+  const [first, second] = picked ? ['G4', 'C5'] : ['C5', 'G4'];
+  tone(note(first), t, 0.14, { type: 'triangle', volume: 0.22 });
+  tone(note(second), t + 0.07, 0.22, { type: 'triangle', volume: 0.22 });
+}
+
+/** Ending the term: a soft low "thump", like a stamp on paper. */
+export function passSound() {
+  if (!audio()) return;
+  const t = ctx.currentTime;
+  tone(150, t, 0.22, { volume: 0.4, attack: 0.004, bend: 0.45 });
+  tone(note('C5'), t + 0.1, 0.3, { type: 'triangle', volume: 0.05 });
+}
+
+/** An event appears. Bad news: two low, sagging notes. Good (or no) news: a bright little chime. */
+export function eventSound(isBad) {
+  if (!audio()) return;
+  const t = ctx.currentTime + 0.35; // after the "thump" of ending the term
+  if (isBad) {
+    ['A3', 'F3'].forEach((n, i) => tone(note(n), t + i * 0.24, 0.9, { type: 'triangle', volume: 0.28, attack: 0.03, bend: 0.97 }));
+    tone(82, t, 1.2, { volume: 0.2, attack: 0.05 });
+  } else {
+    ['E4', 'G4', 'C5'].forEach((n, i) => bell(note(n), t + i * 0.09, 0.9, 0.2));
+  }
+}
+
+/** Answering an event: one short, neutral note. */
+export function choiceSound() {
+  if (!audio()) return;
+  tone(note('E4'), ctx.currentTime, 0.28, { type: 'triangle', volume: 0.24 });
+}
+
+/** A project is finished: three happy notes going up. */
+export function builtSound() {
+  if (!audio()) return;
+  const t = ctx.currentTime;
+  ['C5', 'E5', 'G5'].forEach((n, i) => bell(note(n), t + 0.15 + i * 0.1, 0.8, 0.18));
+}
+
+// ── While playing: background music ──────────────────────────
+// Nothing is recorded: the music is made up as it plays. Every bar (8 seconds) one soft chord
+// fades in and out, and on top of it random notes of the same scale, so it never repeats exactly.
+
+const BAR = 8; // seconds per chord
+const STEPS = 16; // chances for a melody note per chord (one every half second)
+const CHORDS = {
+  // The island is doing fine: warm, open chords (C, A minor, F, G)
+  bright: [
+    [130.8, 196, 329.6],
+    [110, 164.8, 261.6],
+    [87.3, 174.6, 261.6],
+    [98, 196, 293.7],
+  ],
+  // The island is in trouble: lower and darker (A minor, F, D minor, E minor)
+  dark: [
+    [110, 164.8, 261.6],
+    [87.3, 130.8, 220],
+    [73.4, 146.8, 220],
+    [82.4, 164.8, 246.9],
+  ],
+};
+
+let musicMood = 'bright';
+/** Changes the chords from the next bar on. score = the island's overall SDG score (0–100). */
+export function setMusicMood(score) {
+  musicMood = score < 38 ? 'dark' : 'bright';
+}
+
+/** Starts the background music and quiet waves. Returns a function that fades them out. */
+export function startMusic() {
+  if (!audio()) return () => {};
+
+  // The music has its own volume knob, so all of it can fade in and out together.
+  const bus = ctx.createGain();
+  bus.gain.setValueAtTime(0, ctx.currentTime);
+  bus.gain.linearRampToValueAtTime(1, ctx.currentTime + 3);
+  // Cutting the high tones makes the chords sound soft and far away.
+  const soften = ctx.createBiquadFilter();
+  soften.type = 'lowpass';
+  soften.frequency.value = 900;
+  soften.connect(bus);
+  bus.connect(master);
+  const stopWaves = oceanBed(0.5);
+
+  let bar = 0;
+  let nextBar = ctx.currentTime + 0.1;
+
+  function writeBar(start) {
+    const chords = CHORDS[musicMood];
+    for (const freq of chords[bar % chords.length]) pad(freq, start, soften);
+    for (let i = 0; i < STEPS; i++) {
+      if (Math.random() > (musicMood === 'dark' ? 0.16 : 0.26)) continue;
+      const freq = PENTATONIC[Math.floor(Math.random() * 9)];
+      bell(freq, start + (i * BAR) / STEPS, 2.2, 0.035 + Math.random() * 0.025, bus);
+    }
+    bar++;
+  }
+
+  // Check twice a second whether the next bar has to be written (one second before it starts).
+  const timer = setInterval(() => {
+    if (ctx.currentTime > nextBar - 1) {
+      writeBar(Math.max(nextBar, ctx.currentTime));
+      nextBar = Math.max(nextBar, ctx.currentTime) + BAR;
+    }
+  }, 500);
+
+  return () => {
+    clearInterval(timer);
+    stopWaves();
+    const now = ctx.currentTime;
+    bus.gain.cancelScheduledValues(now);
+    bus.gain.setValueAtTime(bus.gain.value, now);
+    bus.gain.linearRampToValueAtTime(0, now + 0.8);
+    setTimeout(() => bus.disconnect(), 1500);
+  };
+}
+
+/** One long, soft note of a chord: fades in, holds, and fades out into the next bar. */
+function pad(freq, when, out) {
+  const osc = ctx.createOscillator();
+  const env = ctx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.value = freq;
+  osc.detune.value = Math.random() * 8 - 4; // a tiny bit out of tune sounds warmer
+  env.gain.setValueAtTime(0, when);
+  env.gain.linearRampToValueAtTime(0.07, when + 2.5);
+  env.gain.setValueAtTime(0.07, when + BAR - 1);
+  env.gain.linearRampToValueAtTime(0, when + BAR + 2);
+  osc.connect(env).connect(out);
+  osc.start(when);
+  osc.stop(when + BAR + 2.1);
+}
+
+// Don't keep playing in a tab nobody is looking at.
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (!ctx || !on) return;
+    if (document.hidden) ctx.suspend();
+    else ctx.resume();
+  });
+}
+
 /**
- * Soft ocean waves under the replay: filtered noise whose volume slowly rises and
- * falls like waves. Returns a function that fades it out.
+ * Soft ocean waves under the replay and the music: filtered noise whose volume slowly rises
+ * and falls like waves. Returns a function that fades it out.
  */
-export function oceanBed() {
+export function oceanBed(volume = 1) {
   if (!audio()) return () => {};
   const t = ctx.currentTime;
 
@@ -193,7 +347,7 @@ export function oceanBed() {
   // Fade in, so it doesn't start abruptly
   const fade = ctx.createGain();
   fade.gain.setValueAtTime(0, t);
-  fade.gain.linearRampToValueAtTime(1, t + 1.2);
+  fade.gain.linearRampToValueAtTime(volume, t + 1.2);
 
   noise.connect(filter).connect(waves).connect(fade).connect(master);
   noise.start(t);

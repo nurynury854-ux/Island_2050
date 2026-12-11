@@ -61,10 +61,31 @@ export const CITIZENS = {
     cares: 'the economy & tech',
     mood: (s) => (s.gdp * 2 + s.renewable) / 3,
   },
+  anan: {
+    id: 'anan',
+    name: 'An-An',
+    role: 'Animal rescuer',
+    emoji: '🐢',
+    color: '#4f7f5c',
+    cares: 'wildlife & habitats',
+    mood: (s) => (s.ecosystem * 2 + s.airQuality) / 3,
+  },
+  fen: {
+    id: 'fen',
+    name: 'Auntie Fen',
+    role: 'Night market vendor',
+    emoji: '🍜',
+    color: '#b5475d',
+    cares: 'a safe, affordable city',
+    mood: (s) => (s.resilience + s.gdp) / 2,
+  },
 };
 
 // The everyday citizens (everyone except the advisor), in display order.
-export const CITIZEN_IDS = ['ahhai', 'mei', 'wei', 'lin', 'kai'];
+export const CITIZEN_IDS = ['ahhai', 'mei', 'wei', 'lin', 'kai', 'anan', 'fen'];
+
+// Names that are too long for the small faces in the side panel
+export const SHORT_NAMES = { lin: 'Lin', fen: 'Fen' };
 
 /** Turns a citizen's 0–100 satisfaction into 'happy' | 'neutral' | 'angry'. */
 export function citizenMood(citizenId, stats) {

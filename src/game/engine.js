@@ -206,7 +206,11 @@ export function resolveEvent(state, choiceIndex) {
   const reactions = [];
   for (const id of state.enactedThisTurn) {
     const p = POLICY_BY_ID[id];
-    const r = p.reactions?.[0];
+    // A policy can have reactions from several citizens. Which one speaks depends on the term, so it
+    // differs between games. Someone who already spoke this term lets the next person talk.
+    const options = p.reactions ?? [];
+    const order = options.map((_, i) => options[(state.turn + i) % options.length]);
+    const r = order.find((o) => !reactions.some((said) => said.citizen === o.citizen)) ?? order[0];
     if (r) reactions.push({ ...r, about: { icon: p.icon, title: p.name } });
   }
   const eventReaction = choice.reaction ?? event.citizen;

@@ -114,10 +114,11 @@ World climate summit · Giant factory offer · Sea level warning · Quiet year
 | wei | Wei, factory worker | Jobs / economy |
 | lin | Grandma Lin, rice farmer | Water, land |
 | kai | Kai, chip engineer | Economy, tech |
+| anan | An-An, animal rescuer | Wildlife, habitats |
+| fen | Auntie Fen, night market vendor | A safe, affordable city |
 | advisor | Chief Advisor (narrator) | — |
 
-Each needs 3 photos: `happy`, `neutral`, `angry` → **18 photos total** (5 citizens + advisor).
-Put them in `public/citizens/` named like `mei-happy.jpg`. Until then, illustrated placeholders are shown.
+They are shown as illustrated faces (emoji on a color). The plan to use photos of the creator was dropped (section 8).
 
 ### Story
 - **Chapter 1 – The Inauguration** (2026): the advisor introduces the island and the stakes.
@@ -175,7 +176,7 @@ Wireframes for all 8 pages (plus a site map and the turn loop) are in [`wirefram
 | Nov 20–26 | Slides (`/present` ✅, built Nov 8), rehearse the live demo | ⏳ |
 | **Nov 27** | **Submit slides by 23:59 + present** | |
 | Nov 28–Dec 4 | Supabase global leaderboard + "% of players chose X" stats | ✅ |
-| Dec 5–11 | Citizen photos, sound ✅, Traditional Chinese ✅, polish | ⏳ |
+| Dec 5–11 | Sound ✅, Traditional Chinese ✅, polish | ⏳ |
 | Dec 12–18 | Creator playtests the finished game → tune length/difficulty, bug fixes, **due Dec 18** | |
 
 The app targets **laptops and desktops** (1280×720 and up); see decision D13.
@@ -191,9 +192,9 @@ The app targets **laptops and desktops** (1280×720 and up); see decision D13.
 ## 8. Before the final (updated 2026-12-11, from classmates' feedback)
 
 1. [x] **Readability:** bigger text, lighter colors, citizen reactions on the left of the event pop-up and term report.
-2. [ ] **Simpler start:** a clear "Start playing" button and less text.
-3. [ ] **Sound while playing:** background music and effects, with an on/off button in the top bar.
-4. [ ] **One or two new citizens**, e.g. an animal rescuer.
+2. [x] **Simpler start:** a clear "Start playing" button and less text.
+3. [x] **Sound while playing:** background music and effects, with an on/off button in the top bar.
+4. [x] **Two new citizens:** An-An (animal rescuer) and Auntie Fen (night market vendor).
 5. [ ] **Update the `/present` slides** (checklist below) once the website is finished.
 
 On hold: a second "wow" feature (live classroom Hall or "What if?"). Dropped: photos of the creator as the citizens
@@ -202,7 +203,8 @@ On hold: a second "wow" feature (live classroom Hall or "What if?"). Dropped: ph
 ## 9. For the final presentation
 
 Things to put in the final slides when we update `/present`:
-- [ ] What we improved from classmates' feedback, with the before/after pictures in `docs/feedback/`.
+- [ ] What we improved from classmates' feedback: one overall before/after (before any feedback = commit `e3933be`, after = the
+      finished site), not a pair per change. Only a few pictures.
 - [ ] The global leaderboard and "what other leaders chose" (Hall of Islands), plus "You vs. the world" on the report card.
 - [ ] **The Supabase decision (D17):** the leaderboard shares an existing Supabase project, and why that was a smart
       call (free, quick, kept separate by its own table and security rules, easy to move). Show the security rules: anyone can

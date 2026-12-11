@@ -11,36 +11,27 @@ import { motion } from 'framer-motion';
 import { MAX_POLICIES_PER_TURN, VOTE_OUT_THRESHOLD } from '../../game/constants.js';
 import { useLang } from '../../i18n/LanguageContext.jsx';
 
+// Kept to four short steps: just enough to play the first term.
 const STEPS = [
   {
     target: 'hud',
     title: 'Money & trust',
-    text: 'Your budget and your approval. Taxes come in every term, and finished projects cost upkeep. Keep approval above {vote}%, because there’s an election every 4 years.',
-  },
-  {
-    target: 'map',
-    title: 'Your island',
-    text: 'The map changes as you play. Watch the smog over the city, the reservoir and rice paddies, the forests, and every project you build.',
+    text: 'Policies cost money. Keep your approval above {vote}%, or you’ll lose the next election.',
   },
   {
     target: 'sdgs',
-    title: 'The six SDGs',
-    text: 'This is how your island will be judged in 2050. Hover over a goal to see how it is measured. Aim for balance: pushing one goal often hurts another.',
-  },
-  {
-    target: 'citizens',
-    title: 'Your people',
-    text: 'Each citizen cares about something different. Their faces show how they feel about the island right now.',
+    title: 'Your score',
+    text: 'These six goals decide how your island is judged in 2050.',
   },
   {
     target: 'policy-card',
-    title: 'Policies',
-    text: 'Pick up to {max} policies per term. Each card shows the cost, upkeep, build time, and effects. “/term” effects repeat every term once a project is finished.',
+    title: 'Pick a policy',
+    text: 'Click a card to choose it. Green effects help, red ones hurt. You can pick up to {max} per term.',
   },
   {
     target: 'endbar',
     title: 'End the term',
-    text: 'When you’re ready, end the term. Something will happen in the world, and you’ll see a report of what changed. Good luck, Leader!',
+    text: 'Then something happens in the world, and you’ll see how people react. Good luck, Leader!',
   },
 ];
 
