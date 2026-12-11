@@ -188,9 +188,21 @@ The app targets **laptops and desktops** (1280×720 and up); see decision D13.
 
 ---
 
-## 8. For the final presentation
+## 8. Before the final (updated 2026-12-11, from classmates' feedback)
+
+1. [x] **Readability:** bigger text, lighter colors, citizen reactions on the left of the event pop-up and term report.
+2. [ ] **Simpler start:** a clear "Start playing" button and less text.
+3. [ ] **Sound while playing:** background music and effects, with an on/off button in the top bar.
+4. [ ] **One or two new citizens**, e.g. an animal rescuer.
+5. [ ] **Update the `/present` slides** (checklist below) once the website is finished.
+
+On hold: a second "wow" feature (live classroom Hall or "What if?"). Dropped: photos of the creator as the citizens
+(too much work; the illustrated faces stay) and an AI chatbot.
+
+## 9. For the final presentation
 
 Things to put in the final slides when we update `/present`:
+- [ ] What we improved from classmates' feedback, with the before/after pictures in `docs/feedback/`.
 - [ ] The global leaderboard and "what other leaders chose" (Hall of Islands), plus "You vs. the world" on the report card.
 - [ ] **The Supabase decision (D17):** the leaderboard shares an existing Supabase project, and why that was a smart
       call (free, quick, kept separate by its own table and security rules, easy to move). Show the security rules: anyone can
@@ -200,7 +212,7 @@ Things to put in the final slides when we update `/present`:
 - [ ] Show the 中文 / EN switch (and mention the translation check: every text is covered).
 - [ ] Before presenting: decide whether to remove the 24 "Bot test run" islands (`client_id` starts with `bot-`).
 
-## 9. Open questions / to decide later
+## 10. Open questions / to decide later
 - [x] Chinese language toggle in the final version? → Yes: Traditional Chinese, 中文/EN button in the nav (D18)
 - [x] Supabase vs Firebase for the global leaderboard → Supabase (D17)
 - [x] Sound effects / music? → A few sounds in the replay and at elections, made in code (D19)

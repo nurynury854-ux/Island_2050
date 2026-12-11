@@ -28,12 +28,12 @@
   /* Text */
   --ink-900: #1d2a33;
   --ink-700: #3a4a55;
-  --ink-500: #64747e;
+  --ink-500: #50616c;
   --ink-300: #a9b4ba;
 
   /* Meaning */
-  --good: #2f9d5b;
-  --bad: #d4553a;
+  --good: #1f7a43;
+  --bad: #c03d22;
 
   /* Type */
   --font-display: 'Fraunces', Georgia, serif;
@@ -131,7 +131,7 @@ button {
 
 .kicker {
   display: inline-block;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -219,7 +219,7 @@ button {
 
 .btn-sm {
   padding: 7px 14px;
-  font-size: 0.88rem;
+  font-size: 0.98rem;
 }
 
 /* ── Cards ──────────────────────────────────────────────────── */
@@ -239,7 +239,7 @@ button {
   gap: 6px;
   padding: 3px 10px 3px 4px;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: white;
   white-space: nowrap;
@@ -253,7 +253,7 @@ button {
   padding: 0 4px;
   border-radius: 999px;
   background: rgb(0 0 0 / 0.18);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
 }
 
 /* ── Effect arrows (▲ +5 Economy) ───────────────────────────── */
@@ -262,7 +262,8 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 10px;
-  font-size: 0.82rem;
+  font-size: 0.95rem;
+  font-weight: 500;
   margin: 0;
   padding: 0;
   list-style: none;

@@ -1,9 +1,8 @@
-// End-of-term report: what changed, who reacted, and (sometimes) the election result.
+// End-of-term report: how people reacted (left), what changed (right), and sometimes the election result.
 import { motion } from 'framer-motion';
 import Modal from '../Modal.jsx';
-import CitizenAvatar from '../CitizenAvatar.jsx';
+import CitizenReaction from './CitizenReaction.jsx';
 import { formatMoney } from '../Bits.jsx';
-import { CITIZENS } from '../../game/citizens.js';
 import { POLICY_BY_ID } from '../../game/policies.js';
 import { STAT_INFO, TOTAL_TURNS, yearOfTurn } from '../../game/constants.js';
 import { useEffect } from 'react';
@@ -33,8 +32,10 @@ export default function ReportModal({ game, onContinue }) {
   return (
     <Modal wide label={`${t('Term report')} ${r.term}`}>
       <div className="report">
-        <span className="kicker">{t('Term report')}</span>
-        <h2>{r.term}</h2>
+        <div className="report-head">
+          <h2>{r.term}</h2>
+          <span className="kicker">{t('Term report')}</span>
+        </div>
         <p className="report-event">
           {r.event.icon} {t(r.event.title)}
           {t(': you chose')} <b>{lang === 'en' ? r.event.choice.toLowerCase() : t(r.event.choice)}</b>
@@ -52,8 +53,22 @@ export default function ReportModal({ game, onContinue }) {
         )}
 
         <div className="report-grid">
-          <div>
-            <h4>{t('What changed')}</h4>
+          <section className="people">
+            <h3>{t('How people reacted')}</h3>
+            {r.reactions.map((reaction, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.15 + i * 0.25 }}
+              >
+                <CitizenReaction reaction={reaction} size={58} />
+              </motion.div>
+            ))}
+          </section>
+
+          <section>
+            <h3>{t('What changed')}</h3>
             <table className="report-table">
               <tbody>
                 {ROWS.map((key) => {
@@ -88,55 +103,34 @@ export default function ReportModal({ game, onContinue }) {
               </tbody>
             </table>
             <p className="muted small">
-              {t('Taxes {income} · Upkeep {upkeep} · Spending & events make up the rest', {
+              {t('Taxes {income} · Upkeep {upkeep}', {
                 income: formatMoney(r.income),
                 upkeep: formatMoney(r.upkeep),
               })}
             </p>
-          </div>
-
-          <div>
-            <h4>{t('What people are saying')}</h4>
-            <div className="report-quotes">
-              {r.reactions.map((q, i) => (
-                <motion.div
-                  key={i}
-                  className="quote"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.15 + i * 0.25 }}
-                >
-                  <CitizenAvatar id={q.citizen} mood={q.mood} size={48} />
-                  <div>
-                    <div className="quote-name">{t(CITIZENS[q.citizen].name)}</div>
-                    <p>{t('“{text}”', { text: t(q.text) })}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+          </section>
         </div>
 
-        {r.election && (
-          <motion.div
-            className={`election ${r.election.won ? 'won' : 'lost'}`}
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.6 }}
-          >
-            <span className="election-icon">🗳</span>
-            <div>
-              <b>{t('Election {year}', { year: r.election.year })}</b>
-              <div>
-                {r.election.won
-                  ? t('You were re-elected with {n}% approval.', { n: r.election.approval })
-                  : t('With only {n}% approval, the people have voted you out.', { n: r.election.approval })}
-              </div>
-            </div>
-          </motion.div>
-        )}
-
+        {/* Stays at the bottom of the pop-up, so the button is visible on small laptops too */}
         <div className="report-actions">
+          {r.election && (
+            <motion.div
+              className={`election ${r.election.won ? 'won' : 'lost'}`}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.6 }}
+            >
+              <span className="election-icon">🗳</span>
+              <div>
+                <b>{t('Election {year}', { year: r.election.year })}</b>
+                <div>
+                  {r.election.won
+                    ? t('You were re-elected with {n}% approval.', { n: r.election.approval })
+                    : t('With only {n}% approval, the people have voted you out.', { n: r.election.approval })}
+                </div>
+              </div>
+            </motion.div>
+          )}
           <button className="btn btn-primary btn-lg" onClick={onContinue} autoFocus>
             {buttonText}
           </button>

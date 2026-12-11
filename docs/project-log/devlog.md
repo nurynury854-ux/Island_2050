@@ -4,6 +4,25 @@ Newest entry at the top.
 
 ---
 
+## 2026-12-11 · Session 11: Readability, from classmates' feedback
+
+**Why:** classmates at the progress demo said the text was small (especially in the report), the site was a bit dark,
+and the game was confusing at first. This session covers readability; a simpler start, sound and new citizens come next.
+
+**Done**
+- **Term report:** "How people reacted" now has its own panel on the left, with bigger faces and speech bubbles that say
+  what each person is reacting to (a policy or the event). "What changed" is on the right, with bigger numbers.
+  The election result and the Continue button stay visible at the bottom.
+- **Event pop-up:** the citizen is on the left and your choices are on the right, instead of all in one column.
+- **Text:** small text is one step bigger on every page except the slides. Grey, green and red text is darker.
+- **Brighter:** lighter sea on the map, lighter Home page.
+- Before/after pictures for the slides: `docs/feedback/readability/` (`*-compare.png` has both side by side).
+
+**Tested:** 8 terms clicked through in headless Chrome at 1280×720 with no errors. Every report and event, including ones
+with 3 reactions or 3 choices, fits without scrolling (before, the report's button was off-screen at that size).
+
+---
+
 ## 2026-12-04 · Session 10b: Click anything on the 3D island
 
 **Done**

@@ -6,7 +6,7 @@
 .story {
   position: relative;
   height: 480vh;
-  background: var(--ocean-800);
+  background: #124a60; /* same blue as the bottom of the hero above it */
   color: white;
 }
 
@@ -54,7 +54,7 @@
   display: inline-block;
   padding: 4px 12px;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -127,7 +127,7 @@
   display: grid;
   gap: 8px;
   max-width: 400px;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
 }
 
 .story-stats li {
@@ -177,7 +177,7 @@
   gap: 12px;
   margin: 18px auto 0;
   width: min(100%, calc((100vh - var(--nav-height) - 120px) * 1.6));
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: rgb(255 255 255 / 0.55);
   font-variant-numeric: tabular-nums;
 }
@@ -221,7 +221,7 @@
   left: 50%;
   bottom: 22px;
   transform: translateX(-50%);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: rgb(255 255 255 / 0.6);
 }
@@ -255,7 +255,7 @@
     min-height: 7.5em;
   }
   .story-beat p {
-    font-size: 0.95rem;
+    font-size: 1.05rem;
   }
   .story-stats,
   .story-hint {

@@ -57,7 +57,7 @@
   grid-template-columns: 118px 1fr 38px;
   align-items: center;
   gap: 10px;
-  font-size: 0.86rem;
+  font-size: 0.95rem;
 }
 
 .i3d-stats b {
@@ -67,7 +67,7 @@
 
 .i3d-caption {
   margin: 12px 0 0;
-  font-size: 0.88rem;
+  font-size: 0.98rem;
   color: var(--ink-700);
 }
 
@@ -89,7 +89,7 @@
   backdrop-filter: blur(10px);
   box-shadow: var(--shadow-sm);
   font: inherit;
-  font-size: 0.86rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--ink-900);
   cursor: pointer;
@@ -111,7 +111,7 @@
   background: var(--ocean-900);
   color: white;
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 1rem;
   pointer-events: none;
   white-space: nowrap;
 }
@@ -144,7 +144,7 @@
   align-items: center;
   gap: 10px;
   width: min(560px, 80vw);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--ink-700);
   font-variant-numeric: tabular-nums;
@@ -163,13 +163,13 @@
   border: 0;
   background: var(--ocean-700);
   color: white;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   cursor: pointer;
 }
 
 .i3d-hint {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   color: var(--ink-500);
 }
 
@@ -182,7 +182,7 @@
   max-height: calc(100% - 210px);
   overflow-y: auto;
   padding: 18px 20px;
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
 
 .i3d-card p {
@@ -240,7 +240,7 @@
 
 .i3d-status span {
   font-weight: 500;
-  font-size: 0.84rem;
+  font-size: 0.95rem;
   color: var(--ink-500);
 }
 
@@ -266,7 +266,7 @@
 }
 
 .i3d-card .i3d-card-real {
-  font-size: 0.86rem;
+  font-size: 0.95rem;
 }
 
 .i3d-card-link {
@@ -274,7 +274,7 @@
 }
 
 .i3d-card-sub {
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   margin: 14px 0 6px;
 }
 
@@ -297,7 +297,7 @@
   flex-shrink: 0;
   padding: 1px 8px;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   font-weight: 700;
   background: var(--sand-200);
   color: var(--ink-500);

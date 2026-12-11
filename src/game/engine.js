@@ -202,12 +202,19 @@ export function resolveEvent(state, choiceIndex) {
   const { state: simulated, completed, income, upkeep } = simulateEndOfTerm(afterEvent);
 
   // Who comments this term: policy reactions first, then the event.
+  // "about" says what the citizen is reacting to, so the report can show it.
   const reactions = [];
   for (const id of state.enactedThisTurn) {
-    const r = POLICY_BY_ID[id].reactions?.[0];
-    if (r) reactions.push(r);
+    const p = POLICY_BY_ID[id];
+    const r = p.reactions?.[0];
+    if (r) reactions.push({ ...r, about: { icon: p.icon, title: p.name } });
   }
-  reactions.push(choice.reaction ?? event.citizen);
+  const eventReaction = choice.reaction ?? event.citizen;
+  if (eventReaction) {
+    // A reaction to your answer, or (if that answer has none) to the event itself
+    const title = choice.reaction ? choice.label : event.title;
+    reactions.push({ ...eventReaction, about: { icon: event.icon, title } });
+  }
 
   let election = null;
   if (isElectionTurn(state.turn)) {

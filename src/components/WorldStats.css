@@ -46,7 +46,7 @@
 
 .ws-headline span:last-child {
   color: var(--ink-700);
-  font-size: 0.95rem;
+  font-size: 1.05rem;
 }
 
 /* ── Endings: one stacked bar ── */
@@ -72,7 +72,7 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
 
 .ws-legend b {
@@ -122,7 +122,7 @@
   grid-template-columns: minmax(0, 1.3fr) 1fr 44px;
   align-items: center;
   gap: 12px;
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
 
 .ws-bar-label {
@@ -211,7 +211,7 @@
 
 .yvw-tile span:last-child {
   color: var(--ink-700);
-  font-size: 0.95rem;
+  font-size: 1.05rem;
 }
 
 .yvw-list {
@@ -227,14 +227,14 @@
   grid-template-columns: 180px minmax(0, 1.4fr) 1fr 150px;
   align-items: center;
   gap: 14px;
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
 
 .yvw-list .yvw-same {
   white-space: nowrap;
   text-align: right;
   color: var(--ink-500);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
 }
 
 .yvw-first {
@@ -245,12 +245,12 @@
 
 .yvw-list .yvw-same b {
   color: var(--ink-900);
-  font-size: 0.95rem;
+  font-size: 1.05rem;
 }
 
 .yvw-note {
   margin: 18px 0 0;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
 }
 
 @media (max-width: 900px) {

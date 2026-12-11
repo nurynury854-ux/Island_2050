@@ -5,7 +5,7 @@
 }
 
 .small {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
 }
 
 .wip-banner {
@@ -13,7 +13,7 @@
   border: 1px dashed #e0b85c;
   border-radius: var(--radius);
   padding: 14px 18px;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
 }
 
 .content-cta {
@@ -91,13 +91,13 @@
 
 .learn-box h3 {
   font-family: var(--font-body);
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 700;
   margin-bottom: 6px;
 }
 
 .learn-box p {
-  font-size: 0.92rem;
+  font-size: 1rem;
   margin-bottom: 6px;
 }
 
@@ -144,7 +144,7 @@
 }
 
 .sdg-detail-badge span {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.15em;
 }
@@ -173,7 +173,7 @@
 
 .sdg-detail-meta h3 {
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--ink-500);
@@ -181,7 +181,7 @@
 }
 
 .sdg-detail-meta p {
-  font-size: 0.92rem;
+  font-size: 1rem;
   margin: 0;
 }
 
@@ -237,7 +237,7 @@
 
 .hall-table th {
   text-align: left;
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--ink-500);
@@ -259,7 +259,7 @@
 .ending-pill {
   display: inline-block;
   color: white;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 700;
   padding: 3px 12px;
   border-radius: 999px;
@@ -291,7 +291,7 @@
 
 .hall-filters button {
   padding: 4px 12px;
-  font-size: 0.88rem;
+  font-size: 0.98rem;
 }
 
 .hall-table tbody tr {
@@ -314,7 +314,7 @@
   border-radius: 999px;
   background: var(--sun-400);
   color: var(--ink-900);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;

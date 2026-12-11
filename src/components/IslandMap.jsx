@@ -89,9 +89,9 @@ export default function IslandMap({ stats = START_STATS, features = {}, classNam
     >
       <defs>
         <radialGradient id="ocean" cx="50%" cy="45%" r="75%">
-          <stop offset="0%" stopColor="#2b8fa3" />
-          <stop offset="60%" stopColor="#176477" />
-          <stop offset="100%" stopColor="#0d3a4e" />
+          <stop offset="0%" stopColor="#3fa9bb" />
+          <stop offset="60%" stopColor="#237f93" />
+          <stop offset="100%" stopColor="#17586d" />
         </radialGradient>
         <filter id="blur-lg" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="14" />

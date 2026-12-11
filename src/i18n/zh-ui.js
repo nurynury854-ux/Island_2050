@@ -224,8 +224,10 @@ export default {
   ' ': '', // the space between two sentences: Chinese doesn't use one
   'is finished and now active!': '完工了，現在開始運作！',
   'What changed': '有什麼改變',
-  'Taxes {income} · Upkeep {upkeep} · Spending & events make up the rest': '稅收 {income} · 維護費 {upkeep} · 其餘是政策花費與事件',
-  'What people are saying': '大家怎麼說',
+  'Taxes {income} · Upkeep {upkeep}': '稅收 {income} · 維護費 {upkeep}',
+  'How people reacted': '大家的反應',
+  'How people feel': '大家的心情',
+  'Your response': '你的回應',
   'Election {year}': '{year} 年選舉',
   'You were re-elected with {n}% approval.': '你以 {n}% 的支持度連任成功。',
   'With only {n}% approval, the people have voted you out.': '支持度只有 {n}%，人民把你選下台了。',
