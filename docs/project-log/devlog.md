@@ -4,6 +4,25 @@ Newest entry at the top.
 
 ---
 
+## 2026-12-11 · Session 12: Tidying up before the slides
+
+- **SDGs page** rebuilt: six clickable tiles and one panel that opens and closes, instead of six long cards (about 480 words
+  on screen → 120, 3.3 screens → 1.4). The panel shows what the score is made of, the policies that help, and a new list of
+  policies that hurt, worked out from the game's real numbers.
+- Removed the "work in progress" notes about sources from the Learn and About pages.
+- About page: added Three.js (the 3D island) to the list of tools.
+- Fixed: page titles on Learn, SDGs, Hall and About sat 24px to the left of the cards below them.
+
+- **Learn page:** each policy is now one line that opens when you click it (about 10 screens → 2.6). Links from the SDGs page and
+  the 3D island open the right policy directly.
+- **Fact check:** every real-world fact now has a source in `sources.md`. Nine texts changed. The biggest one: the nuclear
+  text was out of date after the November 2026 referendum.
+- About page: removed the line about me playing the citizens, because the photos were dropped.
+
+**Still open:** the bot games in the Hall of Islands. Plan: keep one per difficulty plus the real games.
+
+---
+
 ## 2026-12-11 · Session 11b: Simpler start, sound while playing, two new citizens
 
 **Simpler start** (feedback: "wasn't sure what to do first", "a lot of buttons and text boxes")

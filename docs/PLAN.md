@@ -212,7 +212,8 @@ Things to put in the final slides when we update `/present`:
 - [ ] Update the progress slide: the Hall of Islands is no longer "partial".
 - [ ] Show the 3D island (full screen, play your island's years) — a good "wow" moment, maybe the opening or closing.
 - [ ] Show the 中文 / EN switch (and mention the translation check: every text is covered).
-- [ ] Before presenting: decide whether to remove the 24 "Bot test run" islands (`client_id` starts with `bot-`).
+- [ ] Before presenting: remove most of the 24 "Bot test run" islands (`client_id` starts with `bot-`). Decided: keep one per
+      difficulty (ids 8, 18 and 26) plus the real games.
 
 ## 10. Open questions / to decide later
 - [x] Chinese language toggle in the final version? → Yes: Traditional Chinese, 中文/EN button in the nav (D18)

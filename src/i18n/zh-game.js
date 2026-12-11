@@ -47,29 +47,29 @@ export default {
   // ── SDGs ──
   "Affordable & Clean Energy": "可負擔的潔淨能源",
   "Share of energy from renewables (80% or more = full score).": "再生能源占能源的比例（80% 以上即滿分）。",
-  "Most of an island’s emissions come from burning coal and gas for electricity. Clean energy is the foundation of almost every other goal.":
-    "一座島大部分的碳排放，來自燒煤和天然氣發電。潔淨能源幾乎是所有其他目標的基礎。",
+  "Most of an island’s emissions come from burning coal and gas for electricity.":
+    "一座島大部分的碳排放，來自燒煤和天然氣發電。",
   Climate: "氣候",
   "Climate Action": "氣候行動",
   "Low emissions (70%) plus readiness for climate disasters (30%).": "低碳排放（70%）加上氣候災害的防備程度（30%）。",
-  "Climate action means two things: cutting emissions so things don’t get worse, and adapting to the changes that are already coming.":
-    "氣候行動包含兩件事：減少碳排放，讓情況不再惡化；以及調適，面對已經到來的改變。",
+  "Cut emissions so things don’t get worse, and prepare for the changes already coming.":
+    "減少碳排放，讓情況不再惡化，並為已經到來的改變做好準備。",
   "Sustainable Cities & Communities": "永續城市與社區",
   "Disaster resilience (50%) plus air quality (50%).": "防災韌性（50%）加上空氣品質（50%）。",
-  "Most people live in cities. A sustainable city is one that is safe from storms and floods, and has air you can breathe.":
-    "大多數人住在城市裡。永續的城市，是不怕風暴和淹水、空氣也可以安心呼吸的城市。",
+  "A good city is safe from storms and floods, and has air you can breathe.":
+    "好的城市不怕風暴和淹水，空氣也可以安心呼吸。",
   "Clean Water & Sanitation": "潔淨水與衛生",
   "Water reserves.": "水資源存量。",
-  "Islands can’t import rivers. Farms, homes and factories all compete for the same rain, and droughts are getting worse.":
-    "島嶼沒辦法進口河流。農田、家庭和工廠都在搶同一場雨，而乾旱越來越嚴重。",
+  "Islands can’t import rivers. Farms, homes and factories all share the same rain.":
+    "島嶼沒辦法進口河流。農田、家庭和工廠都靠同一場雨。",
   "Decent Work & Economic Growth": "尊嚴就業與經濟成長",
   "The economy index.": "經濟指數。",
-  "Sustainability isn’t only about nature. People need jobs and income, and a broke government can’t pay for green projects.":
-    "永續不只是關於自然。人們需要工作和收入，而沒錢的政府也付不起綠色建設。",
+  "People need jobs, and a broke government can’t pay for green projects.":
+    "人們需要工作，而沒錢的政府也付不起綠色建設。",
   "Life Below Water & On Land": "海洋與陸域生態",
   "Ecosystem health: fish stocks, wetlands, forests.": "生態系健康：魚群、濕地、森林。",
-  "An island’s fishermen, farmers and tourists all depend on healthy oceans and land, and so does its protection from storms.":
-    "島上的漁民、農民和觀光業都依賴健康的海洋與土地，島嶼抵擋風暴的能力也是。",
+  "Fishermen, farmers and tourists all depend on healthy seas and land.":
+    "漁民、農民和遊客都依賴健康的海洋與土地。",
 
   // ── Island scenes (Home) ──
   "2026 · Today": "2026 · 今天",
@@ -138,8 +138,8 @@ export default {
   "Phase Out Coal": "淘汰燃煤",
   "Needs at least 30% renewables (or nuclear power), or the lights go out.": "需要至少 30% 的再生能源（或核電），否則會停電。",
   "Closing coal power plants, the single biggest source of carbon emissions and air pollution in many countries.": "關閉燃煤電廠。在許多國家，燃煤是碳排放和空氣污染最大的單一來源。",
-  "Taichung Power Plant is one of the largest coal-fired power plants in the world, and air pollution in central Taiwan has long been a public concern. Phasing out coal is part of Taiwan’s 2050 net-zero pathway.":
-    "台中火力發電廠是全世界最大的燃煤電廠之一，中台灣的空氣污染長期以來都是民眾關心的議題。淘汰燃煤是台灣 2050 淨零路徑的一部分。",
+  "Taichung Power Plant is one of the largest coal-fired power plants in the world, and air pollution in central Taiwan has long been a public concern. Taiwan’s 2050 net-zero plan moves away from coal and, in the long run, keeps coal plants only as a backup.":
+    "台中火力發電廠是全世界最大的燃煤電廠之一，中台灣的空氣污染長期以來都是民眾關心的議題。台灣的 2050 淨零計畫會逐步減少燃煤，長期只把燃煤電廠留作備用。",
   "Coal plants employ many workers, and closing them before enough clean power exists risks blackouts. A “just transition” means retraining those workers.":
     "燃煤電廠雇用了很多工人，而在潔淨電力還不夠之前就關閉，會有停電的風險。「公正轉型」指的是讓這些工人重新接受訓練。",
   "Thirty years I worked at that plant. What am I supposed to do now?": "我在那間電廠做了三十年。現在我要怎麼辦？",
@@ -148,8 +148,8 @@ export default {
   "Carbon Tax": "碳稅",
   "A fee on each ton of greenhouse gas a company emits, so polluting costs money and clean options become cheaper by comparison.":
     "對企業排放的每一噸溫室氣體收費，讓污染要付出代價，乾淨的選擇相對變得更便宜。",
-  "Taiwan introduced a carbon fee for its largest emitters, starting with 2025 emissions. Many countries, including Sweden, Canada and the EU members, put a price on carbon.":
-    "台灣從 2025 年的排放量開始，對最大的排放源徵收碳費。包括瑞典、加拿大和歐盟國家在內，許多國家都為碳定價。",
+  "Taiwan introduced a carbon fee for its largest emitters, starting with 2025 emissions. In 2026, the World Bank counted 87 carbon pricing policies around the world, including the EU’s emissions market.":
+    "台灣從 2025 年的排放量開始，對最大的排放源徵收碳費。世界銀行統計，2026 年全世界有 87 項碳定價政策，包括歐盟的碳排放交易市場。",
   "Raises costs for businesses and consumers and is usually unpopular, though the money can fund green projects.": "會提高企業和消費者的成本，通常也不受歡迎，但收來的錢可以用在綠色建設上。",
   "The factory says the tax means no raises this year. Thanks a lot.": "工廠說因為這個稅，今年不加薪了。真是謝謝喔。",
   "Polluters paying for pollution. That’s only fair.": "污染的人為污染付錢。這很公平。",
@@ -186,8 +186,8 @@ export default {
 
   "Sea Wall": "海堤",
   "Hard engineering that blocks waves and flooding from reaching the coast.": "用硬體工程擋住海浪和淹水，不讓它們衝上海岸。",
-  "Much of Taiwan’s coastline is already lined with concrete sea walls and tetrapods. They protect towns but can destroy beaches and habitats, so planners increasingly combine them with wetlands.":
-    "台灣有很長的海岸線已經布滿混凝土海堤和消波塊。它們保護了城鎮，卻可能摧毀沙灘和棲地，所以規劃者越來越常把它們和濕地結合。",
+  "More than half of Taiwan’s coastline is already hardened with structures like concrete sea walls and tetrapods. They protect towns but can destroy beaches and habitats, so researchers suggest combining them with natural barriers like dunes and wetlands.":
+    "台灣有一半以上的海岸線已經被混凝土海堤、消波塊等人工設施覆蓋。它們保護了城鎮，卻可能摧毀沙灘和棲地，所以研究者建議把它們和沙丘、濕地等天然屏障結合。",
   "Strong, fast protection for people, but bad for coastal ecosystems.": "能快速、有力地保護人們，但對海岸生態不好。",
   "Safer, sure. But I can’t see the sea from my house anymore.": "是比較安全啦。但我在家裡再也看不到海了。",
 
@@ -202,23 +202,23 @@ export default {
   "Offshore Wind Phase 2": "離岸風電第二期",
   "Finish the first offshore wind farm first.": "要先完成第一座離岸風場。",
   "Expanding offshore wind in a later “round”, usually bigger and farther from the coast in deeper water.": "在之後的「階段」擴大離岸風電，通常規模更大，離岸更遠，水也更深。",
-  "Taiwan plans its offshore wind in several rounds. Later rounds move farther offshore, where the wind is stronger but construction is harder and more expensive.":
-    "台灣的離岸風電分成好幾個階段規劃。後面的階段往更外海移動，那裡的風更強，但施工更困難也更昂貴。",
+  "Taiwan builds its offshore wind in several rounds. The shallow water near the coast is filling up, so newer projects are looking at deeper water and floating turbines, which are harder and more expensive to build.":
+    "台灣的離岸風電分成好幾個階段開發。近岸的淺水區已經快要用完，所以新的計畫開始考慮更深的海域和浮動式風機，但施工更困難也更昂貴。",
   "Each round is bigger and costs more, and conflicts with fishing grounds, shipping lanes and marine life grow.": "每個階段規模都更大、花費更多，和漁場、航道及海洋生物的衝突也越來越多。",
   "Another wind farm? My fishing grounds get smaller every year.": "又一座風場？我的漁場一年比一年小。",
 
   "Electric Scooter & EV Subsidy": "電動機車與電動車補助",
   "Subsidies that make electric scooters and cars cheaper than petrol ones, plus charging and battery-swap stations.": "用補助讓電動機車和電動車比燃油車便宜，再加上充電站和換電站。",
-  "Taiwan has one of the highest rates of scooter ownership in the world. Electric scooters with battery-swapping stations have become a common sight in its cities.":
-    "台灣是全世界機車持有率最高的地方之一。搭配換電站的電動機車，已經是城市裡常見的風景。",
+  "Taiwan has about 63 scooters for every 100 people, one of the highest rates in the world. Electric scooters with battery-swapping stations have become a common sight in its cities.":
+    "台灣平均每 100 人就有大約 63 輛機車，是全世界持有率最高的地方之一。搭配換電站的電動機車，已經是城市裡常見的風景。",
   "Electric vehicles are only as clean as the electricity that charges them. On a coal-heavy grid, the climate benefit is much smaller.": "電動車的乾淨程度，取決於充電用的電。如果電網大量依賴燃煤，對氣候的好處就小得多。",
   "Traded my old two-stroke scooter for an electric one. My lungs say thanks.": "我把老舊的二行程機車換成電動的了。我的肺說謝謝。",
 
   "Nuclear Restart Referendum": "核電重啟公投",
   "Restarting a retired nuclear power plant after a public vote. Nuclear power produces almost no carbon emissions, but it is not renewable.":
     "經過公投後重新啟用已除役的核電廠。核電幾乎不排碳，但它不是再生能源。",
-  "Taiwan decided to phase out nuclear power, and its last reactor was shut down in 2025. Whether to restart has been put to public referendums, and voters remain divided.":
-    "台灣決定逐步廢除核電，最後一座反應爐在 2025 年停機。是否重啟已經交付公投，選民的意見依然分歧。",
+  "Taiwan’s last reactor was shut down in May 2025. In a referendum in November 2026, about 62% of voters chose to end the “nuclear-free homeland” policy. That doesn’t switch a reactor back on by itself: a restart still needs safety work and government decisions.":
+    "台灣最後一座反應爐在 2025 年 5 月停機。在 2026 年 11 月的公投中，約 62% 的選民選擇終止「非核家園」政策。但這不代表反應爐會自動重啟：重啟還需要安全工程和政府的決定。",
   "Supporters point to steady, low-carbon power that doesn’t depend on the weather. Opponents point to earthquake risk, the lack of a permanent site for nuclear waste, and the cost of safety upgrades. Both sides want a low-carbon future. They disagree on how to get there.":
     "支持者強調核電是穩定、低碳，而且不看天氣的電力。反對者則指出地震風險、核廢料沒有永久處置場，以及安全升級的成本。雙方都想要低碳的未來，只是對怎麼走到那裡意見不同。",
   "Steady, low-carbon power day and night. The fabs need exactly that.": "日夜都穩定的低碳電力。晶圓廠需要的就是這個。",
@@ -226,16 +226,16 @@ export default {
 
   Reforestation: "植樹造林",
   "Planting native trees on deforested land so forests can recover.": "在被砍伐的土地上種植原生樹種，讓森林恢復。",
-  "Forests cover roughly 60% of Taiwan, one of the highest shares in Asia. Mountain forests soak up rainwater, feed rivers and reservoirs, and help prevent landslides during typhoons.":
-    "森林覆蓋了台灣約 60% 的土地，是亞洲比例最高的地方之一。山上的森林吸收雨水、補充河川和水庫，也能在颱風時減少山崩。",
+  "Forests cover roughly 60% of Taiwan, almost twice the world average of 32%. Mountain forests soak up rainwater, feed rivers and reservoirs, and help prevent landslides during typhoons.":
+    "森林覆蓋了台灣約 60% 的土地，幾乎是世界平均 32% 的兩倍。山上的森林吸收雨水、補充河川和水庫，也能在颱風時減少山崩。",
   "Trees take decades to grow, and planting the wrong species in the wrong place can actually harm biodiversity.": "樹要長好幾十年，而且在錯的地方種錯的樹種，反而會傷害生物多樣性。",
   "My grandson planted trees on the hill behind the farm. The stream runs clear again.": "我孫子在農場後面的山坡種了樹。溪水又變清澈了。",
 
   "Green Building Code": "綠建築規範",
   "Require new buildings to be insulated, shaded and energy-efficient.": "要求新建築要隔熱、遮陽，並且節能。",
   "Building rules that cut the energy buildings need for cooling, lighting and water.": "減少建築在冷氣、照明和用水上所需能源的建築規範。",
-  "Taiwan has a green building certification system (EEWH) for energy- and water-saving buildings. In a hot climate, air conditioning makes up a large share of a city’s electricity use.":
-    "台灣有節能、節水建築的綠建築標章制度（EEWH）。在炎熱的氣候裡，冷氣占了城市用電很大的比例。",
+  "Taiwan has a green building certification system (EEWH) for energy- and water-saving buildings. On peak summer days, air conditioning uses more than 40% of Taiwan’s electricity.":
+    "台灣有節能、節水建築的綠建築標章制度（EEWH）。在夏季用電高峰時，冷氣占了台灣超過 40% 的用電量。",
   "Makes new buildings more expensive, which can push up already high housing prices.": "會讓新建築更貴，可能進一步推高已經很高的房價。",
   "New rules for insulation and green roofs. More work for builders, at least.": "隔熱和綠屋頂的新規定。至少營造業有更多工作了。",
 
@@ -366,8 +366,8 @@ export default {
 
   // ── Event: earthquake ──
   "A strong earthquake hits the east coast": "強烈地震襲擊東海岸",
-  "Buildings sway, roads crack, and landslides cut off mountain villages. {detail}(Taiwan sits on the Pacific “Ring of Fire”. A magnitude 7.4 quake struck Hualien in 2024.)":
-    "建築物劇烈搖晃，道路龜裂，山崩切斷了山區村落的對外交通。{detail}（台灣位在太平洋「火環帶」上。2024 年花蓮發生了規模 7.4 的地震。）",
+  "Buildings sway, roads crack, and landslides cut off mountain villages. {detail}(Taiwan sits on the Pacific “Ring of Fire”. A magnitude 7.2 quake struck Hualien in 2024.)":
+    "建築物劇烈搖晃，道路龜裂，山崩切斷了山區村落的對外交通。{detail}（台灣位在太平洋「火環帶」上。2024 年花蓮發生了規模 7.2 的地震。）",
   "The nuclear plant shut down automatically, as designed, and inspectors are on their way.": "核電廠依照設計自動停機，檢查人員正在趕過去。",
   "Rebuild stronger": "重建得更堅固",
   "Stricter building codes and retrofits. Costly, but safer next time.": "更嚴格的建築規範和耐震補強。很花錢，但下次會更安全。",
@@ -521,4 +521,6 @@ export default {
     "夜市攤販",
   "a safe, affordable city":
     "安全又住得起的城市",
+  "Renewable energy": "再生能源",
+  "Low emissions": "低碳排放",
 };

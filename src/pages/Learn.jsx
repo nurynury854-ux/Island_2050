@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { POLICIES } from '../game/policies.js';
 import { SdgChip, EffectList, formatMoney } from '../components/Bits.jsx';
@@ -11,8 +11,19 @@ const CATEGORIES = ['All', ...new Set(POLICIES.map((p) => p.category))];
 
 export default function Learn() {
   const { t } = useLang();
+  const { hash } = useLocation();
   const [category, setCategory] = useState('All');
+  // Ids of the policies that are open. A link like /learn#solar starts with that one open.
+  const [openIds, setOpenIds] = useState(() => (hash ? [hash.slice(1)] : []));
   const shown = POLICIES.filter((p) => category === 'All' || p.category === category);
+
+  // The same, when the #id in the address changes while this page is already showing.
+  useEffect(() => {
+    const id = hash.slice(1);
+    if (id) setOpenIds((ids) => (ids.includes(id) ? ids : [...ids, id]));
+  }, [hash]);
+
+  const toggle = (id) => setOpenIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
 
   return (
     <div className="content-page">
@@ -34,32 +45,55 @@ export default function Learn() {
       </header>
 
       <div className="container learn-list">
-        <AnimatePresence mode="popLayout">
-          {shown.map((p) => {
-            const oneTime = { ...p.instant };
-            for (const [k, v] of Object.entries(p.onComplete)) oneTime[k] = (oneTime[k] ?? 0) + v;
-            return (
-              <motion.article
-                key={p.id}
-                layout
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                className="card learn-card"
-                id={p.id}
-              >
-                <div className="learn-head">
-                  <span className="learn-icon">{p.icon}</span>
-                  <div>
-                    <span className="kicker">{t(p.category)}</span>
-                    <h2>{t(p.name)}</h2>
-                  </div>
-                  <div className="learn-sdgs">
-                    {p.sdgs.map((id) => (
-                      <SdgChip key={id} id={id} long />
-                    ))}
-                  </div>
-                </div>
+        {shown.map((p) => (
+          <PolicyEntry key={p.id} policy={p} open={openIds.includes(p.id)} onToggle={() => toggle(p.id)} />
+        ))}
+
+        <div className="content-cta">
+          <Link to="/play/setup" className="btn btn-primary btn-lg">
+            {t('Try them in the game →')}
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** One policy: a single line that opens and closes when you click it. */
+function PolicyEntry({ policy: p, open, onToggle }) {
+  const { t } = useLang();
+  // What the player gets once: the effects of enacting it + the effects of finishing it.
+  const oneTime = { ...p.instant };
+  for (const [k, v] of Object.entries(p.onComplete)) oneTime[k] = (oneTime[k] ?? 0) + v;
+
+  return (
+    <article className={`learn-card ${open ? 'is-open' : ''}`} id={p.id}>
+      <h2>
+        <button className="learn-head" onClick={onToggle} aria-expanded={open} aria-controls={`${p.id}-details`}>
+          <span className="learn-icon">{p.icon}</span>
+          <span className="learn-name">{t(p.name)}</span>
+          <span className="learn-sdgs">
+            {p.sdgs.map((id) => (
+              <SdgChip key={id} id={id} />
+            ))}
+          </span>
+          <span className="learn-arrow" aria-hidden="true">
+            ▾
+          </span>
+        </button>
+      </h2>
+      <div id={`${p.id}-details`}>
+        {/* initial={false}: a policy that is open from the start doesn't play the opening animation */}
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.div
+              className="learn-details"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.22 }}
+            >
+              <div className="learn-inner">
                 <p className="learn-summary">{t(p.learn.summary)}</p>
                 <div className="learn-cols">
                   <div className="learn-box learn-real">
@@ -88,21 +122,11 @@ export default function Learn() {
                     )}
                   </div>
                 </div>
-              </motion.article>
-            );
-          })}
+              </div>
+            </motion.div>
+          )}
         </AnimatePresence>
-
-        <div className="wip-banner">
-          🚧 <b>{t('Work in progress:')}</b> {t('links to an official source for every fact are coming in the final version.')}
-        </div>
-
-        <div className="content-cta">
-          <Link to="/play/setup" className="btn btn-primary btn-lg">
-            {t('Try them in the game →')}
-          </Link>
-        </div>
       </div>
-    </div>
+    </article>
   );
 }

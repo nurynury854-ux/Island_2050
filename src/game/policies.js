@@ -95,7 +95,7 @@ export const POLICIES = [
     learn: {
       summary: 'Closing coal power plants, the single biggest source of carbon emissions and air pollution in many countries.',
       realWorld:
-        'Taichung Power Plant is one of the largest coal-fired power plants in the world, and air pollution in central Taiwan has long been a public concern. Phasing out coal is part of Taiwan’s 2050 net-zero pathway.',
+        'Taichung Power Plant is one of the largest coal-fired power plants in the world, and air pollution in central Taiwan has long been a public concern. Taiwan’s 2050 net-zero plan moves away from coal and, in the long run, keeps coal plants only as a backup.',
       tradeoff: 'Coal plants employ many workers, and closing them before enough clean power exists risks blackouts. A “just transition” means retraining those workers.',
     },
   },
@@ -120,7 +120,7 @@ export const POLICIES = [
     learn: {
       summary: 'A fee on each ton of greenhouse gas a company emits, so polluting costs money and clean options become cheaper by comparison.',
       realWorld:
-        'Taiwan introduced a carbon fee for its largest emitters, starting with 2025 emissions. Many countries, including Sweden, Canada and the EU members, put a price on carbon.',
+        'Taiwan introduced a carbon fee for its largest emitters, starting with 2025 emissions. In 2026, the World Bank counted 87 carbon pricing policies around the world, including the EU’s emissions market.',
       tradeoff: 'Raises costs for businesses and consumers and is usually unpopular, though the money can fund green projects.',
     },
   },
@@ -237,7 +237,7 @@ export const POLICIES = [
     learn: {
       summary: 'Hard engineering that blocks waves and flooding from reaching the coast.',
       realWorld:
-        'Much of Taiwan’s coastline is already lined with concrete sea walls and tetrapods. They protect towns but can destroy beaches and habitats, so planners increasingly combine them with wetlands.',
+        'More than half of Taiwan’s coastline is already hardened with structures like concrete sea walls and tetrapods. They protect towns but can destroy beaches and habitats, so researchers suggest combining them with natural barriers like dunes and wetlands.',
       tradeoff: 'Strong, fast protection for people, but bad for coastal ecosystems.',
     },
   },
@@ -290,7 +290,7 @@ export const POLICIES = [
     learn: {
       summary: 'Expanding offshore wind in a later “round”, usually bigger and farther from the coast in deeper water.',
       realWorld:
-        'Taiwan plans its offshore wind in several rounds. Later rounds move farther offshore, where the wind is stronger but construction is harder and more expensive.',
+        'Taiwan builds its offshore wind in several rounds. The shallow water near the coast is filling up, so newer projects are looking at deeper water and floating turbines, which are harder and more expensive to build.',
       tradeoff: 'Each round is bigger and costs more, and conflicts with fishing grounds, shipping lanes and marine life grow.',
     },
   },
@@ -314,7 +314,7 @@ export const POLICIES = [
     learn: {
       summary: 'Subsidies that make electric scooters and cars cheaper than petrol ones, plus charging and battery-swap stations.',
       realWorld:
-        'Taiwan has one of the highest rates of scooter ownership in the world. Electric scooters with battery-swapping stations have become a common sight in its cities.',
+        'Taiwan has about 63 scooters for every 100 people, one of the highest rates in the world. Electric scooters with battery-swapping stations have become a common sight in its cities.',
       tradeoff: 'Electric vehicles are only as clean as the electricity that charges them. On a coal-heavy grid, the climate benefit is much smaller.',
     },
   },
@@ -338,7 +338,7 @@ export const POLICIES = [
     learn: {
       summary: 'Restarting a retired nuclear power plant after a public vote. Nuclear power produces almost no carbon emissions, but it is not renewable.',
       realWorld:
-        'Taiwan decided to phase out nuclear power, and its last reactor was shut down in 2025. Whether to restart has been put to public referendums, and voters remain divided.',
+        'Taiwan’s last reactor was shut down in May 2025. In a referendum in November 2026, about 62% of voters chose to end the “nuclear-free homeland” policy. That doesn’t switch a reactor back on by itself: a restart still needs safety work and government decisions.',
       tradeoff:
         'Supporters point to steady, low-carbon power that doesn’t depend on the weather. Opponents point to earthquake risk, the lack of a permanent site for nuclear waste, and the cost of safety upgrades. Both sides want a low-carbon future. They disagree on how to get there.',
     },
@@ -363,7 +363,7 @@ export const POLICIES = [
     learn: {
       summary: 'Planting native trees on deforested land so forests can recover.',
       realWorld:
-        'Forests cover roughly 60% of Taiwan, one of the highest shares in Asia. Mountain forests soak up rainwater, feed rivers and reservoirs, and help prevent landslides during typhoons.',
+        'Forests cover roughly 60% of Taiwan, almost twice the world average of 32%. Mountain forests soak up rainwater, feed rivers and reservoirs, and help prevent landslides during typhoons.',
       tradeoff: 'Trees take decades to grow, and planting the wrong species in the wrong place can actually harm biodiversity.',
     },
   },
@@ -387,7 +387,7 @@ export const POLICIES = [
     learn: {
       summary: 'Building rules that cut the energy buildings need for cooling, lighting and water.',
       realWorld:
-        'Taiwan has a green building certification system (EEWH) for energy- and water-saving buildings. In a hot climate, air conditioning makes up a large share of a city’s electricity use.',
+        'Taiwan has a green building certification system (EEWH) for energy- and water-saving buildings. On peak summer days, air conditioning uses more than 40% of Taiwan’s electricity.',
       tradeoff: 'Makes new buildings more expensive, which can push up already high housing prices.',
     },
   },

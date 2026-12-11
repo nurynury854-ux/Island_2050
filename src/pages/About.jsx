@@ -1,5 +1,4 @@
-// About page. The creator and "why" texts are Nury's own words. The Sources section is filled in for the final version.
-import { Link } from 'react-router-dom';
+// About page. The creator and "why" texts are Nury's own words.
 import CitizenAvatar from '../components/CitizenAvatar.jsx';
 import { useLang } from '../i18n/LanguageContext.jsx';
 import './Content.css';
@@ -11,6 +10,7 @@ const TECH = [
   ['Framer Motion', 'animations: pop-ups, meters, the island'],
   ['Recharts', 'the charts on the results page'],
   ['SVG', 'the island map is drawn entirely in code'],
+  ['Three.js', 'the 3D island'],
   ['Web Audio API', 'the sounds are generated in code, with no audio files'],
   ['localStorage', 'saves your game and past results in the browser'],
   ['Supabase', 'the online database behind the global leaderboard'],
@@ -33,7 +33,7 @@ export default function About() {
             <h2>{t('The creator')}</h2>
             <p>
               {t(
-                'My name is Nursoltan (Nury), and I’m currently an Informatics student at YZU. Every citizen in the game is played by me, so you can enjoy me in different costumes there, heheh.',
+                'My name is Nursoltan (Nury), and I’m currently an Informatics student at YZU.',
               )}
             </p>
           </div>
@@ -71,20 +71,6 @@ export default function About() {
             {t(
               'The game’s rules live in plain JavaScript files (the “engine”), separate from the interface. Policies, events and citizens are data, so new content can be added without changing the code. Parts of the React code were written with the help of an AI coding assistant.',
             )}
-          </p>
-        </section>
-
-        <section className="card">
-          <h2>{t('Sources')}</h2>
-          <p className="placeholder">
-            🚧 {t('Coming in the final version: links to official sources for every fact on the')}{t(' ')}
-            <Link to="/learn">{t('Learn')}</Link>{t(' ')}
-            {t(
-              'page (Taiwan’s National Development Council, Ministry of Environment, Water Resources Agency, Central Weather Administration, the UN SDG site, and more).',
-            )}
-          </p>
-          <p className="muted small">
-            {t('Penglai is a fictional island. The game’s numbers are simplified for gameplay and are not a scientific model.')}
           </p>
         </section>
       </div>

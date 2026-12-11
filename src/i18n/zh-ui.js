@@ -329,28 +329,24 @@ export default {
   'In the game': '在遊戲中',
   '{n} years to build': '興建需 {n} 年',
   'Requires:': '條件：',
-  'Work in progress:': '製作中：',
-  'links to an official source for every fact are coming in the final version.': '每項資料的官方來源連結，將在最終版加上。',
   'Try them in the game →': '在遊戲裡試試看 →',
 
   // ── SDGs ──
   'The Sustainable Development Goals': '永續發展目標',
   '17 goals for the world. 6 for one island.': '世界有 17 個目標，一座島有 6 個。',
-  'In 2015, all 193 UN member states agreed on 17 Sustainable Development Goals: a shared plan to end poverty, protect the planet and improve lives by 2030. Island 2050 focuses on the six that an island’s government has to juggle every day.':
-    '2015 年，聯合國 193 個會員國一致通過 17 項永續發展目標：一個在 2030 年前消除貧窮、保護地球、改善人類生活的共同計畫。Island 2050 聚焦在其中六項，也就是一座島的政府每天都得同時兼顧的目標。',
-  'How the game measures it': '遊戲如何計算',
-  'Policies that help': '有幫助的政策',
   ', ': '、',
-  'Why you can’t max out everything': '為什麼不可能每項都滿分',
-  'The goals depend on each other, and sometimes they conflict. A chip fab helps SDG 8 (jobs) but drains water from SDG 6. A sea wall protects cities (SDG 11) but harms coastal life (SDG 14). Closing coal plants helps the climate (SDG 13) but costs workers their jobs. Real governments face exactly these tradeoffs, and that’s what the game is about.':
-    '這些目標彼此相依，有時還會互相衝突。晶圓廠有助於 SDG 8（就業），卻會吸走 SDG 6 的水。海堤保護城市（SDG 11），卻傷害海岸生態（SDG 14）。關閉燃煤電廠對氣候有益（SDG 13），卻會讓工人失業。真實世界的政府面對的正是這些取捨，而這就是這個遊戲的核心。',
+  'Your island is scored on these six. Click one to see what moves it.': '你的島會用這六項來評分。點一個，看看什麼會影響它。',
+  'What the score is made of': '分數怎麼組成',
+  '👍 Policies that help': '👍 有幫助的政策',
+  '👎 Policies that hurt': '👎 會傷害它的政策',
+  'the 3D island': '3D 島嶼',
   'Read about all 17 goals at the United Nations ↗': '到聯合國網站了解全部 17 項目標 ↗',
 
   // ── About ──
   'Behind Island 2050': 'Island 2050 的幕後',
   'The creator': '作者',
-  'My name is Nursoltan (Nury), and I’m currently an Informatics student at YZU. Every citizen in the game is played by me, so you can enjoy me in different costumes there, heheh.':
-    '我叫 Nursoltan（Nury），目前是元智大學資訊學院的學生。遊戲裡的每一位島民都是我演的，所以你可以在遊戲裡欣賞我穿各種不同的服裝，嘿嘿。',
+  'My name is Nursoltan (Nury), and I’m currently an Informatics student at YZU.':
+    '我叫 Nursoltan（Nury），目前是元智大學資訊學院的學生。',
   'Why I made this': '為什麼做這個',
   'Well, I’ve always wondered why some politicians make certain decisions, and what would have happened if they had made the decision I wanted. So I made a game, or you could say a simulator, that simulates the decisions you make and shows you their results and consequences.':
     '嗯，我一直很好奇，為什麼有些政治人物會做出某些決定，以及如果他們做了我想要的決定，又會發生什麼事。所以我做了一個遊戲，或者說是一個模擬器，模擬你做的決定，並讓你看到它們帶來的結果與後果。',
@@ -370,11 +366,6 @@ export default {
   'the online database behind the global leaderboard': '全球排行榜背後的線上資料庫',
   'The game’s rules live in plain JavaScript files (the “engine”), separate from the interface. Policies, events and citizens are data, so new content can be added without changing the code. Parts of the React code were written with the help of an AI coding assistant.':
     '遊戲的規則寫在單純的 JavaScript 檔案裡（也就是「引擎」），和介面分開。政策、事件和島民都是資料，所以新增內容不需要改程式碼。部分 React 程式碼是在 AI 程式助理的協助下完成的。',
-  Sources: '資料來源',
-  'Coming in the final version: links to official sources for every fact on the': '最終版將加上',
-  'page (Taiwan’s National Development Council, Ministry of Environment, Water Resources Agency, Central Weather Administration, the UN SDG site, and more).':
-    '頁面上每項資料的官方來源連結（國家發展委員會、環境部、水利署、中央氣象署、聯合國永續發展目標網站等）。',
-  'Penglai is a fictional island. The game’s numbers are simplified for gameplay and are not a scientific model.': '蓬萊是一座虛構的島嶼。遊戲中的數字為了遊戲性而簡化，並不是科學模型。',
 
   // ── 404 ──
   'Lost at sea 🌊': '迷失在海上 🌊',

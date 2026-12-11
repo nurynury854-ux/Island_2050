@@ -166,6 +166,7 @@
   }
   .nav-inner {
     padding: 0 16px;
+    gap: 16px;
   }
 }
 

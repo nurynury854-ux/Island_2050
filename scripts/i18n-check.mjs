@@ -86,7 +86,7 @@ for (const c of Object.values(CHAPTERS)) {
   [c.kicker, c.title, ...(c.lines ?? []), ...(c.good ?? []), ...(c.mixed ?? []), ...(c.bad ?? [])].forEach((x) => add(x, 'story'));
 }
 for (const e of ENDINGS) [e.title, e.text].forEach((x) => add(x, 'ending'));
-for (const s of SDGS) [s.short, s.name, s.measuredBy, s.why].forEach((x) => add(x, 'sdgs'));
+for (const s of SDGS) [s.short, s.name, s.measuredBy, s.why, ...s.parts.map((p) => p.label)].forEach((x) => add(x, 'sdgs'));
 for (const c of Object.values(CITIZENS)) [c.name, c.role, c.cares].forEach((x) => add(x, 'citizens'));
 for (const s of SCENES) [s.label, s.caption].forEach((x) => add(x, 'scenes'));
 for (const e of EVENTS) add(e.name, 'events');

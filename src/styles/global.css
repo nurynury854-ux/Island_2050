@@ -140,7 +140,9 @@ button {
 }
 
 .page-header {
-  padding: 56px 0 32px;
+  /* Only top and bottom: the sides come from .container, so titles line up with the cards */
+  padding-top: 56px;
+  padding-bottom: 32px;
 }
 
 .page-header h1 {

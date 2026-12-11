@@ -232,7 +232,7 @@ export const EVENTS = [
     description: (s) =>
       `Buildings sway, roads crack, and landslides cut off mountain villages. ${
         has(s, 'nuclear') ? 'The nuclear plant shut down automatically, as designed, and inspectors are on their way. ' : ''
-      }(Taiwan sits on the Pacific “Ring of Fire”. A magnitude 7.4 quake struck Hualien in 2024.)`,
+      }(Taiwan sits on the Pacific “Ring of Fire”. A magnitude 7.2 quake struck Hualien in 2024.)`,
     base: (s, sev) => {
       const damage = Math.max(10, round((50 - s.stats.resilience * 0.5) * sev));
       return { budget: -damage, gdp: -2, approval: -2 };
