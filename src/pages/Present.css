@@ -981,3 +981,382 @@
 .s-thanks-map {
   width: 520px;
 }
+
+/* ═════════════════════════════════════════════════════════════
+   FINAL PRESENTATION (Dec 2026): the new slides
+   ═════════════════════════════════════════════════════════════ */
+
+/* ── 2. Idea: the small numbers under the cards ── */
+
+.s-facts-small {
+  margin-top: 24px;
+}
+
+.s-facts-small .s-fact {
+  flex: 1;
+  padding: 12px 18px;
+}
+
+.s-facts-small .s-fact b {
+  font-size: 32px;
+}
+
+.slide:has(.s-facts-small) .s-foot {
+  margin-top: 24px !important;
+}
+
+/* ── 3. Feedback → changes ── */
+
+.s-feedback-slide .s-header {
+  margin-bottom: 18px;
+}
+
+.s-feedback-slide .s-header h2 {
+  font-size: 40px;
+}
+
+.s-feedback {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.s-feedback-head,
+.s-feedback-row {
+  display: grid;
+  grid-template-columns: 370px 1fr 230px;
+  gap: 24px;
+  padding: 0 24px;
+}
+
+.s-feedback-head {
+  padding-top: 12px;
+  padding-bottom: 8px;
+  background: var(--ocean-800);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.s-feedback-row {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  align-items: center;
+  border-top: 1px solid var(--sand-200);
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.s-feedback-row:first-of-type {
+  border-top: none;
+}
+
+.s-feedback-said {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.s-feedback-said p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--ink-900);
+}
+
+.s-feedback-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--sun-400);
+  color: var(--ocean-950);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.s-feedback-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.s-feedback-row ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--ink-700);
+}
+
+.s-feedback-row li::marker {
+  color: var(--leaf-500);
+}
+
+.s-feedback-where {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ocean-500);
+}
+
+/* ── 4. Before / after ── */
+
+.s-compare-slide .s-header {
+  margin-bottom: 0;
+}
+
+.s-compare-top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.s-compare-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.s-compare-tabs button {
+  padding: 8px 18px;
+  border: 2px solid var(--sand-300);
+  border-radius: 999px;
+  background: white;
+  color: var(--ink-700);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.s-compare-tabs button[aria-selected='true'] {
+  background: var(--ocean-800);
+  border-color: var(--ocean-800);
+  color: white;
+}
+
+.s-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.s-compare figure {
+  margin: 0;
+}
+
+.s-compare img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1440 / 900;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.s-compare-label {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.s-compare-label-before {
+  background: var(--ink-900);
+  color: white;
+}
+
+.s-compare-label-after {
+  background: var(--sun-400);
+  color: var(--ocean-950);
+}
+
+.s-compare-note {
+  margin-top: 16px !important;
+  font-size: 21px;
+  color: var(--ink-700);
+  text-align: center;
+}
+
+/* ── 5. Since the progress demo ── */
+
+.s-since,
+.s-hood {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.s-since h3,
+.s-hood h3 {
+  margin-bottom: 14px;
+}
+
+.s-promised,
+.s-extras,
+.s-checks,
+.s-rules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.s-promised li,
+.s-extras li,
+.s-checks li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.s-promised b,
+.s-extras b,
+.s-checks b {
+  display: block;
+}
+
+.s-promised .s-muted,
+.s-extras .s-muted,
+.s-checks .s-muted {
+  display: block;
+  font-size: 16px;
+}
+
+.s-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.s-check-done {
+  background: #dcf1e2;
+  color: var(--good);
+}
+
+.s-check-dropped {
+  background: #fbe3dc;
+  color: var(--bad);
+}
+
+.s-extras-icon {
+  flex: none;
+  width: 30px;
+  font-size: 26px;
+  line-height: 1.1;
+  text-align: center;
+}
+
+/* ── 6. Demo (final version: one big button, four small ones) ── */
+
+.s-demo .s-demo-text h2 {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.s-demo-main {
+  width: 100%;
+  border-color: var(--sun-400);
+  background: rgb(244 183 64 / 0.12);
+}
+
+.s-demo-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.s-demo-grid .s-demo-btn {
+  padding: 14px 20px;
+}
+
+.s-demo-grid .s-demo-icon {
+  font-size: 32px;
+}
+
+.s-demo-grid .s-demo-btn b {
+  font-size: 21px;
+}
+
+.s-demo .s-demo-small {
+  max-width: none;
+}
+
+/* ── 7. Under the hood ── */
+
+.s-hood-text {
+  font-size: 18px;
+  color: var(--ink-700);
+}
+
+.s-hood-sub {
+  margin-top: 14px !important;
+  margin-bottom: 10px !important;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.s-rules {
+  gap: 8px;
+}
+
+.s-rules li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.s-rules li span {
+  font-weight: 800;
+}
+
+.s-rule-ok {
+  background: #e6f5ea;
+  color: var(--good);
+}
+
+.s-rule-no {
+  background: #fcebe6;
+  color: var(--bad);
+}
+
+/* ── Bottom bar: extra slides ── */
+
+.present-list-divider {
+  margin: 10px 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.s-checks {
+  gap: 18px;
+}
+
+.s-hood-find {
+  margin-top: 22px !important;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--sea-100);
+  font-size: 17px;
+  color: var(--ink-900);
+}

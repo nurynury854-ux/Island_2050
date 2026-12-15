@@ -23,6 +23,9 @@ import './Present.css';
 const STAGE_W = 1280;
 const STAGE_H = 720;
 
+// Slides marked extra: true come after "Thank you" and are only for questions.
+const MAIN_COUNT = SLIDES.filter((s) => !s.extra).length;
+
 export default function Present() {
   const params = useParams();
   const navigate = useNavigate();
@@ -133,9 +136,7 @@ export default function Present() {
         <button className="present-arrow" onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="Previous slide">
           ‹
         </button>
-        <span className="present-count">
-          {index + 1} / {SLIDES.length}
-        </span>
+        <span className="present-count">{slide.extra ? `Extra ${index + 1 - MAIN_COUNT}` : `${index + 1} / ${MAIN_COUNT}`}</span>
         <button
           className="present-arrow"
           onClick={() => goTo(index + 1)}
@@ -145,7 +146,7 @@ export default function Present() {
           ›
         </button>
         <div className="present-progress" aria-hidden="true">
-          <div style={{ width: `${((index + 1) / SLIDES.length) * 100}%` }} />
+          <div style={{ width: `${Math.min(1, (index + 1) / MAIN_COUNT) * 100}%` }} />
         </div>
         <button className="present-key" onClick={() => setShowNotes((v) => !v)} aria-pressed={showNotes}>
           <kbd>N</kbd> notes
@@ -173,6 +174,7 @@ export default function Present() {
             <ol>
               {SLIDES.map((s, i) => (
                 <li key={s.id}>
+                  {i === MAIN_COUNT && <div className="present-list-divider">Extra slides, for questions</div>}
                   <button
                     className={i === index ? 'current' : ''}
                     onClick={() => {

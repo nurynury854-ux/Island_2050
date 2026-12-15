@@ -195,7 +195,7 @@ The app targets **laptops and desktops** (1280×720 and up); see decision D13.
 2. [x] **Simpler start:** a clear "Start playing" button and less text.
 3. [x] **Sound while playing:** background music and effects, with an on/off button in the top bar.
 4. [x] **Two new citizens:** An-An (animal rescuer) and Auntie Fen (night market vendor).
-5. [ ] **Update the `/present` slides** (checklist below) once the website is finished.
+5. [x] **Update the `/present` slides** (checklist below) once the website is finished.
 
 The second "wow" feature was replaced by the road trip on the About page (session 13). Dropped: photos of the creator as the citizens
 (too much work; the illustrated faces stay) and an AI chatbot.
@@ -206,17 +206,20 @@ The second "wow" feature was replaced by the road trip on the About page (sessio
 day; the slides get finished then.
 
 Things to put in the final slides when we update `/present`:
-- [ ] What we improved from classmates' feedback: one overall before/after (before any feedback = commit `e3933be`, after = the
+- [x] What we improved from classmates' feedback: one overall before/after (before any feedback = commit `e3933be`, after = the
       finished site), not a pair per change. Only a few pictures.
-- [ ] The global leaderboard and "what other leaders chose" (Hall of Islands), plus "You vs. the world" on the report card.
-- [ ] **The Supabase decision (D17):** the leaderboard shares an existing Supabase project, and why that was a smart
+- [x] The global leaderboard and "what other leaders chose" (Hall of Islands), plus "You vs. the world" on the report card.
+- [x] **The Supabase decision (D17):** the leaderboard shares an existing Supabase project, and why that was a smart
       call (free, quick, kept separate by its own table and security rules, easy to move). Show the security rules: anyone can
       add a game and read the board, nobody can edit, delete or fake an impossible score.
-- [ ] Update the progress slide: the Hall of Islands is no longer "partial".
-- [ ] Show the About road trip ("Next stop" drives by itself while I talk).
-- [ ] Show the 3D island (full screen, play your island's years) — a good "wow" moment, maybe the opening or closing.
-- [ ] Show the 中文 / EN switch (and mention the translation check: every text is covered).
+- [x] Update the progress slide: the Hall of Islands is no longer "partial".
+- [x] Show the About road trip ("Next stop" drives by itself while I talk).
+- [x] Show the 3D island (full screen, play your island's years) — a good "wow" moment, maybe the opening or closing.
+- [x] Show the 中文 / EN switch (and mention the translation check: every text is covered).
 - [x] Removed 21 of the 24 "Bot test run" islands (2026-12-11). One per difficulty stays (ids 8, 18 and 26), plus the real games.
+
+**Done 2026-12-15:** `/present` is now 8 slides (about 5 min, 2 of them live demo) plus 7 extra slides after "Thank you" for
+questions. Before/after screenshots of the whole site: `docs/feedback/final/`.
 
 ## 10. Open questions / to decide later
 - [x] Chinese language toggle in the final version? → Yes: Traditional Chinese, 中文/EN button in the nav (D18)
